@@ -1,0 +1,64 @@
+=====================================================================
+Loaded: mamba 2.9.0
+
+Usage example:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+More info: docs.rc.asu.edu/python
+
+
+=====================================================================
+     
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Could not extract SentencePiece model from /home/vdwived2/.cache/huggingface/hub/models--google--mt5-small/snapshots/73fb5dbe4756edadc8fbe8c769b0a109493acf7a/spiece.model using sentencepiece library due to 
+SentencePieceExtractor requires the protobuf library but it was not found in your environment. Check out the instructions on the
+installation page of its repo: https://github.com/protocolbuffers/protobuf/tree/master/python#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+. Falling back to TikToken extractor.
+Traceback (most recent call last):
+  File "/home/vdwived2/.local/lib/python3.14/site-packages/transformers/convert_slow_tokenizer.py", line 1937, in load_tiktoken_bpe
+    from tiktoken.load import load_tiktoken_bpe
+  File "/etc/python/sitecustomize.py", line 117, in _import
+    mod = _original_import(name, globals, locals, fromlist, level)
+ModuleNotFoundError: No module named 'tiktoken'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/vdwived2/yucatec-maya-nlp/scripts/finetune_mt5.py", line 125, in <module>
+    main()
+    ~~~~^^
+  File "/home/vdwived2/yucatec-maya-nlp/scripts/finetune_mt5.py", line 50, in main
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+  File "/home/vdwived2/.local/lib/python3.14/site-packages/transformers/models/auto/tokenization_auto.py", line 990, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vdwived2/.local/lib/python3.14/site-packages/transformers/tokenization_utils_base.py", line 1767, in from_pretrained
+    return cls._from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~^
+        resolved_vocab_files,
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/vdwived2/.local/lib/python3.14/site-packages/transformers/tokenization_utils_base.py", line 1958, in _from_pretrained
+    init_kwargs = cls.convert_to_native_format(**init_kwargs)
+  File "/home/vdwived2/.local/lib/python3.14/site-packages/transformers/tokenization_utils_tokenizers.py", line 227, in convert_to_native_format
+    local_kwargs = cls._convert_from_tiktoken(vocab_file, local_kwargs)
+  File "/home/vdwived2/.local/lib/python3.14/site-packages/transformers/tokenization_utils_tokenizers.py", line 288, in _convert_from_tiktoken
+    base_vocab_size = len(TikTokenConverter.load_tiktoken_bpe(vocab_file))
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/vdwived2/.local/lib/python3.14/site-packages/transformers/convert_slow_tokenizer.py", line 1939, in load_tiktoken_bpe
+    raise ValueError(
+        "`tiktoken` is required to read a `tiktoken` file. Install it with `pip install tiktoken`."
+    )
+ValueError: `tiktoken` is required to read a `tiktoken` file. Install it with `pip install tiktoken`.
