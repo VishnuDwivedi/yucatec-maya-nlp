@@ -64,7 +64,7 @@ committed mid-progress run exactly. Figure:
 
 ---
 
-## Step 2 — Spanish→English control experiment (prepared; awaiting `sol` runs)
+## Step 2 — Spanish→English control experiment ✅ done
 
 **What.** Fine-tune mT5-small on a Spanish→English parallel set with the
 *same* recipe as Baseline 2: 10,822 train / 1,352 dev / 1,354 test pairs,
@@ -105,7 +105,7 @@ from pretraining exposure. To get closer to fertility alone, add:
 
 **Cost.** One `sol` job (~same wall-clock as job 1639176).
 
-**Status (prepared, not yet run).**
+**Setup.**
 - Control corpus built: `data/raw/es_en_control/` (`scripts/prepare_es_en_control.py`).
   Building it showed CPLM is **not purely legal text**: ~59% of pairs are New
   Testament verses (verse numbers kept on both sides, which a model can copy),
@@ -133,6 +133,79 @@ the within-Maya analysis have to explain.
 
 ---
 
+### Step 2 results (sol, 1× A100 80GB, identical recipe; 2026-12-09)
+
+All scores on the full 1,354-sentence test sets. "Trainer" numbers are what
+`finetune_mt5.py` reports, comparable to job 1639176; they score against references
+round-tripped through the tokenizer, truncated to 128 tokens. "Full-ref" numbers
+(`scripts/analyze_mt5_predictions.py`) score against the untruncated reference text
+and are the ones to use for comparisons between runs.
+
+| Run (job) | BLEU (Trainer) | ChrF (Trainer) | BLEU (full-ref) | ChrF (full-ref) | Src truncated |
+|---|---|---|---|---|---|
+| Baseline 2, original (1639176) | 4.28 | 21.87 | – | – | 22.0% |
+| Maya→es rerun (3490512) | 4.38 | 21.96 | 4.46 | 21.20 | 22.0% |
+| Maya→es, src ≤256 tokens (3490513) | 5.16 | 24.24 | 5.25 | 23.58 | 6.1% |
+| **es→en control v2 (3491642)** | **27.67** | **48.93** | **27.33** | **48.47** | 4.2% |
+| es→en control v1 (3490511), invalid* | 26.20 | 47.47 | 25.97 | 47.09 | 4.7% |
+
+\* v1 of the control corpus kept both English Bibles in OPUS bible-uedin, so ~40% of
+Bible test sources also occurred in train with a different English reference. It's
+kept for provenance only. Removing the overlap (v2) *raised* the score slightly,
+probably because v2's targets use one consistent English translation.
+
+**1. The control gap is large and holds without leakage.** Same data size, domain
+mix, sentence lengths, model and recipe: Spanish→English reaches ChrF 48.5 against
+21.2 for Maya→Spanish, a **~27-point ChrF gap** (BLEU 27.3 vs 4.5). This holds in
+both registers (Bible 45.2 vs 19.6; legal 51.5 vs 22.5).
+
+**2. CPLM's own split leaks on the legal half.** 66.5% of CPLM's legal test
+sources (367/552) occur verbatim in CPLM train, and 80.6% of their references do;
+Bible overlap is 2.4%. Maya sentences seen in training score ChrF 22.8, against 20.3
+for unseen ones. **On unseen sentences only (968), Maya→Spanish scores BLEU
+3.44 / ChrF 20.3**, against 48.5 for the control (which has zero overlap). Report the
+unseen-subset number next to the headline Baseline 2 score. Future runs should use
+a deduplicated CPLM split.
+
+**3. Truncation explains a measurable but small share.** Raising the source limit to
+256 tokens cuts Maya truncation from 22% to 6% and gains +2.4 ChrF overall
+(+1.8 on unseen sentences). On exactly the 298 sentences truncated at 128, sentence
+ChrF goes from 21.2 to 24.9 (other sentences: 25.8 → 26.0). That's about **9% of the
+control gap**. Under a fixed context budget, over-fragmentation does hurt, but it
+isn't the main cause of the gap.
+
+**4. Within-Maya fertility doesn't predict lower quality (negative result).** At
+the sentence level, tokens/word is *positively* correlated with sentence ChrF
+(Spearman +0.17, +0.18 on non-truncated sentences). This is mostly a domain effect:
+legal sentences have higher fertility (3.62 vs 2.91 tokens/word) *and* score higher
+(they're formulaic, and partly seen in training). Within Bible text the
+correlation is −0.02. After controlling for domain and log length, a small positive
+partial correlation remains (+0.12). So the within-language analysis gives **no
+evidence that sentences fragmented more than other Maya sentences are translated
+worse**. Fragmentation looks like a property of the language as a whole under these
+vocabularies, not something that varies usefully between sentences.
+
+**What the results support, and what they don't.** The control shows the identical
+setup works roughly 2.3x better (ChrF) when the source is Spanish. It can't
+separate tokenization from pretraining exposure: mT5 saw vast amounts of Spanish
+and almost no Yucatec Maya. The truncation ablation isolates one mechanism that
+*is* tokenization-specific, and it accounts for roughly a tenth of the gap. The
+within-Maya analysis finds no sentence-level fertility effect. The honest
+conclusion for the final report: **Maya is a much harder source language for mT5
+under identical conditions. Over-fragmentation has a measurable direct cost
+through truncation, but most of the gap is consistent with lack of pretraining
+exposure, not with fertility on its own.** Separating those two further needs a
+model or tokenizer intervention, e.g. extending mT5's vocabulary with Maya
+subwords, or continued pretraining on monolingual Maya, compared at matched
+compute.
+
+**Run notes.** Per-job `pip install --force-reinstall` into a shared `~/.local`
+broke when jobs ran in parallel (3489711; 3489712 and 3489908 cancelled), and one
+compute node couldn't reach PyPI (3489710). Jobs now use a venv built once by
+`scripts/setup_sol_env.sh`. All logs are in `results/logs/`.
+
+---
+
 ## Step 3 — Combined CPLM + YUA-ES-CCC retrain (GPU)
 
 **What.** Retrain Baseline 2 on CPLM train + YUA-ES-CCC (with a held-out CCC
@@ -155,7 +228,7 @@ compare it to.
 
 ---
 
-## Step 4 — Provenance housekeeping
+## Step 4 — Provenance housekeeping ✅ done (all five Baseline 2 logs now in `results/logs/`)
 
 **What.** Pull the remaining Slurm `.out` log off `sol` into `results/logs/`
 so all five Baseline 2 submissions are committed.

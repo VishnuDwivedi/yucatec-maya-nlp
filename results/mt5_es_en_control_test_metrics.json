@@ -1,0 +1,28 @@
+{
+  "test_loss": 1.7745912075042725,
+  "test_bleu": 27.67133091450455,
+  "test_chrf": 48.92779104120962,
+  "test_runtime": 125.1453,
+  "test_samples_per_second": 10.819,
+  "test_steps_per_second": 0.679,
+  "test_src_truncated": 57,
+  "test_src_truncated_frac": 0.042097488921713444,
+  "_config": {
+    "epochs": 3,
+    "batch_size": 16,
+    "lr": 0.0003,
+    "data_dir": "data/raw/es_en_control",
+    "src_ext": "spanish",
+    "tgt_ext": "english",
+    "src_name": "Spanish",
+    "tgt_name": "English",
+    "max_src_len": 128,
+    "max_tgt_len": 128,
+    "output_dir": "results/mt5_es_en_control",
+    "metrics_out": "results/mt5_es_en_control_test_metrics.json",
+    "predictions_out": "results/mt5_es_en_control_test_predictions.tsv",
+    "max_train_samples": null,
+    "max_eval_samples": null,
+    "no_bf16": false
+  }
+}

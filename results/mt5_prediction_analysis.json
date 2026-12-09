@@ -1,0 +1,202 @@
+{
+  "corpus": {
+    "maya_es_rerun": {
+      "n": 1354,
+      "bleu": 4.46,
+      "chrf": 21.2,
+      "mean_sent_chrf": 24.76
+    },
+    "maya_es_src256": {
+      "n": 1354,
+      "bleu": 5.25,
+      "chrf": 23.58,
+      "mean_sent_chrf": 25.79
+    },
+    "es_en_control": {
+      "n": 1354,
+      "bleu": 27.33,
+      "chrf": 48.47,
+      "mean_sent_chrf": 49.61
+    },
+    "es_en_control_v1": {
+      "n": 1354,
+      "bleu": 25.97,
+      "chrf": 47.09,
+      "mean_sent_chrf": 47.34
+    }
+  },
+  "by_domain": {
+    "maya_es_rerun": {
+      "bible": {
+        "n": 802,
+        "bleu": 2.48,
+        "chrf": 19.61,
+        "mean_sent_chrf": 20.11
+      },
+      "legal": {
+        "n": 552,
+        "bleu": 6.21,
+        "chrf": 22.46,
+        "mean_sent_chrf": 31.52
+      }
+    },
+    "maya_es_src256": {
+      "bible": {
+        "n": 802,
+        "bleu": 2.76,
+        "chrf": 20.61,
+        "mean_sent_chrf": 20.77
+      },
+      "legal": {
+        "n": 552,
+        "bleu": 7.84,
+        "chrf": 25.94,
+        "mean_sent_chrf": 33.09
+      }
+    },
+    "es_en_control": {
+      "bible": {
+        "n": 818,
+        "bleu": 24.36,
+        "chrf": 45.22,
+        "mean_sent_chrf": 45.76
+      },
+      "legal": {
+        "n": 536,
+        "bleu": 30.53,
+        "chrf": 51.49,
+        "mean_sent_chrf": 55.49
+      }
+    },
+    "es_en_control_v1": {
+      "bible": {
+        "n": 826,
+        "bleu": 21.89,
+        "chrf": 43.62,
+        "mean_sent_chrf": 44.01
+      },
+      "legal": {
+        "n": 528,
+        "bleu": 30.28,
+        "chrf": 50.35,
+        "mean_sent_chrf": 52.55
+      }
+    }
+  },
+  "by_train_overlap": {
+    "maya_es_rerun": {
+      "seen": {
+        "n": 386,
+        "bleu": 6.4,
+        "chrf": 22.79,
+        "mean_sent_chrf": 31.53
+      },
+      "unseen": {
+        "n": 968,
+        "bleu": 3.44,
+        "chrf": 20.3,
+        "mean_sent_chrf": 22.06
+      }
+    },
+    "maya_es_src256": {
+      "seen": {
+        "n": 386,
+        "bleu": 7.96,
+        "chrf": 26.26,
+        "mean_sent_chrf": 32.81
+      },
+      "unseen": {
+        "n": 968,
+        "bleu": 4.01,
+        "chrf": 22.08,
+        "mean_sent_chrf": 22.99
+      }
+    },
+    "es_en_control": {
+      "seen": {
+        "n": 0
+      },
+      "unseen": {
+        "n": 1354,
+        "bleu": 27.33,
+        "chrf": 48.47,
+        "mean_sent_chrf": 49.61
+      }
+    }
+  },
+  "truncation_maya_128": {
+    "n_truncated": 298,
+    "mean_sent_chrf_truncated": 21.2,
+    "n_not_truncated": 1056,
+    "mean_sent_chrf_not_truncated": 25.77
+  },
+  "fertility_maya": {
+    "quintiles": [
+      {
+        "quintile": 1,
+        "tokens_per_word_range": [
+          1.67,
+          2.72
+        ],
+        "n": 271,
+        "mean_sent_chrf": 23.44,
+        "truncated_frac": 0.033
+      },
+      {
+        "quintile": 2,
+        "tokens_per_word_range": [
+          2.72,
+          2.96
+        ],
+        "n": 271,
+        "mean_sent_chrf": 21.2,
+        "truncated_frac": 0.07
+      },
+      {
+        "quintile": 3,
+        "tokens_per_word_range": [
+          2.96,
+          3.25
+        ],
+        "n": 259,
+        "mean_sent_chrf": 23.2,
+        "truncated_frac": 0.151
+      },
+      {
+        "quintile": 4,
+        "tokens_per_word_range": [
+          3.25,
+          3.57
+        ],
+        "n": 282,
+        "mean_sent_chrf": 23.99,
+        "truncated_frac": 0.426
+      },
+      {
+        "quintile": 5,
+        "tokens_per_word_range": [
+          3.57,
+          9.0
+        ],
+        "n": 271,
+        "mean_sent_chrf": 31.96,
+        "truncated_frac": 0.41
+      }
+    ],
+    "spearman_all": 0.165,
+    "spearman_non_truncated": 0.184,
+    "n_non_truncated": 1056
+  },
+  "src256_vs_128": {
+    "on_sentences_truncated_at_128": {
+      "n": 298,
+      "mean_sent_chrf_128": 21.2,
+      "mean_sent_chrf_256": 24.9
+    },
+    "on_other_sentences": {
+      "n": 1056,
+      "mean_sent_chrf_128": 25.77,
+      "mean_sent_chrf_256": 26.04
+    }
+  }
+}

@@ -17,3 +17,17 @@ Expected files (named `mt5-maya-es-<job_id>.out`, matching the
 
 To add a log: copy it from `sol` (e.g. `scp vdwived2@sol.asu.edu:~/yucatec-maya-nlp/mt5-maya-es-1639176.out .`)
 into this directory under the name above, then commit it.
+
+## Follow-up experiments (2026-12-09, `scripts/submit_mt5_experiment.sbatch`)
+
+| Job ID  | EXP | Outcome |
+|---------|-----|---------|
+| 3489710 | es_en_control  | FAILED: compute node couldn't reach PyPI (`dill`); `set -e` aborted the job |
+| 3489711 | maya_es_rerun  | FAILED: concurrent `pip --force-reinstall` into shared `~/.local` (OSError) |
+| 3489712 | maya_es_src256 | CANCELLED: same pip race, stopped before results |
+| 3489908 | es_en_control  | CANCELLED: same pip race, stopped before results |
+| 3490511 | es_en_control  | COMPLETED, but control corpus v1 was invalid (duplicate English Bibles); results kept as `*_v1_*` |
+| 3490512 | maya_es_rerun  | COMPLETED (valid): BLEU 4.38 / ChrF 21.96 |
+| 3490513 | maya_es_src256 | COMPLETED (valid): BLEU 5.16 / ChrF 24.24 |
+| 3491607 | es_en_control  | CANCELLED before start: sol checkout was still on the v1 corpus |
+| 3491642 | es_en_control  | COMPLETED (valid, corpus v2): BLEU 27.67 / ChrF 48.93 |

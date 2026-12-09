@@ -15,6 +15,7 @@ Writes results/mt5_prediction_analysis.json and prints a summary.
 """
 import csv
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +26,15 @@ RUNS = {
     "maya_es_rerun": "results/mt5_maya_es_rerun_test_predictions.tsv",
     "maya_es_src256": "results/mt5_maya_es_src256_test_predictions.tsv",
     "es_en_control": "results/mt5_es_en_control_test_predictions.tsv",
+    "es_en_control_v1": "results/mt5_es_en_control_v1_test_predictions.tsv",
+}
+# Training sources per run, to split test scores into seen-in-train vs unseen. CPLM's own
+# split puts ~66% of legal test sources verbatim in train; scores on the unseen subset are
+# the leakage-free comparison. (v1 control corpus is only in git history: commit 18bf106.)
+TRAIN_SRC = {
+    "maya_es_rerun": "data/raw/cplm_maya_spanish/train.maya",
+    "maya_es_src256": "data/raw/cplm_maya_spanish/train.maya",
+    "es_en_control": "data/raw/es_en_control/train.spanish",
 }
 OUT = Path("results/mt5_prediction_analysis.json")
 
@@ -83,6 +93,23 @@ def main():
     if missing:
         print("Missing prediction files (skipped):", missing)
     out = {"corpus": {n: corpus_scores(r) for n, r in runs.items()}}
+
+    # Bible vs legal (verse number at the start of both source and reference), and
+    # seen-in-train vs unseen sources.
+    out["by_domain"], out["by_train_overlap"] = {}, {}
+    for n, rows in runs.items():
+        bible = [r for r in rows if re.match(r"^\d", r["source"]) and re.match(r"^\d", r["reference"])]
+        legal = [r for r in rows if r not in bible]
+        out["by_domain"][n] = {"bible": corpus_scores(bible), "legal": corpus_scores(legal)}
+        if n in TRAIN_SRC:
+            with open(TRAIN_SRC[n], encoding="utf-8") as f:
+                train = {l.strip() for l in f}
+            seen = [r for r in rows if r["source"] in train]
+            unseen = [r for r in rows if r["source"] not in train]
+            out["by_train_overlap"][n] = {
+                "seen": corpus_scores(seen) if seen else {"n": 0},
+                "unseen": corpus_scores(unseen),
+            }
 
     if "maya_es_rerun" in runs:
         rows = runs["maya_es_rerun"]

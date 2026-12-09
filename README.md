@@ -243,5 +243,14 @@ error analysis, and next steps. Short version:
   classifier (ResNet18, 5-fold CV); results above. Full glyph/semantic
   annotation by a human linguist is still pending.
 
+- **Baseline 2 control (Spanish→English, matched corpus):** done. Same
+  recipe: es→en ChrF 48.5 / BLEU 27.3 vs Maya→es ChrF 21.2 / BLEU 4.5. Raising
+  the source limit from 128 to 256 tokens (22% of Maya sources truncated at
+  128 vs 5% of the same sentences in Spanish) recovers +2.4 ChrF, ~9% of the
+  gap. Within Maya, sentence-level fertility does not predict lower quality.
+  CPLM's legal test half overlaps heavily with train (66.5% of sources); on
+  unseen sentences Maya→es is BLEU 3.44 / ChrF 20.3. Details in
+  `docs/NEXT_STEPS.md` (Step 2 results) and `results/mt5_prediction_analysis.json`.
+
 **Next steps and the reasoning behind their order:** see
 [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md).
