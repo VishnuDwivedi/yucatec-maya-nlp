@@ -1,7 +1,7 @@
 # Semantic Sovereignty in NLP: Yucatec Maya Tokenization
 
 CSE 576 project measuring the "tokenization tax" that standard multilingual
-subword tokenizers (mBERT, mT5) impose on Yucatec Maya, an agglutinative,
+subword tokenizers (mBERT, mT5, XLM-R, NLLB-200) impose on Yucatec Maya, an agglutinative,
 tonal, low-resource Indigenous language, relative to Spanish, Hindi, and
 English.
 
@@ -27,7 +27,7 @@ cse576/
 │   └── maya_corpus_epigraphic/    # Classic Maya hieroglyphic epigraphic DB (gzipped)
 ├── scripts/
 │   ├── download_flores.py         # pulls FLORES-200 devtest sets from Meta's release
-│   ├── tokenization_benchmark.py  # computes tokens/word under mBERT and mT5
+│   ├── tokenization_benchmark.py  # computes tokens/word under mBERT, mT5, XLM-R, NLLB-200
 │   ├── make_figures.py            # generates the bar chart + sample fragmentation table
 │   ├── orthography_normalizer.py  # glottal-stop / colonial-spelling / NFC normalization
 │   ├── finetune_mt5.py            # Baseline 2: mT5-small fine-tuning, Maya->Spanish
@@ -94,14 +94,16 @@ The glyph classifier (below) additionally needs `pip install torch torchvision s
 # 1. (Already done) Re-download FLORES-200 devtest sets if missing:
 python scripts/download_flores.py
 
-# 2. Run the tokenization benchmark (mBERT + mT5 tokens/word by language,
+# 2. Run the tokenization benchmark (mBERT, mT5, XLM-R, NLLB-200 tokens/word by language,
 #    including a normalized-orthography variant for Maya):
 PYTHONPATH=scripts python scripts/tokenization_benchmark.py
 # -> writes results/tokenization_benchmark.json
 
 # 3. Generate the bar chart and sample fragmentation examples:
 python scripts/make_figures.py
-# -> writes results/figures/tokens_per_word.png and results/sample_tokenizations.json
+# -> writes results/figures/tokens_per_word.png (mBERT/mT5, as in the mid-progress report),
+#    results/figures/tokens_per_word_all_tokenizers.png (all four), and
+#    results/sample_tokenizations.json
 
 # 4. Try the orthography normalizer directly:
 python scripts/orthography_normalizer.py
@@ -201,10 +203,12 @@ See `report_tex/main.pdf` (ACL-format mid-progress report) or
 `Mid_Progress_Report.docx` for the full writeup: phase breakdown, results,
 error analysis, and next steps. Short version:
 
-- **Tokenization-fertility audit:** done. Maya sees ~2.0–2.3x more
-  tokens/word than English and ~1.5x more than Hindi, under both mBERT and
-  mT5, across two Maya corpora (CPLM, legal register; YUA-ES-CCC, everyday
-  register).
+- **Tokenization-fertility audit:** done, now across four tokenizers
+  (mBERT, mT5, XLM-R, NLLB-200) and two Maya corpora (CPLM, legal register;
+  YUA-ES-CCC, everyday register). Maya sees **1.8–2.3x** more tokens/word
+  than English under every tokenizer. Against Hindi the gap is 1.4–1.5x under
+  mBERT/mT5 but 1.7–2.0x under XLM-R/NLLB-200, which tokenize Hindi
+  efficiently. NLLB-200 does not include Yucatec Maya among its 200 languages.
 - **Orthography normalizer:** implemented (`scripts/orthography_normalizer.py`);
   glottal-stop unification, colonial `c`/`qu`→`k` mapping, Unicode NFC.
 - **Baseline 2 (mT5 fine-tuning):** done, real results above. Low BLEU is
@@ -213,3 +217,6 @@ error analysis, and next steps. Short version:
   catalog's existing `word_class` field was used to train a transfer-learning
   classifier (ResNet18, 5-fold CV); results above. Full glyph/semantic
   annotation by a human linguist is still pending.
+
+**Next steps and the reasoning behind their order:** see
+[`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md).

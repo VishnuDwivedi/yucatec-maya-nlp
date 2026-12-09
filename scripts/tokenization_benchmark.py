@@ -1,6 +1,6 @@
 """
 Phase 1-2 tokenization benchmark: compares tokens-per-word (compression ratio)
-of standard Latin-subword multilingual tokenizers (mBERT, mT5) across
+of standard multilingual subword tokenizers (mBERT, mT5, XLM-R, NLLB-200) across
 Yucatec Maya, Spanish, Hindi, and English.
 
 Maya + Spanish sentences come from the CPLM corpus (dev split).
@@ -27,6 +27,12 @@ NORMALIZE_VARIANTS = ["yua_maya_cplm", "yua_maya_ccc"]
 TOKENIZERS = {
     "mBERT": "bert-base-multilingual-cased",
     "mT5": "google/mt5-base",
+    # Added for the final report: two more vocabularies, so the fertility gap
+    # can't be pinned on one tokenizer. XLM-R is a 250k SentencePiece vocab
+    # trained on CC-100; NLLB-200 is an MT-specific vocab built for 200
+    # languages, including several Indigenous languages of the Americas.
+    "XLM-R": "xlm-roberta-base",
+    "NLLB-200": "facebook/nllb-200-distilled-600M",
 }
 
 N_SENTENCES = 500  # cap per language for a fast, reproducible mid-progress run

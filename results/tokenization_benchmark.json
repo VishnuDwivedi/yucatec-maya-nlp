@@ -110,5 +110,117 @@
       "total_tokens": 8254,
       "tokens_per_word": 2.914
     }
+  },
+  "XLM-R": {
+    "yua_maya_cplm": {
+      "n_sentences": 500,
+      "total_words": 16198,
+      "total_tokens": 48236,
+      "tokens_per_word": 2.978
+    },
+    "spa_cplm": {
+      "n_sentences": 500,
+      "total_words": 13828,
+      "total_tokens": 19851,
+      "tokens_per_word": 1.436
+    },
+    "yua_maya_ccc": {
+      "n_sentences": 500,
+      "total_words": 2833,
+      "total_tokens": 7704,
+      "tokens_per_word": 2.719
+    },
+    "spa_ccc": {
+      "n_sentences": 500,
+      "total_words": 3046,
+      "total_tokens": 3904,
+      "tokens_per_word": 1.282
+    },
+    "eng_flores200": {
+      "n_sentences": 500,
+      "total_words": 10869,
+      "total_tokens": 15364,
+      "tokens_per_word": 1.414
+    },
+    "hin_flores200": {
+      "n_sentences": 500,
+      "total_words": 12698,
+      "total_tokens": 19043,
+      "tokens_per_word": 1.5
+    },
+    "spa_flores200": {
+      "n_sentences": 500,
+      "total_words": 13029,
+      "total_tokens": 18401,
+      "tokens_per_word": 1.412
+    },
+    "yua_maya_cplm_normalized": {
+      "n_sentences": 500,
+      "total_words": 16198,
+      "total_tokens": 48204,
+      "tokens_per_word": 2.976
+    },
+    "yua_maya_ccc_normalized": {
+      "n_sentences": 500,
+      "total_words": 2833,
+      "total_tokens": 7704,
+      "tokens_per_word": 2.719
+    }
+  },
+  "NLLB-200": {
+    "yua_maya_cplm": {
+      "n_sentences": 500,
+      "total_words": 16198,
+      "total_tokens": 44856,
+      "tokens_per_word": 2.769
+    },
+    "spa_cplm": {
+      "n_sentences": 500,
+      "total_words": 13828,
+      "total_tokens": 20490,
+      "tokens_per_word": 1.482
+    },
+    "yua_maya_ccc": {
+      "n_sentences": 500,
+      "total_words": 2833,
+      "total_tokens": 7121,
+      "tokens_per_word": 2.514
+    },
+    "spa_ccc": {
+      "n_sentences": 500,
+      "total_words": 3046,
+      "total_tokens": 3839,
+      "tokens_per_word": 1.26
+    },
+    "eng_flores200": {
+      "n_sentences": 500,
+      "total_words": 10869,
+      "total_tokens": 15344,
+      "tokens_per_word": 1.412
+    },
+    "hin_flores200": {
+      "n_sentences": 500,
+      "total_words": 12698,
+      "total_tokens": 18643,
+      "tokens_per_word": 1.468
+    },
+    "spa_flores200": {
+      "n_sentences": 500,
+      "total_words": 13029,
+      "total_tokens": 19054,
+      "tokens_per_word": 1.462
+    },
+    "yua_maya_cplm_normalized": {
+      "n_sentences": 500,
+      "total_words": 16198,
+      "total_tokens": 44522,
+      "tokens_per_word": 2.749
+    },
+    "yua_maya_ccc_normalized": {
+      "n_sentences": 500,
+      "total_words": 2833,
+      "total_tokens": 7121,
+      "tokens_per_word": 2.514
+    }
   }
 }
