@@ -206,7 +206,7 @@ compute node couldn't reach PyPI (3489710). Jobs now use a venv built once by
 
 ---
 
-## Step 3 — Combined CPLM + YUA-ES-CCC retrain (GPU)
+## Step 3 — Combined CPLM + YUA-ES-CCC retrain ✅ done
 
 **What.** Retrain Baseline 2 on CPLM train + YUA-ES-CCC (with a held-out CCC
 test split). Evaluate on each test set separately as well as combined.
@@ -225,6 +225,68 @@ test split). Evaluate on each test set separately as well as combined.
 **Ordered after Step 2** because the control explains Baseline 2's number.
 Without it, a better combined score is just "a bigger number", with nothing to
 compare it to.
+
+---
+
+### Step 3 setup
+
+- **CCC split by communicative context, not by phrase** (`scripts/prepare_ccc_split.py`).
+  YUA-ES-CCC is built from conjugation paradigms ("Táan in/a/u bin koonol…" =
+  "I am / you are / he is going to sell…"), and its sentence frames recur across
+  the corpus: ~24% of sampled phrases have a ≥80%-word-overlap near-duplicate
+  outside their own paradigm, so a random split leaks. Held out as **test**: milpa,
+  weather, work, travel, physical description (1,588 phrases). **Dev**: park, pets,
+  local fauna (1,248). **Train**: the other 23 contexts (11,496). Related contexts
+  are kept on the same side. After the split, 0/300 sampled test phrases have a ≥0.8
+  near-duplicate in train. CCC test therefore measures **generalisation to unseen
+  everyday topics**.
+- **Combined** = CPLM train + CCC train (22,318 pairs); dev = CPLM dev + CCC dev.
+- Three models, same recipe as Baseline 2 (3 epochs, so the combined model gets ~2x
+  the steps). Each is tested on **both** test sets (`--test_sets`).
+
+### Step 3 results (sol, 1× A100; jobs 3494672–3494674; 2026-12-09)
+
+Full-reference scores (`results/mt5_prediction_analysis.json` → `step3`):
+
+| Trained on | CPLM test BLEU / ChrF | CPLM test, unseen-in-train ChrF | CCC test BLEU / ChrF |
+|---|---|---|---|
+| CPLM only (10,822) | 4.41 / 21.28 | 20.42 | 0.13 / 12.52 |
+| CCC only (11,496) | 0.02 / 7.89 | 8.72 | 8.81 / 25.66 |
+| **CPLM + CCC (22,318)** | **4.91 / 21.65** | **20.94** | **9.97 / 25.67** |
+
+**1. Doubling the data barely helps.** Combined vs single-corpus: +0.4 ChrF
+(+0.5 BLEU) on CPLM, +0.5 ChrF on CPLM's unseen sentences, and +0.0 ChrF (+1.2
+BLEU) on CCC. For scale, three runs of the identical CPLM-only recipe (1639176,
+3490512, 3494672) land within 0.15 ChrF of each other, so the gains are probably
+real but small. They're single-seed, though, and much smaller than the ~27-point
+gap to the Spanish→English control. **More Maya data of this size and kind does not
+close the gap.** Going from ~11k to ~22k pairs is a modest increase; this doesn't
+rule out gains at much larger scale, but it doesn't support "more data" as the main
+fix at the scale actually available.
+
+**2. No interference.** Mixing registers costs nothing on either test set, so the
+combined model is the better single model to carry forward (e.g. for Phase 5).
+
+**3. Registers don't transfer.** The Bible/legal model scores ChrF 12.5 on
+everyday phrases, and the everyday model scores 7.9 on Bible/legal text. Each is far
+below its in-register score. For this model, formal/religious Maya and
+conversational Maya behave almost like different tasks. A system trained only on
+CPLM, the larger and more cited corpus, would be close to useless for everyday
+language, which is the use case that matters for the community-facing goals.
+
+**4. Everyday Maya on unseen topics is the "easiest" setting, and still far behind.**
+ChrF 25.7 on held-out CCC topics, against 48.5 for the Spanish→English control. CCC
+phrases are short (mean 4.7 words on test), so no sources are truncated;
+the gap here isn't a truncation artifact.
+
+**Implication for what to try next.** Steps 2–3 together point away from data
+volume and truncation as the main levers, and toward the model's lack of exposure
+to Maya. Candidate next experiments, cheapest first: (a) continued
+pretraining of mT5 on monolingual Maya text (the YUA-ES-CCC and CPLM Maya sides plus
+any other monolingual text) before fine-tuning; (b) extending the tokenizer with
+Maya subwords learned from the corpus, then the same fine-tuning; (c) a
+multilingual MT model with related coverage (e.g. NLLB-200 fine-tuned on the same
+data), even though it doesn't include Yucatec Maya.
 
 ---
 

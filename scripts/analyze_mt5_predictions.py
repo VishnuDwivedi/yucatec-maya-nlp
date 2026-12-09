@@ -139,6 +139,25 @@ def main():
                 },
             }
 
+    # Step 3: each model (CPLM-only, CCC-only, combined) on both test sets; for the CPLM test
+    # set also the subset whose source does not occur in CPLM train.
+    with open(TRAIN_SRC["maya_es_rerun"], encoding="utf-8") as f:
+        cplm_train = {l.strip() for l in f}
+    step3 = {}
+    for model in ("s3_cplm_only", "s3_ccc_only", "s3_combined"):
+        for test in ("cplm", "ccc"):
+            p = Path(f"results/mt5_{model}_{test}_test_predictions.tsv")
+            if not p.exists():
+                continue
+            rows = load(p)
+            entry = corpus_scores(rows)
+            if test == "cplm":
+                entry["unseen_in_cplm_train"] = corpus_scores(
+                    [r for r in rows if r["source"] not in cplm_train])
+            step3.setdefault(model, {})[test] = entry
+    if step3:
+        out["step3"] = step3
+
     OUT.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps(out, indent=2))
     print(f"\nWrote {OUT}")

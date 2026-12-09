@@ -31,3 +31,6 @@ into this directory under the name above, then commit it.
 | 3490513 | maya_es_src256 | COMPLETED (valid): BLEU 5.16 / ChrF 24.24 |
 | 3491607 | es_en_control  | CANCELLED before start: sol checkout was still on the v1 corpus |
 | 3491642 | es_en_control  | COMPLETED (valid, corpus v2): BLEU 27.67 / ChrF 48.93 |
+| 3494672 | s3_cplm_only   | COMPLETED (valid): CPLM test ChrF 22.01, CCC test ChrF 12.52 (Trainer) |
+| 3494673 | s3_ccc_only    | COMPLETED (valid): CPLM test ChrF 8.28, CCC test ChrF 25.66 (Trainer) |
+| 3494674 | s3_combined    | COMPLETED (valid): CPLM test ChrF 22.42, CCC test ChrF 25.67 (Trainer) |

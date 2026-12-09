@@ -23,6 +23,8 @@ cse576/
 │   ├── yua_es_ccc/                # YUA-ES-CCC Maya <-> Spanish phrase pairs
 │   ├── americasnlp2024_st2/       # AmericasNLP 2024 Shared Task 2 (Maya)
 │   ├── es_en_control/             # Spanish-English control, matched to CPLM (OPUS)
+│   ├── yua_es_ccc_split/          # YUA-ES-CCC split by held-out communicative context
+│   ├── combined_cplm_ccc/         # CPLM + CCC train/dev for Step 3
 │   ├── flores200/                 # FLORES-200 devtest: English, Hindi, Spanish
 │   ├── maya_sign_catalog/         # Classic Maya glyph sign catalog
 │   └── maya_corpus_epigraphic/    # Classic Maya hieroglyphic epigraphic DB (gzipped)
@@ -34,6 +36,9 @@ cse576/
 │   ├── finetune_mt5.py            # Baseline 2: mT5-small fine-tuning (any pair; default Maya->Spanish)
 │   ├── submit_mt5_baseline.sbatch # Slurm batch script for ASU RC `sol` (Baseline 2, job 1639176)
 │   ├── prepare_es_en_control.py   # builds the Spanish->English control corpus
+│   ├── prepare_ccc_split.py       # context-held-out CCC split + combined CPLM+CCC set
+│   ├── analyze_mt5_predictions.py # sentence-level analysis of all mT5 runs
+│   ├── setup_sol_env.sh           # one-time venv on sol for the mT5 jobs
 │   ├── submit_mt5_experiment.sbatch # Slurm: es->en control, Maya rerun, Maya src-len-256 ablation
 │   ├── prepare_glyph_classification.py # Phase 3 start: build glyph word_class dataset
 │   └── train_glyph_classifier.py  # Phase 3 start: ResNet18 transfer learning + 5-fold CV
@@ -251,6 +256,14 @@ error analysis, and next steps. Short version:
   CPLM's legal test half overlaps heavily with train (66.5% of sources); on
   unseen sentences Maya→es is BLEU 3.44 / ChrF 20.3. Details in
   `docs/NEXT_STEPS.md` (Step 2 results) and `results/mt5_prediction_analysis.json`.
+
+- **Combined CPLM + YUA-ES-CCC retrain (Step 3):** done. YUA-ES-CCC is split by
+  held-out communicative context (it's built from conjugation paradigms, so a
+  phrase-level split leaks). Doubling the data (22,318 pairs) gives at most
+  +0.4–0.5 ChrF on either test set. The registers don't transfer: a CPLM-only
+  model gets ChrF 12.5 on everyday phrases, a CCC-only model 7.9 on Bible/legal
+  text. Best everyday score on unseen topics: ChrF 25.7 (combined). Details in
+  `docs/NEXT_STEPS.md` (Step 3 results).
 
 **Next steps and the reasoning behind their order:** see
 [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md).

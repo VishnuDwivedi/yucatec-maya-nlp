@@ -1,0 +1,1589 @@
+idx	source	reference	hypothesis	src_tokens	src_words	src_truncated	sent_chrf
+0	Táan in bin ich kool	Estoy yendo a la milpa	Estás yendo a clases a la milpa	13	5	0	56.23
+1	Táan a bin ich kool	Estás yendo a la milpa	Está yendo a clases a la milpa	14	5	0	61.53
+2	Táan u bin tu kool	Está yendo a su milpa	Está yendo a su milpa	14	5	0	100.0
+3	Táan u bino'ob ich kool	Ellos están yendo a la milpa	Ellos están yendo a clases a la milpa	17	5	0	85.39
+4	Táan a bine'ex ich kool	Ustedes están yendo a la milpa	Ustedes están haciendo comida en la milpa	16	5	0	63.49
+5	Táan ek bin ich kool	Estamos yendo a la milpa	Está yendo a clases a la milpa	14	5	0	53.62
+6	Yaan wáaj in bin ich kool	¿Voy a ir a la milpa?	¿Iré a clases a la milpa?	16	6	0	47.64
+7	Yaan wáaj a bin ich kool	¿Vas a ir a la milpa?	¿Irás a ir a clases a la milpa?	17	6	0	59.74
+8	Yaan wáaj u bin ich kool	¿Él va a ir a la milpa?	¿Ella va a ir a clases a la milpa?	17	6	0	60.71
+9	Yaan wáaj u bin ich kool	¿Ella va a ir a la milpa?	¿Ella va a ir a clases a la milpa?	17	6	0	81.92
+10	Yaan wáaj u bino'ob ich kool	¿Ellos van a ir a la milpa?	¿Ellos irán a ir a clases a la escuela?	20	6	0	36.21
+11	Yaan wáaj u bino'ob ich kool	¿Ellas van a ir a la milpa?	¿Ellos irán a ir a clases a la escuela?	20	6	0	31.07
+12	Yaan wáaj a bine'ex ich kool	¿Ustedes irán a la milpa?	¿Ustedes irán a su milpa?	19	6	0	74.6
+13	Yaan wáaj ek bin ich kool	¿Iremos a la milpa?	¿Irás a ir a clases a la escuela?	17	6	0	21.23
+14	Yaan in bin wáaj ich kool	¿Voy a ir a la milpa?	¿Iré a clases a la milpa?	16	6	0	47.64
+15	Yaan a bin wáaj ich kool	¿Vas a ir a la milpa?	¿Irás a ir a clases a la milpa?	17	6	0	59.74
+16	Yaan u bin wáaj ich kool	¿Él va a ir a la milpa?	¿Vas a ir a clases a la milpa?	17	6	0	52.26
+17	Yaan u bin wáaj ich kool	¿Ella va a ir a la milpa?	¿Vas a ir a clases a la milpa?	17	6	0	49.26
+18	Yaan u bino'ob wáaj ich kool	¿Ellos van a ir a la milpa?	¿Ellos irán a ir a clases a la milpa?	20	6	0	60.46
+19	Yaan u bino'ob wáaj ich kool	¿Ellas van a ir a la milpa?	¿Ellos irán a ir a clases a la milpa?	20	6	0	55.21
+20	Yaan a bine'ex wáaj ich kool	¿Ustedes irán a la milpa?	¿Ustedes irán a clases a la milpa?	19	6	0	83.84
+21	Yaan ek bin wáaj ich kool	¿Nosotros iremos a la milpa?	¿Estás yendo a clases a la escuela?	17	6	0	13.65
+22	Yaan ek bin wáaj ich kool	¿Nosotras iremos a la milpa?	¿Estás yendo a clases a la escuela?	17	6	0	15.01
+23	Yaan in bin ich kool wáaj	¿Voy a ir a la milpa?	¿Iré a ir a clases a la milpa?	16	6	0	53.09
+24	Yaan a bin ich kool wáaj	¿Vas a ir a la milpa?	¿Irás a ir a clases a la milpa?	17	6	0	59.74
+25	Yaan u bin ich kool wáaj	¿Él va a ir a la milpa?	¿Irás a ir a clases a la milpa?	17	6	0	51.62
+26	Yaan u bin ich kool wáaj	¿Ella va a ir a la milpa?	¿Irás a ir a clases a la milpa?	17	6	0	48.71
+27	Yaan u bino'ob ich kool wáaj	¿Ellos van a ir a la milpa?	¿Ellos irán a ir a clases a la escuela?	20	6	0	36.21
+28	Yaan u bino'ob ich kool wáaj	¿Ellas van a ir a la milpa?	¿Ellos irán a ir a clases a la escuela?	20	6	0	31.07
+29	Yaan a bine'ex ich kool wáaj	¿Ustedes irán a la milpa?	¿Ustedes irán a su milpa?	19	6	0	74.6
+30	Yaan k bin ich kool wáaj	¿Iremos a la milpa?	¿Irás a ir a clases a la escuela?	16	6	0	21.23
+31	Máax ku bin ich kool	¿Quién va ir a la milpa?	¿Quién vas a ir a clases a la milpa?	14	5	0	71.24
+32	Ma' táan in bin ich kooli'	No estoy yendo a la milpa	No voy a ir a clases	16	6	0	13.35
+33	Ma' táan a bin ich kooli'	No estás yendo a la milpa	No voy a ir a clases	17	6	0	13.3
+34	Ma' táan u bin ich kooli'	Él no está yendo a la milpa	No está yendo a su escuela	17	6	0	47.9
+35	Ma' táan u bino'ob ich kooli'	Ellos no están yendo a la milpa	No están yendo a su escuela	20	6	0	45.79
+36	Ma' táan a bine'ex ich kooli'	Ustedes no están yendo a la milpa	No están ustedes yendo a su escuela	19	6	0	42.79
+37	Ma' táan ek bin ich kooli'	No estamos yendo a la milpa	No voy a ir a clases a la escuela	17	6	0	14.96
+38	Táan wáaj a bin ich kool	¿Estás yendo a la milpa?	¿Estás yendo a clases a la milpa?	17	6	0	82.93
+39	Táan wáaj u bin ich kool	¿Él está yendo a la milpa?	¿Está yendo a clases a la milpa?	17	6	0	67.94
+40	Táan wáaj u bino'ob ich kool	¿Ellos están yendo a la milpa?	¿Ellos están yendo a clases a la milpa?	20	6	0	86.66
+41	Táan wáaj a bine'ex ich kool	¿Ustedes están yendo a la milpa?	¿Ustedes están haciendo comida en la milpa?	19	6	0	66.33
+42	Táan wáaj ek bin ich kool	¿Nosotros estamos yendo a la milpa?	¿Estás yendo a clases a la milpa?	17	6	0	46.02
+43	Bix a bin ich kool	¿Cómo vas a la milpa?	¿Cómo vas a clases a la milpa?	14	5	0	83.99
+44	Sáansamal wáaj ka bin ich kool	¿Todos los días vas a la milpa?	¿Todos los días vas a clases a la milpa?	17	6	0	89.58
+45	Máax yéetel ka bin ich kool	¿Con quién vas a la milpa?	¿Quién vas a ir a clases a la escuela?	18	6	0	36.43
+46	Sáansamal kin bin ich kool	Todos los días voy a la milpa	Todos los dias voy a la milpa	15	5	0	82.1
+47	Sáansamal ku bino'ob ich kool	Todos los días ellos van a la milpa	Ellos van a comprar en la milpa	17	5	0	41.23
+48	Sáansamal ka bine'ex ich kool	Todos los días ustedes van a la milpa	Ustedes van a comprar en la milpa	16	5	0	45.11
+49	Ma' jbinen ich kool bejla'e'	Hoy no fui a la milpa	No me veo en la plaza	19	5	0	11.53
+50	Sáamal in bin ich kool	Mañana voy a la milpa	Acostumbro ir a clases a la milpa	14	5	0	35.25
+51	Jo'oljeake' jbinen ich kool	Ayer fui a la milpa	En la noche ustedes viven en la milpa	17	4	0	31.89
+52	Yaan wáaj a bin sáamal ich kool	¿Vas a ir a la milpa mañana ?	¿Irás a ir a clases a la escuela?	20	7	0	21.39
+53	U kool in na'e' nojoch	La milpa de mi mamá es grande	Su mamá es grande	16	5	0	50.41
+54	U kool in yuume' nojoch	La milpa de mi papá es grande	Su papá es grande	15	5	0	50.41
+55	U kool in kiike' nojoch	La milpa de mi hermana es grande	Su hermana es grande	15	5	0	57.35
+56	U kool in suku'une' nojoch	La milpa de mi hermano es grande	Su hermano es grande	16	5	0	57.35
+57	U kool in na'e' chichan	La milpa de mi mamá es pequeña	Su cuñada es pequeña	16	5	0	34.83
+58	U kool in yuume' chichan	La milpa de mi papá es pequeña	Su papá es pequeño	15	5	0	47.85
+59	U kool in kiike' chichan	La milpa de mi hermana es pequeña	Su hermana es pequeña	15	5	0	59.25
+60	U kool in suku'une' chichan	La milpa de mi hermano es pequeña	Su hermano es pequeño	16	5	0	54.82
+61	Le Ich koolo' jats'uts	La milpa es bonita	El pueblo es bonito	17	4	0	37.59
+62	Le ich koolo' nojoch	La milpa es grande	Le barre de allá	14	4	0	10.36
+63	Le ich koolo' chichan	La milpa es pequeña	Le chico es pequeño	14	4	0	41.85
+64	Ma' in k'áat bin ich kooli'	No quiero ir a la milpa	No me voy a estudiar	18	6	0	10.47
+65	Túumben in kool	Mi milpa es nueva	Acostumbro desayunar en la milpa	13	3	0	23.3
+66	Jach úuchben in kool	Mi milpa es muy antigua	Es muy antiguo mi milpa	15	4	0	65.21
+67	Ka'abeje' yaan in bin ich kool	Pasado mañana voy a ir a la milpa	A lo mejor voy a ir a clases a la milpa	18	6	0	45.15
+68	Ka'abeje' yaan a bin ich kool	Pasado mañana tú irás a la milpa	Ella va a ir a clases a la milpa	19	6	0	34.31
+69	Ka'abeje' yaan u bino'ob tu koolo'ob	Pasado mañana ellos irán a su milpa	Ellos irán a su casa de ellos	25	6	0	43.96
+70	Ka'abeje' yaan a bine'ex ta koole'ex	Pasado mañana ustedes irán a su milpa	Ustedes irán a sus milpa	24	6	0	49.98
+71	Ki'imak in wóol in bin ich kool	Soy feliz yendo a la milpa	A lo mejor voy a ir a clases a la milpa	19	7	0	32.77
+72	Ki'imak a wóol a bin ich kool	Eres feliz yendo a tu milpa	Yo tengo que ir a clases a la escuela	21	7	0	12.2
+73	Ki'imak a wóol a bin ich kool	¿Eres feliz yendo a la milpa?	Yo tengo que ir a clases a la escuela	21	7	0	13.53
+74	Ki'imak u yóolo'ob u bino'ob tu koolo'ob	Son felices yendo a sus milpas	Ellos saben cómo nacieron en su solar	29	7	0	15.42
+75	Jach k'a'abéet a bin ich kool	Es muy importante que vayas a tu milpa	Es muy importante que yo vaya a clases a la milpa	21	6	0	66.71
+76	Jach k'a'abéet in bin ich kool	Es muy importante que yo vaya a la milpa	Es muy importante que yo vaya a la milpa	20	6	0	100.0
+77	Ma' jach k'a'abéet in bin ich kooli'	No es muy importante que yo vaya a la milpa	No es muy importante que yo vaya a la escuela	23	7	0	83.99
+78	Jach k'a'abéet u bin tu kool	Es muy importante que vaya a su milpa	Es muy importante que vaya al mercado	21	6	0	75.56
+79	Ma' jach k'a'abéet u bin tu kooli'	No es muy importante que vaya a su milpa	No es muy importante que yo vaya a su casa	24	7	0	74.17
+80	Jach k'a'abéet u bino'ob tu koolo'ob	Es muy importante que vayan a su milpa	Ellos saben cómo son sus casas	27	6	0	8.43
+81	Ma' jach k'a'abéet u bino'ob tu koolo'obi'	No es muy importante que vayan a su milpa	No es muy importante que ellos vayas a su casa	30	7	0	64.87
+82	Jach k'a'abéet a bine'ex ta koole'ex	Es muy importante que ustedes vayan a su milpa	Ustedes no irán a sus casas	26	6	0	19.37
+83	Ma' jach k'a'abéet a bine'ex ta koole'exi'	No es muy importante que ustedes vayan a su milpa	No es muy importante que ustedes vayan a sus casas	30	7	0	86.59
+84	Jach k'a'abéet wáaj a bin ich kool	¿Es importante que vayas a tu milpa?	¿Es muy importante que yo vaya a clases a la milpa?	24	7	0	57.77
+85	Jach k'a'abéet wáaj in bin ich kool	¿Es muy importante que yo vaya a la milpa?	¿Es muy importante que yo vaya a clases a la milpa?	23	7	0	90.42
+86	Ma' wáaj jach k'a'abéet in bin ich kooli'	¿No es muy importante que yo vaya a tu milpa?	No es muy importante que yo vaya a la escuela?	26	8	0	74.95
+87	Jach k'a'abéet wáaj u bin ich kool	¿Es muy importante que él vaya a su milpa?	¿Es muy importante que yo vaya a la milpa?	24	7	0	71.24
+88	Jach k'a'abéet wáaj a bin ich kooli'	¿Es muy importante que ella vaya a su milpa?	¿Es muy importante que yo vaya a la escuela?	25	7	0	61.47
+89	Ma' wáaj jach k'a'abéet u bin tu kooli'	¿No es muy importante que vaya a su milpa?	¿No es muy importante que ella va a su casa?	27	8	0	66.7
+90	Jach k'a'abéet wáaj u bino'ob tu koolo'obi'	¿Es muy importante que ellos vayan a sus milpas?	¿Ellos van a su casa de ellos?	31	7	0	27.38
+91	Ma' wáaj jach k'a'abéet u bino'ob tu koolo'obi'	¿No es muy importante que ellos vayan a sus milpas?	No sabemos cómo es su edad?	33	8	0	10.62
+92	Jach k'a'abéet wáaj a bine'ex ta koole'ex	¿Es muy importante que ustedes vayan a sus milpas?	¿Ustedes irán a sus casas?	29	7	0	21.35
+93	Ma' wáaj jach k'a'abéet a bine'ex ta koole'exi'	¿No es muy importante que ustedes vayan a sus milpas?	No sabemos de dónde son ustedes?	33	8	0	18.64
+94	Yaan nikte'ob tin kool	Hay flores en mi milpa	Tienen ellos el mercado	15	4	0	12.84
+95	Yaan nalo'ob tin kool	Hay elotes en mi milpa	Ellos van a ir a mi milpa	15	4	0	33.35
+96	J-jaanen ich in kool	Comí en mi milpa	Yo tengo clases	14	4	0	7.8
+97	J-Jaano'on tu kool	Comimos en su milpa	Nosotras tenemos clases de platano	15	3	0	13.6
+98	J-Jaane'ex ich in kool	Ustedes comieron en mi milpa	Ustedes tengo cabello blanco	16	4	0	27.88
+99	J-jaanech ich u kool	Comiste en su milpa	Es muy importante que vaya a su milpa	15	4	0	34.85
+100	Jbinen yéetel in éetailo'ob janal ich kool	Fui con mis amigos a comer a la milpa	Acostumbro comer un aguacate con mis amigos	25	7	0	45.41
+101	Jbinech yéetel a éetailo'ob janal ich kool	Fuiste con tus amigos a comer a la milpa	Cuántos años tienen ellos?	26	7	0	11.7
+102	Ba'ax k'iin a bin ich kool	¿Qué día irás a la milpa?	¿Qué día irás a mi escuela?	20	6	0	61.07
+103	Ba'ax k'iin u bin tu kool	¿Qué día irá ella a su milpa?	¿Qué día irá él a su escuela?	20	6	0	46.52
+104	Ba'ax k'iin u bin tu kool	¿Qué día irá él a su milpa?	¿Qué día irá él a su escuela?	20	6	0	69.01
+105	Ba'ax k'iin a bine'ex ta koole'ex	¿Qué día irán ustedes a sus milpas?	¿Qué día irán ustedes a sus milpa?	25	6	0	93.71
+106	Ba'ax k'iin u bino'ob tu koolo'ob	¿Qué día irán ellos a sus milpas?	¿Qué día irán ellos a su escuela?	26	6	0	69.66
+107	Xeen ich kool	¡Vete a la milpa!	Yo tengo clases	11	3	0	8.64
+108	Xeene'ex ta koole'ex	¡Váyanse a su milpa!	Ustedes están barriendo	16	3	0	7.55
+109	Lep' a wóol ka a xi'ikech ich kool	Apúrate para que te vayas a tu milpa	Ellos no irán a la escuela	23	8	0	6.71
+110	Jweenen ich kool	Dormí en la milpa	En la noche tengo clases	13	3	0	12.46
+111	Jweenech ich kool	Dormiste en la milpa	Es muy necesario que yo vaya	13	3	0	9.16
+112	Jweeno'ob ich kool	Ellos durmieron en mi milpa	Ellos viven en la milpa	15	3	0	30.2
+113	Jweeno'ob ich kool	Ellas durmieron en mi milpa	Ellos viven en la milpa	15	3	0	25.87
+114	Jweene'ex ich kool	Ustedes durmieron en mi milpa	Ustedes viven en la milpa	14	3	0	36.84
+115	Ook'in in bin ich kool	En la noche iré a la milpa	Yo voy a ir a clases a la milpa	15	5	0	37.12
+116	Ook'in a bin ich kool	En la noche irás a la milpa	Yo voy a ir a clases a la milpa	16	5	0	40.93
+117	Ook'in u bino'ob tu koolo'ob	En la noche ellos irán a sus milpas	Ellos saben de dónde son?	22	5	0	12.79
+118	Ook'in a bine'ex ta koole'ex	En la noche ustedes irán a sus milpas	Ustedes irán a sus casas	21	5	0	47.86
+119	Ko'one'ex ich kool	Vámonos a la milpa	Ustedes saben de dónde es	14	3	0	4.18
+120	Ko'ox ich kool	Vamos a la milpa	Yo soy de barrio	12	3	0	6.52
+121	Táan in meyaj ich kool	Estoy trabajando en la milpa	Está trabajando en la escuela	14	5	0	58.33
+122	Táan a meyaj ich kool	Estás trabajando en la milpa	Está trabajando en la escuela	15	5	0	61.96
+123	Táan u meyaj tu kool	Está trabajando en su milpa	Está trabajando en la escuela	15	5	0	67.2
+124	Táan u meyajo'ob ich kool	Ellos están trabajando en la milpa	Ellos están yendo a clases a la escuela	17	5	0	36.51
+125	Táan u meyajo'ob ich kool	Ellas están trabajando en la milpa	Ellos están yendo a clases a la escuela	17	5	0	29.43
+126	Táan a meyaje'ex ich kool	Ustedes están trabajando en la milpa	Ustedes están haciendo comida en la milpa	17	5	0	58.37
+127	Táan ek meyaj ich kool	Estamos trabajando en la milpa	Está trabajando en la escuela	15	5	0	55.0
+128	Tin meentik janal ich kool	Estoy cocinando en la milpa	Mi comida hace comida	15	5	0	10.68
+129	Ta meentik janal ich kool	Estás cocinando en la milpa	En tu tienda comida	15	5	0	13.27
+130	Tu meentik janal ich kool	Está cocinando en la milpa	En la noche comí en la milpa	15	5	0	41.26
+131	Tu meentiko'ob janal ich kool	Ellos están cocinando en la milpa	Ellos están haciendo comida en la milpa	17	5	0	60.41
+132	Ta meentike'ex janal ich kool	Ustedes están cocinando en la milpa	Ustedes están haciendo comida en la milpa	17	5	0	63.28
+133	Táan in meentik janal ich kool	Estoy cocinando en la milpa	Estás haciendo comida en la milpa	17	6	0	44.02
+134	Táan a meentik janal ich kool	Estás cocinando en la milpa	Estás haciendo comida en la milpa	18	6	0	50.79
+135	Táan u meentik janal ich kool	Está cocinando en la milpa	Está haciendo comida en la milpa	18	6	0	49.2
+136	Táan u meentiko'ob janal ich kool	Ellos están cocinando en la milpa	Ellos están haciendo comida en la milpa	20	6	0	60.41
+137	Táan a meentike'ex janal ich kool	Ustedes están cocinando en la milpa	Ustedes están haciendo comida en la milpa	20	6	0	63.28
+138	Tene' kin bin páak ich kool	Yo voy a deshierbar la milpa	Yo voy a ir a clases a la escuela	17	6	0	24.79
+139	Tene' kin bin páak tu kool	Yo voy a deshierbar su milpa	Yo voy a ir a clases a la escuela	17	6	0	24.05
+140	Teche' ka bin páak ich kool	Tú vas a deshierbar la milpa	Tú vas a ir a clases a la escuela	16	6	0	24.79
+141	Teche' ka bin páak tu kool	Tú vas a deshierbar su milpa	Tú vas a clases a la escuela	16	6	0	23.26
+142	Teche' ma' táan a bin páak tu kooli'	Tú no estás yendo a deshierbar su milpa	Tú no estás yendo a clases a la escuela	22	8	0	47.2
+143	Leti'e' ku bin páak ich kool	Ella va a deshierbar la milpa	Ella va a ir a clases a la milpa	18	6	0	45.05
+144	Leti'e' ku bin páak ich kool	Él va a deshierbar la milpa	Ella va a ir a clases a la milpa	18	6	0	31.89
+145	Leti'e' ku bin páak ich a kool	Ella va a deshierbar a tu milpa	Ella va a ir a clases a la escuela	20	7	0	27.36
+146	Leti'e' ku bin páak ich a kool	Él va a deshierbar a tu milpa	Ella va a ir a clases a la escuela	20	7	0	13.61
+147	To'one kek bin páak ich kool	Nosotros vamos a deshierbar la milpa	Nosotros vamos a clases a la escuela	16	6	0	45.87
+148	To'one' kek bin páak tu kool	Nosotros vamos a deshierbar su milpa	Nosotros vamos a clases a la escuela	17	6	0	45.31
+149	Te'exe' ka bine'ex páak tu kool	Ustedes van a deshierbar su milpa	Ustedes van a ir a su escuela	19	6	0	41.83
+150	Te'exe' ka taale'ex páak ich kool	Ustedes vienen a deshierbar la milpa	Ustedes no tienen a clases a la escuela	20	6	0	32.64
+151	In koole' nojoch	Mi milpa es grande	Mi papá es grande	13	3	0	50.53
+152	In koole' chichan	Mi milpa es pequeña	Mi cuñada es pequeña	13	3	0	57.18
+153	Ya'abach koolo'ob Yaan ten	Tengo muchas milpas	Ellos tienen clases de Valladolid	18	4	0	10.4
+154	Tin manaj u k'áaxil uti'al in beetik in kool	Compré el monte para hacer mi milpa	Ellos hacen comida en mi casa	25	9	0	15.77
+155	Ta manaj u k'áaxil a beetik a kool	Compraste el monte para hacer tu milpa	Su esposa hace tu tarea	23	8	0	16.34
+156	Ta manaj wáaj u k'áaxil uti'al a beetik a kool	¿Compraste el monte para hacer tu milpa?	¿Ustedes van a comer tu ropa?	30	10	0	18.05
+157	Ma' tin manaj u k'áaxil uti'al in kooli'	No compré el monte para mi milpa	No compré su examen de mi hijo	25	8	0	30.6
+158	Yaan in manik u k'áaxil uti'al in kool	Compraré el monte para mi milpa	Acostumbro comprar su ropa con mi hermana	24	8	0	23.1
+159	Yaan wáaj a manik u k'áaxil uti'al a kool	¿Comprarás el monte para tu milpa?	¿Ella compra su ropa?	29	9	0	18.65
+160	Yaan wáaj u manik u k'áaxil uti'al u kool	¿Comprará el monte para su milpa?	¿El compra su ropa?	29	9	0	21.76
+161	Mix táan u manik u k'áaxil uti'al u kooli'	Ni está comprando el monte para su milpa	Ni compra él su ropa	28	9	0	19.39
+162	Jsi'ib u k'áaxil uti'al in kool	Me regalaron el monte para mi milpa	Su edad de mi hijo es pequeña	23	6	0	7.22
+163	Jsi'ib u k'áaxil uti'al u kool	Le regalaron el monte para su milpa	Su edad de su hijo es pequeña	24	6	0	7.22
+164	Maana'ab u k'áaxil uti'al in kool	Compraron para mí el monte para mi milpa	Ellos van a ir al mercado	23	6	0	8.81
+165	Maana'ab u k'áaxil uti'al a kool	Compraron para tí el monte para tu milpa	Ellos van a su escuela	24	6	0	6.13
+166	Tin konaj u k'áaxil in kool	Vendí el monte de mi milpa	Ellos sembrarán la cabeza de mi hijo	18	6	0	14.24
+167	Ta konaj u k'áaxil a kool	Vendiste el monte de mi milpa	Su cuñada tiene cabello largo	19	6	0	9.01
+168	Ta konaj wáaj u k'áaxil a kool	¿Vendiste el monte de tu milpa?	¿Ella puede tomar la cabeza?	22	7	0	13.97
+169	Je'el wáaj a konik u k'áaxil a koole'	¿Venderías el monte de tu milpa?	¿Ella tiene el pedazo de tu ropa?	28	8	0	21.43
+170	Ma' tin konaj u k'áaxil in kooli'	No vendí el monte de mi milpa	No compré su examen de mi escuela	21	7	0	19.42
+171	Ma' táan in konik u k'áaxil in kooli'	No estoy vendiendo el monte de mi milpa	No vendo su ropa	23	8	0	13.41
+172	Ma' tu konaj u k'áaxil u kooli'	No vendió el monte de su milpa	No venden su escuela	22	7	0	25.8
+173	Ma' táan u konik u k'áaxil u kool	No vende el monte de su milpa	No está comiendo su ropa	24	8	0	16.69
+174	Luuk'sa'ab u k'áaxil in kool	Quitaron el monte de mi milpa	Acostumbro desayunar en la escuela	22	5	0	13.34
+175	Luuk'sa'ab u k'áaxil a kool	Quitaron el monte de tu milpa	Ellos acostumbran desayunar en la escuela	23	5	0	14.7
+176	Luuk'sa'ab u k'áaxil u kool	Quitaron el monte de su milpa	Ellos acostumbran desayunar en la escuela	23	5	0	15.33
+177	Yaan ten jump'éel kool	Tengo una milpa	Hay un niño	15	4	0	9.69
+178	Yaan ten ka'ap'éel kool	Tengo dos milpas	Tienen dos plantas	17	4	0	19.05
+179	Yaan ten óoxp'éel kool	Tengo tres milpas	Tienen ellos un ólos	18	4	0	10.9
+180	Yaan ten kanp'éel kool	Tengo cuatro milpas	Tienen ella un pedazo de pollo	16	4	0	10.8
+181	Yaan tech jump'éel kool	Tienes una milpa	Hay un niño	15	4	0	7.8
+182	Yaan tech ka'ap'éel kool	Tienes dos milpas	Tienen ellos dos plantas	17	4	0	33.17
+183	Yaan tech óoxp'éel kool	Tienes tres milpas	Hay un pedazo de kool	18	4	0	6.17
+184	Yaan tech kanp'éel kool	Tienes cuatro milpas	Tienen nuestro clase de cocina	16	4	0	27.64
+185	Tene' kin bin paak'áal ich kool	Yo voy a sembrar en la milpa	Yo voy a ir a clases a la escuela	20	6	0	28.08
+186	Tene' kin bin paak'áal tu kool	Yo voy a sembrar en su milpa	Yo voy a ir a la escuela	20	6	0	25.93
+187	Teche' ka bin paak'áal ich kool	Tú vas a sembrar en la milpa	Tú vas a ir a clases a la escuela	19	6	0	28.08
+188	Teche' ka bin paak'áal tu kool	Tú vas a sembrar en su milpa	Tú vas a ir al mercado por la noche	19	6	0	25.22
+189	Teche' ma' táan a bin paak'áal tu kool	Tú no vas a sembrar en su milpa	Tú no estás yendo a la escuela	24	8	0	15.62
+190	Leti'e' ku bin paak'áal ich kool	Ella va a sembrar en la milpa	Ella va a ir a la escuela	21	6	0	31.34
+191	Leti'e' ku bin paak'áal ich kool	Él va a sembrar en la milpa	Ella va a ir a la escuela	21	6	0	15.62
+192	Leti'e' ku bin paak'áal ich a kool	Ella va a sembrar en tu milpa	Ella va a ir a la escuela	23	7	0	29.8
+193	Leti'e' ku bin paak'áal ich a kool	Él va a sembrar en tu milpa	Ella va a ir a la escuela	23	7	0	13.96
+194	To'one' kek bin paak'áal ich kool	Nosotros vamos a sembrar la milpa	Nosotros vamos a ir a clases a la escuela	20	6	0	51.33
+195	To'one' táan ek bin paak'áal tu kool	Nosotros estamos yendo a sembrar en su milpa	Nosotros estamos yendo a la escuela	23	7	0	59.05
+196	Te'exe' ka bine'ex paak'áal tu kool	Ustedes van a sembrar en su milpa	Ustedes van a comprar en su cocina	22	6	0	54.37
+197	Te'exe' ka taale'ex paak'áal ich kool	Ustedes vienen a sembrar en la milpa	Ustedes no tienen a clases a la escuela	23	6	0	35.25
+198	Tene' kin pak'ik nal tin kool	Yo siembro elote en mi milpa	Yo siembro elote en mi milpa	19	6	0	100.0
+199	Teche' ka pak'ik nal ta kool	Tú siembras elote en tu milpa	Tú siembras chile en tu solar	18	6	0	49.73
+200	Leti'e' ku pak'ik nal tu kool	Él siembra elote en su milpa	Ella siembra chile en su milpa	20	6	0	57.88
+201	Leti'e' ku pak'ik nal tu kool	Ella siembra elote en su milpa	Ella siembra chile en su milpa	20	6	0	71.03
+202	To'one' kek pak'ik nal tek kool	Nosotros sembramos elote en nuestra milpa	Nosotros sembramos nance en nuestro solar	19	6	0	64.18
+203	Te'exe' ka pak'ike'ex nal ta koole'ex	Ustedes siembran elote en su milpa	Ustedes siembran nance en tu solar	24	6	0	53.93
+204	Leti'obe' ku pak'iko'ob nal tu koolo'ob	Ellos siembran elote en su milpa	Ellos siembran plátano en su solar	26	6	0	51.87
+205	Tene' kin pak'ik chak nal tin kool	Yo siembro elote rojo en mi milpa	Yo siembro ñame en mi milpa	20	7	0	55.19
+206	Teche' ka pak'ik chak nal ta kool	Tú siembras elote rojo en tu milpa	Tú siembras ñame en tu solar	19	7	0	40.4
+207	Leti'e' ku pak'ik chak nal tu kool	Él siembra elote rojo en su milpa	Ella siembra nance en su solar	21	7	0	29.17
+208	Leti'e' ku pak'ik chak nal tu kool	Ella siembra elote rojo en su milpa	Ella siembra nance en su solar	21	7	0	41.87
+209	To'one' kek pak'ik chak nal tek kool	Nosotros sembramos elote rojo en nuestra milpa	Nosotros sembramos ñame en nuestro solar	20	7	0	58.77
+210	Te'exe' ka pak'ike'ex chak nal ta koole'ex	Ustedes siembran elote rojo en sus milpas	Ustedes siembran ñame en tu solar	25	7	0	46.49
+211	Leti'obe' ku pak'iko'ob chak nal tu koolo'ob	Ellos siembran elote rojo en sus milpas	Ellos siembran ñame en su solar	27	7	0	47.3
+212	Tene' kin pak'ik k'ank'an nal tin kool	Yo siembro elote amarillo en mi milpa	Yo siembro calabaza en mi milpa	25	7	0	48.35
+213	Teche' ka pak'ik k'ank'an nal ta kool	Tú siembras elote amarillo en tu milpa	Tú siembras calabaza en tu solar	24	7	0	35.93
+214	Leti'e' ku pak'ik k'ank'an nal tu kool	Él siembra elote amarillo en su milpa	Ella siembra calabaza en su solar	26	7	0	28.12
+215	Leti'e' ku pak'ik k'ank'an nal tu kool	Ella siembra elote amarillo en su milpa	Ella siembra calabaza en su solar	26	7	0	38.68
+216	To'one' kek pak'ik k'ank'an nal k kool	Nosotros sembramos elote amarillo en nuestra milpa	Nosotros sembramos calabaza en la escuela	25	7	0	42.94
+217	Te'exe' ka pak'ike'ex k'ank'an nal ta koole'ex	Ustedes siembran elote amarillo en sus milpas	Ustedes siembran calabaza en tu solar	30	7	0	42.15
+218	Leti'obe' ku pak'iko'ob k'ank'an nal tu koolo'ob	Ellos siembran elote amarillo en sus milpas	Ellos siembran calabaza en su solar	32	7	0	42.6
+219	Tene' kin pak'ik box nal tin kool	Yo siembro elote negro en mi milpa	Yo siembro ñame en mi milpa	20	7	0	53.39
+220	Teche' ka pak'ik box nal ta kool	Tú siembras elote negro en tu milpa	Tú siembras tomate en tu solar	19	7	0	40.35
+221	Leti'e' ku pak'ik box nal tu kool	Él siembra elote negro en su milpa	Ella siembra chile en su milpa	21	7	0	45.26
+222	Leti'e' ku pak'ik box nal tu kool	Ella siembra elote negro en su milpa	Ella siembra chile en su milpa	21	7	0	57.15
+223	To'one' tek pak'ik box nal tek kool	Nosotros sembramos elote negro en nuestra milpa	Nosotros sembramos chile en nuestro solar	20	7	0	57.22
+224	Te'exe' ka pak'ike'ex box nal ta koole'ex	Ustedes siembran elote negro en sus milpas	Ustedes siembran chile en tu solar	25	7	0	46.04
+225	Leti'obe' ku pak'iko'ob box nal tu koolo'ob	Ellos siembran elote negro en sus milpas	Ellos siembran tortilla en su solar	27	7	0	46.39
+226	Tene' kin pak'ik xmejen nal tin kool	Yo siembro la variedad de elote pequeño en mi milpa	Yo siembro elote en mi milpa	23	7	0	43.73
+227	Teche' ka pak'ik xmejen nal ta kool	Tú siembras la variedad de elote pequeño en tu milpa	Tú siembras tortilla en tu solar	22	7	0	29.72
+228	Leti'e' ku pak'ik xmejen nal tu kool	Él siembra la variedad de elote pequeño en su milpa	Ella siembra calabaza en su solar	24	7	0	22.45
+229	Leti'e' ku pak'ik xmejen nal tu kool	Ella siembra la variedad de elote pequeño en su milpa	Ella siembra calabaza en su solar	24	7	0	31.18
+230	To'one' kek pak'ik xmejen nal tek kool	Nosotros sembramos la variedad de elote pequeño en nuestra milpa	Nosotros sembramos ñame en la escuela	23	7	0	37.18
+231	Te'exe' ka pak'ike'ex xmejen nal ta koole'ex	Ustedes siembran la variedad de elote pequeño en sus milpas	Ustedes siembran calabaza en tu solar	28	7	0	34.51
+232	Leti'obe' ku pak'iko'ob xmejen nal tu koolo'ob	Ellos siembran la variedad de elote pequeño en sus milpas	Ellos siembran calabaza en su solar	30	7	0	34.52
+233	Tene' kin pak'ik bu'ul tin kool	Yo siembro frijol en mi milpa	Yo siembro frijol en mi milpa	20	6	0	100.0
+234	Teche' ka pak'ik bu'ul ta kool	Tú siembras frijol en tu milpa	Tú siembras frijol en tu solar	19	6	0	78.98
+235	Leti'e' ku pak'ik bu'ul tu kool	Él siembra frijol en su milpa	Ella siembra frijol en su milpa	21	6	0	89.66
+236	Leti'e' ku pak'ik bu'ul tu kool	Ella siembra frijol en su milpa	Ella siembra frijol en su milpa	21	6	0	100.0
+237	To'one' kek pak'ik bu'ul tek kool	Nosotros sembramos frijol en nuestra milpa	Nosotros sembramos frijol en nuestro solar	20	6	0	83.47
+238	Te'exe' ka pak'ike'ex bu'ul ta koole'ex	Ustedes siembran frijol en sus milpas	Ustedes siembran frijol en su solar	25	6	0	81.74
+239	Leti'obe' ku pak'iko'ob bu'ul tu koolo'ob	Ellos siembran frijol en sus milpas	Ellos siembran frijol en su solar	27	6	0	80.38
+240	Tene' kin pak'ik k'úum tin kool	Yo siembro calabaza en mi milpa	Yo siembro calabaza en mi milpa	21	6	0	100.0
+241	Teche' ka pak'ik k'úum ta kool	Tú siembras calabaza en tu milpa	Tú siembras calabaza en tu solar	20	6	0	80.73
+242	Leti'e' ku pak'ik k'úum tu kool	Él siembra calabaza en su milpa	Ella siembra calabaza en su cocina	22	6	0	70.81
+243	Leti'e' ku pak'ik k'úum tu kool	Ella siembra calabaza en su milpa	Ella siembra calabaza en su cocina	22	6	0	80.86
+244	To'one' kek pak'ik k'úum tek kool	Nosotros sembramos calabaza en nuestra milpa	Nosotros sembramos calabaza en nuestro solar	21	6	0	84.38
+245	Te'exe' ka pak'ike'ex k'úum ta koole'ex	Ustedes siembran calabaza en sus milpas	Ustedes siembran calabaza en tu solar	26	6	0	74.76
+246	Leti'obe' ku pak'iko'ob k'úum tu koolo'ob	Ellos siembran calabaza en sus milpas	Ellos siembran calabaza en su solar	28	6	0	81.74
+247	Tene' kin pak'ik chak bu'ul tin kool	Yo siembro frijol rojo en mi milpa	Yo siembro frijol en mi milpa	21	7	0	76.33
+248	Teche' ka pak'ik chak bu'ul ta kool	Tú siembras frijol rojo en tu milpa	Tú siembras frijol en tu solar	20	7	0	60.82
+249	Leti'e' ku pak'ik chak bu'ul tu kool	Él siembra frijol rojo en su milpa	Ella siembra frijol en su cocina	22	7	0	50.46
+250	Leti'e' ku pak'ik chak bu'ul tu kool	Ella siembra frijol rojo en su milpa	Ella siembra frijol en su cocina	22	7	0	61.29
+251	To'one' kek pak'ik chak bu'ul tek kool	Nosotros sembramos frijol rojo en nuestra milpa	Nosotros sembramos frijol en nuestro solar	21	7	0	71.19
+252	Te'exe' ka pak'ike'ex chak bu'ul ta koole'ex	Ustedes siembran frijol rojo en sus milpas	Ustedes siembran frijol en su solar	26	7	0	66.55
+253	Leti'obe' ku pak'iko'ob chak bu'ul tu koolo'ob	Ellos siembran frijol rojo en sus milpas	Ellos siembran frijol en su solar	28	7	0	64.3
+254	Tene' kin pak'ik ts'íim tin kool	Yo siembro yuca en mi milpa	Yo siembro tomate en mi milpa	23	6	0	65.07
+255	Teche' ka pak'ik ts'íim ta kool	Tú siembras yuca en tu milpa	Tú siembras tomate en tu solar	22	6	0	45.76
+256	Leti'e' ku pak'ik ts'íim tu kool	Él siembra yuca en su milpa	Ella siembra plátano en su solar	24	6	0	32.62
+257	Leti'e' ku pak'ik ts'íim tu kool	Ella siembra yuca en su milpa	Ella siembra plátano en su solar	24	6	0	47.88
+258	To'one' kek pak'ik ts'íim tek kool	Nosotros sembramos yuca en nuestra milpa	Nosotros sembramos plátano en nuestro solar	23	6	0	61.92
+259	Te'exe' ka pak'ike'ex ts'íim ta koole'ex	Ustedes siembran yuca en sus milpas	Ustedes siembran saramuyo en tu solar	28	6	0	52.33
+260	Leti'obe' ku pak'iko'ob ts'íim tu koolo'ob	Ellos siembran yuca en sus milpas	Ellos siembran plátano en su solar	30	6	0	52.28
+261	Tene' kin pak'ik xpéelon tin kool	Yo siembro espelón en mi milpa	Yo siembro tomate en mi milpa	20	6	0	58.13
+262	Teche' ka pak'ik xpéelon ta kool	Tú siembras espelón en tu milpa	Tú siembras tomate en tu solar	19	6	0	41.78
+263	Leti'e' ku pak'ik xpéelon tu kool	Él siembra espelón en su milpa	Ella siembra tomate en su milpa	21	6	0	49.58
+264	Leti'e' ku pak'ik xpéelon tu kool	Ella siembra espelón en su milpa	Ella siembra tomate en su milpa	21	6	0	61.66
+265	To'one' kek pak'ik xpéelon tek kool	Nosotros sembramos espelón en nuestra milpa	Nosotros sembramos tortilla blanca en nuestro solar	20	6	0	57.28
+266	Te'exe' ka pak'ike'ex xpéelon ta koole'ex	Ustedes siembran espelón en sus milpas	Ustedes siembran tomate en tu solar	25	6	0	46.79
+267	Leti'obe' ku pak'iko'ob xpéelon tu koolo'ob	Ellos siembran espelón en sus milpas	Ellas siembran tortilla en su solar	27	6	0	38.33
+268	Tene' kin pak'ik chi'ikam tin kool	Yo siembro jícama en mi milpa	Yo siembro nance en mi milpa	20	6	0	61.53
+269	Teche' ka pak'ik chi'ikam ta kool	Tú siembras jícama en tu milpa	Tú siembras nance en tu solar	19	6	0	42.94
+270	Leti'e' ku pak'ik chi'ikam tu kool	Él siembra jícama en su milpa	Ella siembra nance en su milpa	21	6	0	52.51
+271	Leti'e' ku pak'ik chi'ikam tu kool	Ella siembra jícama en su milpa	Ella siembra nance en su milpa	21	6	0	64.93
+272	To'one' kek pak'ik chi'ikam tek kool	Nosotros sembramos jícama en nuestra milpa	Nosotros sembramos nance en nuestro solar	20	6	0	59.77
+273	Te'exe' ka pak'ike'ex chi'ikam ta koole'ex	Ustedes siembran jícama en sus milpas	Ustedes siembran nance en tu solar	25	6	0	48.4
+274	Leti'obe' ku pak'iko'ob chi'ikam tu koolo'ob	Ellos siembran jícama en sus milpas	Ellos siembran nance en su solar	27	6	0	49.98
+275	Yaan chak nal tin kool	Hay elote rojo en mi milpa	Hay muchas escuelas en mi milpa	14	5	0	40.58
+276	Yaan chak nal ta kool	Hay elote rojo en tu milpa	Hay muchas escuelas en tu casa	14	5	0	17.39
+277	Yaan chak nal tek kool	Hay elote rojo en nuestra milpa	Hay muchas escuelas en la ciudad	14	5	0	14.2
+278	Yaan chak nal ta koole'ex	Ustedes tienen elote rojo en sus milpas	Ustedes van a comer en la milpa	17	5	0	28.42
+279	Yaan chak nal tu koolo'ob	Ellos tienen elote rojo en sus milpas	Hay muchas casas en su solar	17	5	0	13.48
+280	Yaan k'ank'an nal tin kool	Tengo elote amarillo en mi milpa	Hay muchas plantas en mi milpa	19	5	0	30.36
+281	Yaan k'ank'an nal ta kool	Hay elote amarillo en tu milpa	Hay muchas plantas en tu casa	19	5	0	15.87
+282	Yaan k'ank'an nal tek kool	Hay elote amarillo en nuestra milpa	Hay tarea de ciruela en la escuela	19	5	0	17.09
+283	Yaan k'ank'an nal ta koole'ex	Ustedes tienen elote amarillo en sus milpas	Tienen ustedes la escuela	22	5	0	23.45
+284	Yaan chak nal tu koolo'ob	Ellos tienen elote amarillo en sus milpas	Hay muchas casas en su solar	17	5	0	13.67
+285	Yaan box nal tin kool	Tengo elote negro en mi milpa	Hay a mi milpa	14	5	0	23.2
+286	Yaan box nal ta kool	Hay elote negro en tu milpa	Hay a mi casa	14	5	0	8.74
+287	Yaan box nal tek kool	Hay elote negro en nuestra milpa	Hay a vender en la milpa	14	5	0	24.82
+288	Yaan box nal ta koole'ex	Ustedes tienen elote negro en su milpas	Ustedes van a comprar en la plaza	17	5	0	20.85
+289	Yaan box nal tu koolo'ob	Ellos tienen elote negro en sus milpas	Hay plantas en la milpa	17	5	0	14.07
+290	Yaan bu'ul tin kool	Tengo frijol en mi milpa	Hay frijol en mi milpa	14	4	0	72.83
+291	Yaan bu'ul ta kool	Hay frijol en tu milpa	Hay frijol en tu casa	14	4	0	69.16
+292	Yaan bu'ul tek kool	Hay frijol en nuestra milpa	Hay frijol en la milpa	14	4	0	60.47
+293	Yaan bu'ul ta koole'ex	Ustedes tienen frijol en sus milpas	Ustedes van a comprar en la milpa	17	4	0	29.3
+294	Yaan bu'ul tu koolo'ob	Ellos tienen frijol en sus milpas	Ellos van a caminar en su solar	17	4	0	25.36
+295	Yaan chak bu'ul tin kool	Tengo frijol rojo en mi milpa	Hay muchas plantas en mi milpa	15	5	0	30.89
+296	Yaan chak bu'ul ta kool	Hay frijol rojo en tu milpa	Hay frijol en tu casa	15	5	0	43.73
+297	Yaan chak bu'ul tek kool	Hay frijol rojo en nuestra milpa	Hay fiesta en la milpa	15	5	0	29.25
+298	Yaan chak bu'ul ta koole'ex	Ustedes tienen frijol rojo en sus milpas	Ustedes sembrarán frijol en tu casa	18	5	0	34.84
+299	Yaan chak bu'ul tu koolo'ob	Ellos tienen frijol rojo en sus milpas	Hay frijol en su solar	18	5	0	24.03
+300	Yaan k'úum tin kool	Tengo calabaza en mi milpa	Hay cuatro milpa	15	4	0	16.44
+301	Yaan k'úum ta kool	Hay calabaza en tu milpa	Hay cuatro milpa	15	4	0	26.45
+302	Yaan k'úum tek kool	Hay calabaza en nuestra milpa	Tienes dos clases	15	4	0	8.07
+303	Yaan k'úum ta koole'ex	Ustedes tienen calabaza en sus milpas	Ustedes tienen cabello largo	18	4	0	48.13
+304	Yaan k'úum tu koolo'ob	Ellos tienen calabaza en sus milpas	Ellos tienen cabello largo	18	4	0	44.1
+305	Yaan ts'íim tin kool	Tengo yuca en mi milpa	Tengo un hijo	17	4	0	19.51
+306	Yaan ts'íim ta kool	Hay yuca en tu milpa	Tengo un hijo	17	4	0	5.64
+307	Yaan ts'íim tek kool	Hay yuca en nuestra milpa	Yo tengo clases de clase de ciruela	17	4	0	11.9
+308	Yaan ts'íim ta koole'ex	Ustedes tienen yuca en sus milpas	Ustedes están casados	20	4	0	26.96
+309	Yaan ts'íim tu koolo'ob	Ellos tienen yuca en sus milpas	Ellos están casados	20	4	0	19.32
+310	Yaan chi'ikam tin kool	Tengo jícama en mi milpa	Hay muchas escuelas	14	4	0	6.87
+311	Yaan chi'ikam ta kool	Hay jícama en tu milpa	Hay muchas clases de escuela	14	4	0	12.35
+312	Yaan chi'ikam tek kool	Hay jícama en nuestra milpa	Hay muchas clases a la escuela	14	4	0	14.47
+313	Yaan chi'ikam ta koole'ex	Ustedes tienen jícama en sus milpas	Ustedes sembrarán chile en su solar	17	4	0	30.91
+314	Yaan chi'ikam tu koolo'ob	Ellos tienen jícama en sus milpas	Hay muchos niños en su solar	17	4	0	16.58
+315	Yaan wáaj chak nal tin kool	¿Tengo elote rojo en mi milpa?	¿Él va a ir a mi milpa?	17	6	0	27.96
+316	Yaan wáaj chak nal ta kool	¿Hay elote rojo en tu milpa?	¿Ellas van a tomar la escuela?	17	6	0	11.46
+317	Yaan wáaj chak nal tek kool	¿Hay elote rojo en nuestra milpa?	¿Nosotros sembraremos ñame en la escuela?	17	6	0	17.65
+318	Yaan wáaj chak nal ta koole'ex	¿Ustedes tienen elote rojo en sus milpas?	¿Ustedes van a tomar la tortilla en tu solar?	20	6	0	26.43
+319	Yaan wáaj chak nal tu koolo'ob	¿Ellos tienen elote rojo en sus milpas?	¿Ellas van a vender al mercado?	20	6	0	13.42
+320	Yaan wáaj k'ank'an nal tin kool	¿Tengo elote amarillo en mi milpa?	¿Nosotros tenemos el libro de mi clase de mi hijo?	22	6	0	15.52
+321	Yaan wáaj k'ank'an nal ta kool	¿Hay elote amarillo en tu milpa?	¿Nosotros tenemos la escuela?	22	6	0	13.8
+322	Yaan wáaj k'ank'an nal tek kool	¿Hay elote amarillo en nuestra milpa?	¿Nosotros tenemos el libro de nuestra escuela?	22	6	0	25.21
+323	Yaan wáaj k'ank'an nal ta koole'ex	¿Ustedes tienen elote amarillo en sus milpas?	¿Ustedes tienen a sus animales en tu solar?	25	6	0	42.82
+324	Yaan wáaj chak nal tu koolo'ob	¿Ellos tienen elote amarillo en sus milpas?	¿Ellas van a vender al mercado?	20	6	0	12.63
+325	Yaan wáaj box nal tin kool	¿Tengo elote negro en mi milpa?	¿Irás a mi milpa?	17	6	0	27.0
+326	Yaan wáaj box nal ta kool	¿Hay elote negro en tu milpa?	¿Irás a comprar en tu casa?	17	6	0	13.78
+327	Yaan wáaj box nal tek kool	¿Hay elote negro en nuestra milpa?	¿Irás a vender al mercado?	17	6	0	10.31
+328	Yaan wáaj box nal ta koole'ex	¿Ustedes tienen elote negro en sus milpas?	¿Ustedes van a comprar en la tienda?	20	6	0	27.01
+329	Yaan wáaj box nal tu koolo'ob	¿Ellos tienen elote negro en sus milpas?	¿Ellas van a comprar en la escuela?	20	6	0	14.86
+330	Yaan wáaj bu'ul tin kool	¿Tengo frijol en mi milpa?	¿Ella va a ir a mi milpa?	17	5	0	31.63
+331	Yaan wáaj bu'ul ta kool	¿Tienes frijol en tu milpa?	¿Ella tiene frijol en tu casa?	17	5	0	47.21
+332	Yaan wáaj bu'ul tek kool	¿Hay frijol en nuestra milpa?	¿Ella tiene frijol en nuestro solar?	17	5	0	52.07
+333	Yaan wáaj bu'ul ta koole'ex	¿Ustedes tienen frijol en sus milpas?	¿Ustedes van a comprar en la milpa?	20	5	0	31.34
+334	Yaan wáaj bu'ul tu koolo'ob	¿Ellos tienen frijol en sus milpas?	¿Ellas van a frijol en su solar?	20	5	0	41.49
+335	Yaan wáaj chak bu'ul tin kool	¿Tengo frijol rojo en mi milpa?	¿Nosotros sembraremos frijol en mi milpa?	18	6	0	46.62
+336	Yaan wáaj chak bu'ul ta kool	¿Tienes frijol rojo en tu milpa?	¿Ellas sembrarán frijol en tu solar?	18	6	0	25.66
+337	Yaan wáaj chak bu'ul tek kool	¿Hay frijol rojo en nuestra milpa?	¿Nosotros sembraremos frijol en nuestro solar?	18	6	0	36.42
+338	Yaan wáaj chak bu'ul ta koole'ex	¿Ustedes tienen frijol rojo en sus milpas?	¿Ustedes sembrarán frijol en tu solar?	21	6	0	37.03
+339	Yaan wáaj chak bu'ul tu koolo'ob	¿Ellos tienen frijol rojo en sus milpas?	¿Ellas sembrarán frijol en su solar?	21	6	0	32.26
+340	Yaan wáaj k'úum tin kool	¿Tengo calabaza en mi milpa?	¿Ella tiene examen de mi hijo?	18	5	0	13.2
+341	Yaan wáaj k'úum ta kool	¿Hay calabaza en tu milpa?	¿Ella tiene cabello largo?	18	5	0	12.9
+342	Yaan wáaj k'úum tek kool	¿Hay calabaza en nuestra milpa?	¿Nosotros tenemos examen de informática?	18	5	0	11.7
+343	Yaan wáaj k'úum ta koole'ex	¿Ustedes tienen calabaza en sus milpas?	¿Ustedes irán a tus milpa?	21	5	0	36.43
+344	Yaan wáaj k'úum tu koolo'ob	¿Ellos tienen calabaza en sus milpas?	¿Ellas tienen examen de cocina?	21	5	0	28.09
+345	Yaan wáaj ts'íim tin kool	¿Tengo yuca en mi milpa?	¿Ella está yendo a mi milpa?	20	5	0	37.12
+346	Yaan wáaj ts'íim ta kool	¿Hay yuca en tu milpa?	¿Ella tiene examen de informática?	20	5	0	12.38
+347	Yaan wáaj ts'íim tek kool	¿Hay yuca en nuestra milpa?	¿Ella tiene examen de ciruela?	20	5	0	14.25
+348	Yaan wáaj ts'íim ta koole'ex	¿Ustedes tienen tienen yuca en sus milpas?	¿Ustedes irán a tus milpa?	23	5	0	34.57
+349	Yaan wáaj ts'íim tu koolo'ob	¿Ellos no tienen yuca en sus milpas?	¿Ellos irán a su escuela?	23	5	0	22.14
+350	Yaan wáaj chi'ikam tin kool	¿Tengo jícama en mi milpa?	¿Nosotros tenemos a mi milpa?	17	5	0	33.54
+351	Yaan wáaj chi'ikam ta kool	¿Hay jícama en tu milpa?	¿Nosotros tenemos tarea de tu escuela?	17	5	0	11.16
+352	Yaan wáaj chi'ikam tek kool	¿Hay jícama en nuestra milpa?	¿Nosotros sembraremos ñame en nuestro solar?	17	5	0	27.42
+353	Yaan wáaj chi'ikam ta koole'ex	¿Ustedes tienen jícama en sus milpas?	¿Ustedes van a ir a tus milpa?	20	5	0	38.51
+354	Yaan wáaj chi'ikam tu koolo'ob	¿Ellos no tienen jícama en sus milpas?	¿Ellos sembrarán nance en su solar?	20	5	0	27.38
+355	Mina'an chak nal tin kool	No tengo elote rojo en mi milpa	No me voy a mi milpa	15	5	0	25.07
+356	Mina'an chak nal ta kool	No hay elote rojo en tu milpa	No tenemos la escuela	15	5	0	15.41
+357	Mina'an chak nal tek kool	No hay elote rojo en nuestra milpa	No tenemos la escuela	15	5	0	15.62
+358	Mina'an chak nal ta koole'ex	Ustedes no tienen elote rojo en sus milpas	No tenemos la escuela	18	5	0	12.31
+359	Mina'an chak nal tu koolo'ob	Ellos no tienen elote rojo en sus milpas	No tenemos la escuela	18	5	0	12.97
+360	Mina'an k'ank'an nal tin kool	No tengo elote amarillo en la milpa	No tenemos la escuela	20	5	0	16.73
+361	Mina'an k'ank'an nal ta kool	No hay elote amarillo en tu milpa	No tenemos la escuela	20	5	0	13.42
+362	Mina'an k'ank'an nal tek kool	No hay elote amarillo en nuestra milpa	No tenemos el libro de nuestro clase de ciruela	20	5	0	24.15
+363	Mina'an k'ank'an nal ta koole'ex	Ustedes no tienen elote amarillo en sus milpas	No tenemos dos plantas	23	5	0	12.03
+364	Mina'an chak nal tu koolo'ob	Ellos no tienen elote amarillo en sus milpas	No tenemos la escuela	18	5	0	12.21
+365	Mina'an box nal tin kool	No tengo elote negro en mi milpa	No me voy a mi milpa	15	5	0	24.16
+366	Mina'an box nal ta kool	No hay elote negro en tu milpa	No me voy a la milpa	15	5	0	18.07
+367	Mina'an box nal tek kool	No hay elote negro en nuestra milpa	No me voy a la escuela	15	5	0	12.0
+368	Mina'an box nal ta koole'ex	Ustedes no tienen elote negro en sus milpas	No estás yendo a tus milpa	18	5	0	21.62
+369	Mina'an box nal tu koolo'ob	No hay elote negro en sus milpas	No venden ellos en la milpa	18	5	0	23.29
+370	Mina'an bu'ul tin kool	No tengo frijol en mi milpa	No me voy al mercado	15	4	0	9.66
+371	Mina'an bu'ul ta kool	No hay frijol en tu milpa	No estás casado	15	4	0	7.22
+372	Mina'an bu'ul tek kool	No hay frijol en nuestra milpa	No tenemos frijol en nuestro solar	15	4	0	52.98
+373	Mina'an bu'ul ta koole'ex	Ustedes no tienen frijol en sus milpas	No están casados	18	4	0	7.69
+374	Mina'an bu'ul tu koolo'ob	Ellos no tienen frijol en sus milpas	No tienen ellos frijol en su solar	18	4	0	54.32
+375	Mina'an chak bu'ul tin kool	No tengo frijol rojo en mi milpa	No me voy a mi milpa	16	5	0	24.16
+376	Mina'an chak bu'ul ta kool	No hay frijol rojo en tu milpa	No tenemos frijol en tu casa	16	5	0	28.15
+377	Mina'an chak bu'ul tek kool	No hay frijol rojo en nuestra milpa	No tenemos frijol en nuestro solar	16	5	0	39.06
+378	Mina'an chak bu'ul ta koole'ex	Ustedes no tienen frijol rojo en sus milpas	No tenemos frijol en tu casa	19	5	0	21.66
+379	Mina'an chak bu'ul tu koolo'ob	Ellos no tienen frijol rojo en sus milpas	No saben donde nacieron ellos	19	5	0	15.26
+380	Mina'an k'úum tin kool	No tengo calabaza en mi milpa	No estás yendo a mi milpa	16	4	0	28.45
+381	Mina'an k'úum ta kool	No hay calabaza en tu milpa	No tenemos cuatro milpa	16	4	0	20.18
+382	Mina'an k'úum tek kool	No hay calabaza en nuestra milpa	No tenemos dos clases	16	4	0	10.03
+383	Mina'an k'úum ta koole'ex	Ustedes no tienen calabaza en sus milpas	No tienen ustedes dos milpa	19	4	0	39.43
+384	Mina'an k'úum tu koolo'ob	Ellos no tienen calabaza en sus milpas	No tienen ellos dos clases	19	4	0	26.83
+385	Mina'an ts'íim tin kool	No tengo yuca en mi milpa	No me voy a mi milpa	18	4	0	33.6
+386	Mina'an ts'íim ta kool	No hay yuca en tu milpa	No estás casado	18	4	0	8.95
+387	Mina'an ts'íim tek kool	No hay yuca en nuestra milpa	No tenemos clases de clase de ciruela	18	4	0	13.67
+388	Mina'an ts'íim ta koole'ex	Ustedes no tienen yuca en sus milpas	No están casados	21	4	0	9.43
+389	Mina'an ts'íim tu koolo'ob	Ellos no tienen yuca en sus milpas	No están casados	21	4	0	9.34
+390	Mina'an chi'ikam tin kool	No tengo jícama en mi milpa	No me voy a mi milpa	15	4	0	30.75
+391	Mina'an chi'ikam ta kool	No hay jícama en tu milpa	No tenemos clases de escuela	15	4	0	10.5
+392	Mina'an chi'ikam tek kool	No hay jícama en nuestra milpa	No tenemos clases a la milpa	15	4	0	24.9
+393	Mina'an chi'ikam ta koole'ex	Ustedes no tienen jícama en sus milpas	No tenemos clases de ustedes	18	4	0	23.31
+394	Mina'an chi'ikam tu koolo'ob	Ellos no tienen jícama en sus milpas	No tenemos clases de ellos	18	4	0	16.78
+395	Yaan in jochik chak nal tin kool	Cosecharé elote rojo en mi milpa	Hay muchas escuelas en mi milpa	17	7	0	33.99
+396	Yaan a jochik chak nal ta kool	Cosecharás elote rojo en tu milpa	Tu acostumbras cocinar elote en tu casa	18	7	0	23.74
+397	Yaan ek jochik chak nal tek kool	Cosecharemos elote rojo en nuestra milpa	Hay a nuestra escuela en la ciudad	18	7	0	20.69
+398	Yaan a jochike'ex chak nal ta koole'ex	Ustedes cosecharán elote rojo en su milpa	Ustedes van a correr en la escuela	23	7	0	25.73
+399	Yaan u jochiko'ob chak nal tu koolo'ob	Ellos cosecharán elote rojo en su milpa	Ellos van a tomar elote en la milpa	23	7	0	28.7
+400	Yaan in jochik k'ank'an nal tin kool	Cosecharé elote amarillo en mi milpa	Hay muchas plantas en mi milpa	22	7	0	30.88
+401	Yaan a jochik k'ank'an nal ta kool	Cosecharás elote amarillo en tu milpa	Tu acostumbras comer elote en tu casa	23	7	0	22.62
+402	Yaan ek jochik k'ank'an nal tek kool	Cosecharemos elote amarillo en nuestra milpa	Hay pocas plantas en la escuela	23	7	0	11.97
+403	Yaan a jochike'ex k'ank'an nal ta koole'ex	Ustedes cosecharán elote amarillo en sus milpas	Ustedes tienen tarea de tu clase de tortilla en tu casa	28	7	0	24.54
+404	Yaan u jochiko'ob k'ank'an nal tu koolo'ob	Ellos cosecharán elote amarillo en sus milpas	Ellos tienen tarea de la ciudad	28	7	0	17.28
+405	Yaan in jochik box nal tin kool	Cosecharé elote negro en mi milpa	Hay suficientes plantas en mi milpa	17	7	0	31.29
+406	Yaan a jochik box nal ta kool	Cosecharás elote negro en tu milpa	Tu acostumbras hacer elote en tu casa	18	7	0	23.41
+407	Yaan ek jochik box nal tek kool	Cosecharemos elote negro en nuestra milpa	Hay a correr en la escuela	18	7	0	11.19
+408	Yaan a jochike'ex box nal ta koole'ex	Ustedes cosecharán elote negro en sus milpas	Ustedes van a correr en la plaza	23	7	0	20.41
+409	Yaan u jochiko'ob box nal tu koolo'ob	Ellos cosecharán elote negro en sus milpas	Ellos van a comprar en la escuela	23	7	0	18.9
+410	Yaan in jochik xmejen nal tin kool	Cosecharé elote pequeño en mi milpa	Hay muchas plantas en mi milpa	20	7	0	31.21
+411	Yaan a jochik xmejen nal ta kool	Cosecharás elote pequeño en tu milpa	Tu acostumbras hacer elote en tu casa	21	7	0	22.16
+412	Yaan ek jochik xmejen nal tek kool	Cosecharemos elote pequeño en nuestra milpa	¿Ella puede cocinar elote en la escuela?	21	7	0	19.19
+413	Yaan a jochike'ex xmejen nal ta koole'ex	Ustedes cosecharán elote pequeño en sus milpas	Ustedes van a ir a la escuela	26	7	0	20.33
+414	Yaan u jochiko'ob xmejen nal tu koolo'ob	Ellos cosecharán elote pequeño en sus milpas	Ellos van a dibujar en la escuela	26	7	0	16.64
+415	Yaan in páanik ts'íim tin kool	Cosecharé yuca en mi milpa	Yo tengo una tarea de mi hijo	21	6	0	12.12
+416	Yaan a páanik ts'íim ta kool	Cosecharás yuca en tu milpa	Tu acostumbras comer tortilla dura en tu casa	22	6	0	23.22
+417	Yaan ek páanik ts'íim tek kool	Cosecharemos yuca en nuestra milpa	Hay tarea de informática	22	6	0	11.34
+418	Yaan a páanike'ex ts'íim ta koole'ex	Ustedes cosecharán yuca en sus milpas	Ustedes tienen examen de tortilla dura	27	6	0	22.67
+419	Yaan u páaniko'ob ts'íim tu koolo'ob	Ellos cosecharán yuca en sus milpas	Ellos tienen examen de informática	27	6	0	16.55
+420	Yaan in páanik chi'ikam tin kool	Cosecharé jícama en mi milpa	Hay suficientes niños en mi milpa	18	6	0	34.22
+421	Yaan a páanik chi'ikam ta kool	Cosecharás jícama en tu milpa	Tu acostumbras hacer tortilla pequeña en tu milpa	19	6	0	36.33
+422	Yaan ek páanik chi'ikam tek kool	Cosecharemos jícama en nuestra milpa	Hay plantas en la escuela	19	6	0	12.4
+423	Yaan a páanike'ex chi'ikam ta koole'ex	Ustedes cosecharán jícama en sus milpas	Ustedes tienen a sus animales en la milpa	24	6	0	31.64
+424	Yaan u páaniko'ob chi'ikam tu koolo'ob	Ellos cosecharán jícama en sus milpas	Ellos sembrarán nance en su solar	24	6	0	27.12
+425	Yaan in t'okik bu'ul tin kool	Cosecharé frijol en mi milpa	Yo tengo frijol en mi milpa	20	6	0	60.38
+426	Yaan a t'okik bu'ul ta kool	Cosecharás frijol en tu milpa	Tu acostumbras cocinar frijol en tu casa	21	6	0	38.73
+427	Yaan ek t'okik bu'ul tek kool	Cosecharemos frijol en nuestra milpa	Hay pocas plantas en nuestro solar	21	6	0	27.84
+428	Yaan a t'okike'ex bu'ul ta koole'ex	Ustedes cosecharán frijol en sus milpas	Ustedes tienen frijol en su solar	26	6	0	49.29
+429	Yaan u t'okiko'ob bu'ul tu koolo'ob	Ellos cosecharán frijol en sus milpas	Ellos tienen frijol en su solar	26	6	0	45.63
+430	Yaan in t'okik chak bu'ul tin kool	Cosecharé frijol rojo en mi milpa	Yo tengo a tomar frijol en mi milpa	21	7	0	42.68
+431	Yaan a t'okik chak bu'ul ta kool	Cosecharás frijol rojo en tu milpa	Tu acostumbras cocinar frijol en tu casa	22	7	0	26.57
+432	Yaan k t'okik chak bu'ul tek kool	Cosecharemos frijol rojo en nuestra milpa	¿Ella sembrará frijol en nuestro solar?	21	7	0	35.24
+433	Yaan a t'okike'ex chak bu'ul ta koole'ex	Ustedes cosecharán frijol rojo en sus milpas	Ustedes tienen frijol en su solar	27	7	0	36.89
+434	Yaan u t'okiko'ob chak bu'ul tu koolo'ob	Ellos cosecharán frijol rojo en sus milpas	Ellos sembrarán frijol en su solar	27	7	0	42.07
+435	Yaan in t'okik k'úum tin kool	Cosecharé calabaza en mi milpa	Yo tengo dos clases	21	6	0	8.45
+436	Yaan a t'okik k'úum ta kool	Cosecharás calabaza en tu milpa	Tu acostumbras hacer calabaza en tu escuela	22	6	0	44.9
+437	Yaan ek t'okik k'úum tek kool	Cosecharemos calabaza en nuestra milpa	Hay tarea de nuestra clase de informática	22	6	0	25.76
+438	Yaan a t'okike'ex k'úum ta koole'ex	Ustedes cosecharán calabaza en sus milpas	Ustedes tienen cabello largo	27	6	0	24.11
+439	Yaan u t'okiko'ob k'úum tu koolo'ob	Ellos cosecharán calabaza en sus milpas	Ellos tienen calabaza en su solar	27	6	0	49.29
+440	Yaan in t'okik chak bojonja' tin kool	Cosecharé sandía en mi milpa	Yo tengo a tomar ciruela en mi milpa	22	7	0	38.31
+441	Yaan a t'okik chak bojonja' ta kool	Cosecharás sandía en tu milpa	Tu acostumbras hacer tortilla roja en tu milpa	23	7	0	36.59
+442	Yaan ek t'okik chak bojonja' tek kool	Cosecharemos sandía en nuestra milpa	Hay pocas plantas en nuestro pueblo	23	7	0	26.57
+443	Yaan a t'okike'ex chak bojonja' ta koole'ex	Ustedes cosecharán sandía en sus milpas	Ustedes tienen a sus animales en tu casa	28	7	0	27.6
+444	Yaan u t'okiko'ob chak bojonja' tu koolo'ob	Ellos cosecharán sandía en sus milpas	Ellos tienen a sus animales en su solar	28	7	0	27.39
+445	Yaan wáaj in t'okik chak bojonja' tin kool	¿Cosecharé sandía en mi milpa?	¿Iré a tomar ciruela en mi cocina?	25	8	0	20.81
+446	Yaan wáaj a t'okik chak bojonja' ta kool	¿Cosecharás sandía en tu milpa?	¿Ella tiene a tomar tortilla roja en tu solar?	26	8	0	17.59
+447	Yaan wáaj k t'okik chak bojonja' tek kool	¿Cosecharemos sandía en nuestra milpa?	¿Nosotros sembraremos ñame en nuestro solar?	25	8	0	34.93
+448	Yaan wáaj a t'okike'ex chak bojonja' ta koole'ex	¿Ustedes cosecharán sandía en sus milpas?	¿Ustedes tienen a sus animales en tu solar?	31	8	0	30.25
+449	Yaan wáaj u t'okiko'ob chak bojonja' tu koolo'ob	¿Ellos cosecharán sandía en sus milpas?	¿Ellas irán a tomar tortilla en su solar?	31	8	0	25.32
+450	Mina'an chak bojonja' tin kool	No tengo sandía en mi milpa	No tienes hambre en mi milpa	17	5	0	40.92
+451	Mina'an chak bojonja' ta kool	No hay sandía en tu milpa	No tienes hambre en tu casa	17	5	0	19.36
+452	Mina'an chak bojonja' tek kool	No hay sandía en nuestra milpa	No tienes hambre en la milpa	17	5	0	25.61
+453	Mina'an chak bojonja' ta koole'ex	Ustedes no tienen sandía en sus milpas	No tienen ustedes a sus milpa	20	5	0	49.12
+454	Mina'an chak bojonja' tu koolo'ob	No hay sandía en sus milpas	No tienen ellos tortilla en su milpa	20	5	0	26.09
+455	Yaan junkúul chakaj tin kool	Hay un árbol de palo mulato en mi milpa	Hay un parque en mi milpa	17	5	0	37.01
+456	Yaan junkúul ya'axche' tin kool	Hay un árbol de ceiba en mi milpa	Hay un pedazo de aguacate en mi milpa	21	5	0	40.6
+457	Yaan ka'akúul ja'as tin kool	Hay dos plantas de plátano en mi milpa	Hay muchos árboles en mi milpa	18	5	0	31.44
+458	Yaan jump'éel ch'e'en tin kool	Hay un pozo en mi milpa	Hay un pedazo de aguacate en mi milpa	20	5	0	57.05
+459	Tene' ooxolen	Yo tengo calor	Yo soy flojo	13	2	0	10.33
+460	Teche' ooxolech	Tú tienes calor	Tú eres de allá	13	2	0	14.65
+461	Leti'e' ooxol	Él tiene calor	Ella es gorda	14	2	0	10.02
+462	Leti'e' ooxol	Ella tiene calor	Ella es gorda	14	2	0	19.85
+463	To'one' ooxolo'on	Nosotros tenemos calor	Nosotros estamos casados	15	2	0	46.57
+464	Te'exe' ooxole'ex	Ustedes tienen calor	Ustedes son de allá	16	2	0	34.62
+465	Leti'obe' ooxolo'ob	Ellos tienen calor	Ellos son de allá	17	2	0	24.15
+466	Kin wu'uyik ooxol	Yo siento calor	Mi sobrino es gordo	14	3	0	11.13
+467	Ka wu'uyik ooxol	Tú sientes calor	Su pueblo de ella es largo	14	3	0	9.89
+468	Leti'e' ku yu'ubik ooxol	Él siente calor	Ella siembra agua	19	4	0	12.86
+469	Leti'e' ku yu'ubik ooxol	Ella siente calor	Ella siembra agua	19	4	0	36.99
+470	To'one' k u'uyik ooxol	Nosotros sentimos calor	Nosotros acostumbramos hacer el agua	19	4	0	36.26
+471	To'one' k u'uyik ooxol	Nosotras sentimos calor	Nosotros acostumbramos hacer el agua	19	4	0	28.72
+472	Te'exe' ka wu'uyike'ex ooxol	Ellos sienten calor	Ustedes siembran aguacate en pib	21	4	0	18.01
+473	Te'exe' ka wu'uyike'ex ooxol	Ellas sienten calor	Ustedes siembran aguacate en pib	21	4	0	18.88
+474	Tene' ma' ooxoleni'	Yo no tengo calor	Yo no soy casado	16	3	0	19.24
+475	Teche' ma' ooxolechi'	Tú no tienes calor	Tú no es flojo	17	3	0	19.93
+476	Leti'e' ma' ooxoli'	Él no tiene calor	Ella no es gorda	17	3	0	12.27
+477	Leti'e' ma' ooxoli'	Ella no tiene calor	Ella no es gorda	17	3	0	31.31
+478	To'one' ma' ooxolo'oni'	Nosotros no tenemos calor	Nosotros no estamos casados	18	3	0	51.37
+479	Te'exe' ma' ooxole'exi'	Ustedes no tienen calor	Ustedes no son de allá	20	3	0	42.53
+480	Leti'obe' ma' ooxolo'obi'	Ellos no tienen calor	Ellos no son de allá	20	3	0	34.62
+481	Ma' tin wu'uyik ooxoli'	No siento calor	No me veo en el mercado	17	4	0	15.75
+482	Ma' ta wu'uyik ooxoli'	No sientes calor	No te veo en el solar	17	4	0	16.46
+483	Ma' tu yu'ubik ooxoli'	No siente calor	No recuerda nuestro pueblo	17	4	0	18.1
+484	Ma' tu yu'ubiko'ob ooxoli'	No sentimos calor	No saben cuántos años tienen ellos	19	4	0	20.17
+485	Ma' ta wu'uyike'ex ooxoli'	Ustedes no sienten calor	No te veo en el mercado	20	4	0	13.2
+486	Ma' tu yu'ubiko'ob ooxoli'	Ellos no sienten calor	No saben cuántos años tienen ellos	19	4	0	24.63
+487	Ka wu'uyik wáaj ooxol	¿Sientes calor?	¿Nosotros sembraremos agua?	17	4	0	9.26
+488	ku yu'ubik wáaj ooxol	¿Él siente calor?	¿Cuántos años tienes?	17	4	0	15.13
+489	ku yu'ubik wáaj ooxol	¿Ella siente calor?	¿Cuántos años tienes?	17	4	0	13.71
+490	To'one' k u'uyik wáaj ooxol	¿Nosotros sentimos calor?	Nosotros acostumbramos hacer el agua?	22	5	0	34.12
+491	To'one' k u'uyik wáaj ooxol	¿Nosotras sentimos calor?	Nosotros acostumbramos hacer el agua?	22	5	0	27.21
+492	Te'exe' ka wu'uyike'ex wáaj ooxol	¿Ustedes sienten calor?	¿Ustedes siembran aguacate en el solar?	24	5	0	49.92
+493	Leti'o'obe' ku yu'ubiko'ob ooxol	¿Ellos sienten calor?	Ellas siembran aguacate en pib	24	4	0	21.99
+494	Leti'o'obe' ku yu'ubiko'ob ooxol	¿Ellas sienten calor?	Ellas siembran aguacate en pib	24	4	0	38.39
+495	Ma' ta wu'uyik wáaj ooxoli'	¿Tú no sientes calor?	No te veo en el mercado?	20	5	0	12.98
+496	Ma' tu yu'ubik wáaj ooxoli'	¿Él no siente calor?	No es muy necesario que vayas a su solar?	20	5	0	11.64
+497	Ma' tu yu'ubik wáaj ooxoli'	¿Ella no siente calor?	No es muy necesario que vayas a su solar?	20	5	0	12.34
+498	Ma' tek u'uyik wáaj ooxoli'	¿Nosotros no sentimos calor?	No sabemos cómo es su pueblo?	21	5	0	17.24
+499	Ma' ta wu'uyike'ex wáaj ooxoli'	¿Ustede no sienten calor?	No te veo en el mercado?	23	5	0	13.35
+500	Ma' tu yu'ubiko'ob wáaj ooxoli'	¿Ellos no sienten calor?	No saben ellos donde nacieron?	22	5	0	20.98
+501	Jach ooxol	Hace mucho calor	Es muy antiguo	11	2	0	6.22
+502	Jach pit ooxol	Hace demasiado calor	Es muy necesario que vayas a tierra	12	3	0	11.64
+503	Ma' jach ooxoli'	No hace mucho calor	No es muy antiguo	14	3	0	9.76
+504	Seten ooxol	Hace un calor extremo	En frente de nuestro pueblo	11	2	0	12.43
+505	In p'eek ooxol	Odio el calor	Mi sobrino es gordo	14	3	0	11.36
+506	ki' in wu'uyik ooxol	Me gusta el calor	mi sobrino se baña	16	4	0	7.04
+507	Tene' ke'elen	Yo tengo frío	Yo soy delgado	13	2	0	10.56
+508	Teche' ke'elech	Tu tienes frío	Tú eres de allá	14	2	0	8.46
+509	Leti'e' ke'el	Él tiene frío	Ella es ella	15	2	0	4.63
+510	Leti'e' ke'el	Ella tiene frío	Ella es ella	15	2	0	17.43
+511	To'one' ke'elo'on	Nosotros tenemos frío	Nosotros estamos comiendo	16	2	0	42.33
+512	Te'exe' ke'ele'ex	Ustedes tienen frío	Ustedes son de allá	16	2	0	33.44
+513	Leti'obe' ke'elo'ob	Ellos tienen frío	Ellos son de allá	18	2	0	22.11
+514	Kin wu'uyik ke'el	Siento frío	Ni tengo tres hermanas	15	3	0	10.02
+515	Ku yu'ubik ke'el	Él siente frío	Su hermana hace comida	15	3	0	7.46
+516	Ku yu'ubik ke'el	Ella siente frío	Su hermana hace comida	15	3	0	7.78
+517	k u'uyik ke'el	Nosotros sentimos frío	nuestro hermano es largo	16	3	0	11.73
+518	k u'uyik ke'el	Nosotras sentimos frío	nuestro hermano es largo	16	3	0	10.77
+519	Ka wu'uyike'ex ke'el	Ustedes sienten frío	Ustedes sembrarán calabaza	18	3	0	34.83
+520	Ku yu'ubiko'ob ke'el	Ellos tienen frío	Cuántos años tienen ellos?	17	3	0	46.77
+521	Ku yu'ubiko'ob ke'el	Ellas tienen frío	Cuántos años tienen ellos?	17	3	0	35.99
+522	Tene' ma' ke'eleni'	Yo no tengo frío	Yo no soy de allá	16	3	0	16.56
+523	Teche' ma' ke'elechi'	Tu no tienes frío	Tú no es gordo	17	3	0	11.39
+524	Leti'e' ma' ke'eli'	Él no tiene frío	Ella no es delgado	18	3	0	8.81
+525	Leti'e' ma' ke'eli'	Ella no tiene frío	Ella no es delgado	18	3	0	29.94
+526	To'one' ma' ke'elo'oni'	Nosotros no tenemos frío	Nosotros no estamos casados	19	3	0	45.87
+527	Te'exe' ma' ke'ele'exi'	Ustedes no tienen frío	Ustedes no son de allá	20	3	0	41.86
+528	Leti'obe' ma' ke'elo'obi'	Ellos no tienen frío	Ellos no son de allá	21	3	0	33.44
+529	Ma' tin wu'uyik ke'el	No siento frío	No me veo en el mercado	17	4	0	11.57
+530	Ma' ta wu'uyik ke'el	No sientes frío	No te veo en el mercado	17	4	0	13.37
+531	Ma' tu yu'ubik ke'el	No siente frío	No recuerda el libro de él	17	4	0	9.76
+532	Ma' tu yu'ubiko'ob ke'el	No sentimos frío	No saben cuántos años tienen ellos	19	4	0	17.17
+533	Ma' ta wu'uyike'ex ke'el	Ustedes no sienten frío	No te veo en el mercado	20	4	0	10.3
+534	Ma' tu yu'ubiko'ob ke'el	Ellos no sienten frío	No saben cuántos años tienen ellos	19	4	0	22.21
+535	Ka wu'uyik wáaj ke'el	¿Sientes frío?	¿Cuántos años tiene él?	18	4	0	15.49
+536	ku yu'ubik wáaj ke'el	¿Él siente frío?	¿Cuántos años tiene él?	18	4	0	15.75
+537	ku yu'ubik wáaj ke'el	¿Ella siente frío?	¿Cuántos años tiene él?	18	4	0	15.2
+538	To'one' k u'uyik wáaj ke'el	¿Nosotros sentimos frío?	¿Nosotros sembramos tomate?	23	5	0	49.38
+539	To'one' k u'uyik wáaj ke'el	¿Nosotras sentimos frío?	¿Nosotros sembramos tomate?	23	5	0	35.41
+540	Te'exe' ka wu'uyike'ex wáaj ke'el	¿Ustedes sienten frío?	¿Ustedes siembran calabaza?	25	5	0	47.86
+541	Leti'o'obe' ku yu'ubiko'ob ke'el	¿Ellos sienten frío?	Ellas siembran calabaza	25	4	0	16.88
+542	Leti'o'obe' ku yu'ubiko'ob ke'el	¿Ellas sienten frío?	Ellas siembran calabaza	25	4	0	35.2
+543	Ma' ta wu'uyik wáaj ke'el	¿Tú no sientes frío?	¿Nosotras no tenemos tarea de ella?	20	5	0	13.79
+544	Ma' tu yu'ubik wáaj ke'el	¿Él no siente frío?	No es muy importante que vaya él?	20	5	0	13.04
+545	Ma' tu yu'ubik wáaj ke'el	¿Ella no siente frío?	No es muy importante que vaya él?	20	5	0	13.7
+546	Ma' tek u'uyik wáaj ke'el	¿Nosotros no sentimos frío?	No sabemos cómo es él?	21	5	0	11.97
+547	Ma' ta wu'uyike'ex wáaj ke'el	¿Ustede no sienten frío?	¿Nosotras no sembramos tomate?	23	5	0	12.98
+548	Ma' tu yu'ubiko'ob wáaj ke'el	¿Ellos no sienten frío?	¿Nosotras no vamos a comer?	22	5	0	13.2
+549	Jach ke'el	Hace mucho frío	Es muy necesario que vayas	12	2	0	10.3
+550	Jach píit ke'el	Hace demasiado frío	Es muy necesario que vayas al mercado	14	3	0	15.43
+551	Ma' jach ke'eli'	No hace mucho frío	No es muy necesario que vayas	15	3	0	12.09
+552	Seten ke'el	Hace un frío extremo	Estoy sentiendo	12	2	0	6.1
+553	In p'eek ke'el	Odio el frío	Mi cuñada es alta	15	3	0	6.17
+554	ki' in wu'uyik ke'el	Siento frío	mi hermano siembra tomate	17	4	0	12.33
+555	Nookoy wáaj	¿Esta nublado?	¿Nosotros vamos a comer?	13	2	0	7.99
+556	Tene' k'íilkaben	Estoy caluroso	Yo soy esposa	15	2	0	15.14
+557	Teche' k'íilkabech	Estás caluroso	Tú estás sentado	16	2	0	17.55
+558	Leti'e' k'íilkab	Él está caluroso	Ella es esposa	17	2	0	11.22
+559	Leti'e' k'íilkab	Ella está calurosa	Ella es esposa	17	2	0	33.11
+560	To'one' k'íilkabo'on	Nosotros estamos calurosos	Nosotros estamos comiendo	18	2	0	64.54
+561	Te'exe' k'íilkabe'ex	Ustedes estan calurosos	Ustedes no son del centro	18	2	0	34.19
+562	Leti'obe' k'íilkabo'ob	Ellos estan calurosos	Ellos no son del centro	20	2	0	25.88
+563	Tan in k'íilkab	Estoy sudando	Mi hermana es alta	14	3	0	6.73
+564	Tan a k'íilkab	Él está sudando	Tu esposa es alta	15	3	0	11.47
+565	Tan u k'íilkab	Ella ésta sudando	Su esposa es alta	15	3	0	11.34
+566	Tan k k'íilkab	Nosotros estamos sudando	El nombre de ella es largo	14	3	0	8.45
+567	Tan a k'íilkabe'ex	Ustedes estan sudando	Tu esposas son dos	17	3	0	13.09
+568	Tan u k'íilkabo'ob	Ellos estan sudando	Su esposo es alto	17	3	0	12.33
+569	Ma' tan in k'íilkabi'	No estoy sudando	No sé cómo es mi pueblo	17	4	0	13.93
+570	Ma' tan a k'íilkabi'	Tú no estas sudando	No es tu pueblo	18	4	0	13.99
+571	Ma' tan u k'íilkabi'	Él no está sudando	No es su edad	18	4	0	16.04
+572	Ma' tan k k'íilkabi'	Ella no está sudando	No es nuestro pueblo	17	4	0	14.17
+573	Ma' tan k k'íilkabi'	Nosotros no estamos sudando	No es nuestro pueblo	17	4	0	15.94
+574	Ma' tan a k'íilkabe'exi'	Ustedes no estan sudando	No es muy importante que ustedes no sean así	21	4	0	37.2
+575	Ma' tan u k'íilkabo'obi'	Ellos no están sudando	No es muy importante que ellos no sean ellos	20	4	0	26.83
+576	Mina'anten in k'íilkab	No tengo sudor	No me recibieron ella	16	3	0	8.94
+577	Mina'antech a k'íilkab	No tienes sudor	No tenemos tarea de iglesia	18	3	0	21.85
+578	Mina'an k'íilkab ti'	No tiene sudor	No tienes ella ella	17	3	0	52.08
+579	Mina'anto'on k k'íilkab	No tenemos sudor	Nosotras no tenemos tarea de nuestra clase	18	3	0	40.3
+580	Mina'ate'ex a k'íilkabe'ex	Ustedes no tienen sudor	Ustedes no tienen edad	21	3	0	72.82
+581	Mina'anti'ob u k'íilkabo'ob	Ellos no tienen sudor	No saben ellos su edad	21	3	0	20.3
+582	Yaan tech wáaj a k'íilkab	¿Tienes sudor?	¿Tú tienes tarea de iglesia?	20	5	0	25.96
+583	Yaan wáaj k'íilkab ti'	¿Él tiene sudor?	¿Ella tiene tarea de ella?	19	4	0	23.02
+584	Yaan wáaj k'íilkab ti'	¿Ella tiene sudor?	¿Ella tiene tarea de ella?	19	4	0	53.27
+585	Yaanto'on wáaj k k'íilkab	¿Nosotros tenemos sudor?	¿Nosotros tenemos tarea de iglesia?	20	4	0	65.95
+586	Yaanto'on wáaj k k'íilkab	¿Nosotras tenemos sudor?	¿Nosotros tenemos tarea de iglesia?	20	4	0	50.16
+587	Yaante'ex wáaj a k'íilkabe'ex	¿Ustedes tienen sudor?	¿Ustedes tienen tarea de ustedes?	23	4	0	63.1
+588	Yaanti'ob wáaj u k'íilkabo'ob	¿Ellos tienen sudor?	¿Ellos tienen tarea de iglesia?	23	4	0	57.85
+589	Yaanti'ob wáaj u k'íilkabo'ob	¿Ellas tienen sudor?	¿Ellos tienen tarea de iglesia?	23	4	0	39.23
+590	Jach k'íilkab	Hace calor	Es muy necesario que vayas	14	2	0	11.77
+591	Jach pit k'íilkab	hace mucho calor	Es muy necesario que vayas al mercado	15	3	0	14.6
+592	Ma' jach k'íilkabi'	No hace mucho calor	No es muy necesario que vayas	17	3	0	12.48
+593	Seten k'íilkab	Hace demasiado calor	En qué año naciste?	14	2	0	7.63
+594	In p'eek k'íilkab	odio el calor	Mi esposa está bañando	17	3	0	7.94
+595	ki' in wu'uyik k'íilkab	Siento calor	mi esposa hace comida	19	4	0	9.53
+596	jach nookoy	Está muy nublado	antiguo	12	2	0	6.61
+597	jach pit nookoy	Está demasiado nublado	a mi casa	13	3	0	6.76
+598	Ma' nookoyi'	No está nublado	No es muy pequeño	14	2	0	16.28
+599	Tu k'áaxal cháak	Está lloviendo	Ellos están yendo a la escuela	15	3	0	26.33
+600	Tu k'áaxal ja'	Está lloviendo	El nombre de ella es largo	15	3	0	11.5
+601	Tu mentik yáax k'iin	Está haciendo sequía	¿Quién hace comida?	19	4	0	12.4
+602	Bejla'e' nookoychaji	Hoy se nubló	Ella es nueva	16	2	0	9.98
+603	Bejla'e' ma' nookoychaji	Hoy no se nubló	Ella no es muy chico	18	3	0	11.83
+604	Sáamale' yaan u k'áaxal ja'	Mañana va a llover	Su nombre de él tiene ella tiene ella es largo	22	5	0	8.64
+605	Sáamale' yaan u k'áaxal cháak	Mañana va a llover	Su nombre de él tiene ella tiene a sus animales	22	5	0	11.19
+606	Sáamale' yaan u k'áaxal bat	Mañana va a caer granizo	Su nombre de ella tiene ella tiene a sus amigos	21	5	0	7.77
+607	jo'oljeake' k'áax ja'	Ayer llovió	en la noche se come tomate	19	3	0	4.1
+608	jo'oljeake' k'áax cháak	Ayer llovió	en la noche se come tomate	19	3	0	4.1
+609	Sáamale' ma' tu k'áaxal ja'	Mañana no va a llover	A lo mejor no es muy bonito	21	5	0	8.54
+610	Sáamale' ma' tu k'áaxal cháak	Mañana no va a llover	A lo mejor no es así nuestro nombre	21	5	0	8.78
+611	Sáamale' ma' tu k'áaxal bat	Mañana no va a caer granizo	A lo mejor no es así donde nació	20	5	0	10.43
+612	jo'oljeake' ma' k'áax ja'i'	Ayer no llovió	en la noche no se come calabaza	23	4	0	8.08
+613	jo'oljeake' ma' k'áax cháaki'	Ayer no llovió	en la noche no es necesario que vayas a la escuela	22	4	0	10.47
+614	Bejla'e' nookoychaji	¿Se nubló hoy?	Ella es nueva	16	2	0	7.19
+615	Bejla'e' ma' nookoychaji	¿Hoy no se nubló?	Ella no es muy chico	18	3	0	10.5
+616	Bejla'e' nookoychaj wáaj	¿Hoy no se nubló?	¿Ella está casado?	19	3	0	6.94
+617	Bejla'e' ma' nookoychaj wáaj	¿Hoy no se nubló?	¿Ella no es pequeña?	21	4	0	10.36
+618	Sáamale' yaan u k'áaxal ja'	¿Mañana va a llover?	Su nombre de él tiene ella tiene ella es largo	22	5	0	7.98
+619	Sáamale' yaan u k'áaxal cháak	¿Mañana va a llover?	Su nombre de él tiene ella tiene a sus animales	22	5	0	10.34
+620	Sáamale' yaan u k'áaxal bat	¿Mañana va a caer granizo?	Su nombre de ella tiene ella tiene a sus amigos	21	5	0	7.28
+621	Jo'oljeake' k'áax ja'	¿Ayer llovió?	Ellos no tienen ojos negros	19	3	0	10.94
+622	Jo'oljeake' k'áax cháak	¿Ayer llovió?	Ellos no tienen a correr	19	3	0	12.76
+623	Tene' síis in wóol	Estoy fresco	Yo tengo tres ojos	16	4	0	14.68
+624	Teche' síis a wóol	Estas fresco	Tu eres detrás de tu clase	17	4	0	15.94
+625	Leti'e' síis u yóol	Él está fresco	Ella está feliz	19	4	0	26.07
+626	Leti'e' síis u yóol	Ella está fresca	Ella está feliz	19	4	0	57.72
+627	To'one' síis k óol	Nosotros estamos frescos	Nosotros estamos yendo a la escuela	17	4	0	64.05
+628	Te'exe' síis a wóole'ex	Ustedes estan frescos	Ustedes están casados	20	4	0	51.05
+629	Leti'obe' síis u yóolo'ob	Ellos están frescos	Ellos no tienen el libro de ellos	22	4	0	21.3
+630	Jach síis in wóol	Estoy muy fresco	Mi esposo es muy pequeño	15	4	0	13.56
+631	Jach pit síis wóol	Estoy demasiado fresco	Es muy necesario que vayas a dormir	15	4	0	17.08
+632	Ma' jach síis wóoli'	No estoy muy fresco	No es muy necesario que vayas	17	4	0	22.68
+633	Seten síis in wóol	Estoy demasiado fresco	Mi esposo es flojo	15	4	0	9.7
+634	ki' in wu'uyik síis in wóol	Siento que estoy muy fresco	mi esposo siembra tomate	20	6	0	11.9
+635	k'áax wáaj ja' ta kaajal	¿Llovió en tu pueblo?	¿Qué día tenemos tu pueblo?	20	5	0	43.17
+636	K'áax ja' ta kaajal wáaj	¿Llovió en tu pueblo?	¿Qué día tenemos?	20	5	0	8.68
+637	Jach k'a'am le iik'o'	Está muy fuerte el viento	Es muy necesario que vayas	21	4	0	15.17
+638	Jach mina'an iik'	Casí no hay viento	Yo no me voy hermana	16	3	0	12.14
+639	Yaan u taal chak iik'al	Va a venir el huracan	El tiene a nuestro hermana	18	5	0	14.0
+640	Tene' jbúulen	Me inundé	Yo tengo cuatro maestras	15	2	0	4.72
+641	Teche' jbúulech	Tú te inundaste	Tú estás barriendo	15	2	0	16.22
+642	Leti'e' jbúulij	Él se inundó	Ella está comiendo	17	2	0	10.56
+643	Leti'e' jbúulij	Ella se inundó	Ella está comiendo	17	2	0	22.16
+644	To'one' jbúulo'on	Nosostros nos inundamos	Nosotros nacimos	17	2	0	29.41
+645	Te'exe' jbúule'ex	Ellos se inundaron	Ustedes son detrás de ustedes	17	2	0	10.47
+646	Tene' ma' jbúuleni'	Yo no me inundé	Yo no fui al mercado	18	3	0	22.16
+647	Teche' ma' jbúulechi'	Tú no te inundaste	Tú no es gordo	18	3	0	16.23
+648	Leti'e' ma' jbúuli'	Él no se inundó	Ella no es gorda	19	3	0	9.68
+649	Leti'e' ma' jbúuli'	Ella no se inundó	Ella no es gorda	19	3	0	32.96
+650	To'one' ma' jbúulo'oni'	Nosostros no nos inundamos	Nosotros no estamos casados	20	3	0	35.76
+651	Te'exe' ma' jbúule'exi'	Ellos no se inundaron	Ustedes no son detrás de ustedes	21	3	0	15.72
+652	Teche' jbúulech wáaj	¿Tú te inundaste?	Tú estás yendo a comer?	18	3	0	13.93
+653	Leti'e' jbúul wáaj	¿Él se inundó?	¿Él está yendo a su casa?	19	3	0	16.44
+654	Leti'e' jbúul wáaj	¿Ella se inundó?	¿Él está yendo a su casa?	19	3	0	12.22
+655	To'one' jbúulo'on wáaj	¿Nosostros nos inundamos?	¿Nosotros vamos a comer?	20	3	0	28.74
+656	Te'exe' jbúule'ex wáaj	¿Ellos se inundaron?	Ustedes están casados?	20	3	0	9.16
+657	Teche' ma' jbúulech wáaj	¿Tú no te inundaste?	Tú no es muy necesario que vayas?	20	4	0	17.23
+658	Leti'e' ma' jbúul wáaj	¿Él no se inundó?	¿Él no es feliz?	21	4	0	25.1
+659	Leti'e' ma' jbúul wáaj	¿Ella no se inundó?	¿Él no es feliz?	21	4	0	10.9
+660	To'one' ma' jbúulo'on wáaj	¿Nosostros no nos inundamos?	¿Nosotros no vamos a comer?	22	4	0	34.54
+661	Te'exe' ma' jbúule'ex wáaj	¿Ellos no se inundaron?	Ustedes no están casados?	22	4	0	11.65
+662	Jbúul in wotoch	Se inundó mi casa	Acostumbro desayunar en mi casa	13	3	0	29.81
+663	Jbúul a wotoch	Se inundó tu casa	Tu casa es grande	14	3	0	24.8
+664	Jbúul k otoch	Se inundó nuestra casa	El mercado es largo	14	3	0	9.16
+665	Jbúul a wotoche'ex	a ustedes se les inundó sus casas	Su casa de ustedes es nueva	17	3	0	32.52
+666	Jbúul u yotocho'ob	a ellos se les inundó sus casas	Su casa de ellos es gorda	17	3	0	23.94
+667	Ma' jbúul a wotochi'	No se inundó tu casa	No sé dónde nació tu casa	19	4	0	43.75
+668	Ma' jbúul k otochi'	No se inundó nuestra casa	No es muy necesario que vayas a su pueblo	18	4	0	15.9
+669	Ma' jbúul a wotoche'exi'	a ustedes no se les inundó sus casas	No es muy necesario que ustedes vayas a su casa	22	4	0	30.54
+670	Ma jbúul u yotocho'obi'	a ellos no se les inundó sus casas	Su casa de ellos es grande	20	4	0	24.22
+671	Jbúul in wotoch wáaj	¿Se inundó mi casa?	¿Iré mi casa?	16	4	0	35.9
+672	Jbúul a wotoch wáaj	¿Se inundó tu casa?	Tu casa es nueva?	17	4	0	24.22
+673	Jbúul k otoch wáaj	¿Se inundó nuestra casa?	¿Ellos están casado?	17	4	0	16.96
+674	Jbúul a wotoche'ex wáaj	¿A ustedes se les inundó sus casas?	¿Ustedes van a sus casas?	20	4	0	40.62
+675	Jbúul u yotocho'ob wáaj	¿A ellos se les inundó sus casas?	Ellos van a su casa?	20	4	0	18.12
+676	Jach k'a'amchaj le ja'o'	Arreció mucho la lluvia	Es muy necesario que vayas al mercado	21	4	0	12.87
+677	Jach chokoj k'iin	hace mucho calor	Es muy largo el pueblo	15	3	0	11.42
+678	Ts'o'ok u yáak'abtaj	Ya anocheció	Su edad es muy largo	22	3	0	5.56
+679	Chúumuk áak’ab	Es media noche	Cuál es su edad?	16	2	0	8.32
+680	Ts'o'ok u jóok'ol uj	Ya amaneció	Yo ya comió en la escuela	21	4	0	15.4
+681	Chak iik'ale' áak'ab ookij	El huracan entró por la noche	Cuál es su hermana de ella?	21	4	0	9.98
+682	Chak iik'ale' ch'uumuk áak'ab ookij	El huracan entró por la media noche	A lo mejor nuestro hermana es muy buena edad	26	5	0	15.48
+683	Chak iik'ale' sáastal ka ookij	El huracan entró al amanecer	A lo mejor nuestro pueblo es largo	19	5	0	10.14
+684	Chak iik'ale' oknajk'iin ka ookij	El huracan entró al atardecer	A lo mejor nuestro hermana es feliz	23	5	0	11.71
+685	Sáamal u yookol chak iik'al	Mañana entra el huracan	Ellos sembrarán ñame en pib	20	5	0	10.64
+686	ka'abej u yookol chak iik'al	Pasado mañana entra el huracan	en la noche se vende elote	20	5	0	10.75
+687	un ja'abyake' áak'ab ook chak iik'al	El año pasado el huracan entró al anochecer	tu abuelo se va a cocinar elote	26	6	0	11.39
+688	Yaan wáaj u taal le chak iik'alo'	¿Vendrá el huracan?	¿Ellas tienen el pedazo de izquierda?	23	7	0	11.75
+689	Ma' taal le chak iik'alo'	No vino el huracan	No es muy necesario que vayas	18	5	0	14.01
+690	Tin wilaj u sáastal tin kaajal	Observé el amanecer en mi pueblo	El pueblo de mi pueblo es largo	17	6	0	28.09
+691	Ta wilaj u sáastal ta kaajal	Tú observaste el amanecer en tu pueblo	El pueblo de tu pueblo es largo	17	6	0	24.74
+692	Tu yilaj u sáastal tu kaajal	Él observó el amanecer en su pueblo	Su pueblo de su pueblo es largo	17	6	0	28.19
+693	k ilaj u sáastal k kaajal	Nosotros observamos el amanecer en nuestro pueblo	nuestro pueblo es largo	17	6	0	32.15
+694	Tu yilo'ob u sáastal tu kaajalo'ob	Ellos observaron el amanecer en sus pueblos	Ellos saben cómo es su pueblo de ellos	22	6	0	27.86
+695	Ta wile'ex u sáastal ta kaajale'ex	Ustedes observaron el amanecer en sus pueblos	Ustedes van a su pueblo de ustedes	21	6	0	29.73
+696	Ma' tin wilaj u sáastal tin kaajali'	No observé el amanecer en mi pueblo	No me veo en mi pueblo	21	7	0	35.82
+697	Ma' ta wilaj u sáastal ta kaajali'	Tú no observaste el amanecer en tu pueblo	No sabes cómo es su pueblo de tu pueblo	21	7	0	24.03
+698	Ma' tu yilaj u sáastal tu kaajali'	Él no observó el amanecer en su pueblo	No sabemos cómo es su pueblo de él	21	7	0	26.17
+699	Ma' tak ilaj u sáastal k kaajali'	Nosotros no observamos el amanecer en nuestro pueblo	No mencionamos el pueblo de nuestro pueblo	21	7	0	39.53
+700	Ma' tu yilo'ob u sáastal tu kaajalo'obi'	Ellos no observaron el amanecer en sus pueblos	No saben ellos su pueblo de ellos	25	7	0	24.4
+701	Ma' ta wile'ex u sáastal ta kaajale'exi'	Ustedes no observaron el amanecer en sus pueblos	No mencionaron ustedes su pueblo de ustedes	25	7	0	29.53
+702	Ta wilaj wáaj u sáastal ta kaajal	¿Tú observaste el amanecer en tu pueblo?	¿Ella tiene a su pueblo?	20	7	0	25.9
+703	Tu yilaj wáaj u sáastal tu kaajal	¿Él observó el amanecer en su pueblo?	¿Ellas tienen a su pueblo?	20	7	0	31.52
+704	k ilaj wáaj u sáastal k kaajal	¿Nosotros observamos el amanecer en nuestro pueblo?	nuestro pueblo es largo?	20	7	0	31.46
+705	Tu yilo'ob wáaj u sáastal tu kaajalo'ob	¿Ellos observaron el amanecer en sus pueblos?	¿Ellos van a su pueblo de ellos?	25	7	0	29.98
+706	Ta wile'ex wáaj u sáastal ta kaajale'ex	¿Ustedes observaron el amanecer en sus pueblos?	¿Ustedes van a sus pueblos?	24	7	0	42.43
+707	Ta wilaj u sáastal ta kaajal wáaj	¿Tú observaste el amanecer en tu pueblo?	¿Ella sabe cuando es tu pueblo?	20	7	0	30.82
+708	Tu yilaj u sáastal tu kaajal wáaj	¿Él observó el amanecer en su pueblo?	¿Ellas tienen a su pueblo?	20	7	0	31.52
+709	tek ilaj u sáastal k kaajal wáaj	¿Nosotros observamos el amanecer en nuestro pueblo?	¿Ellos sembrarán el pueblo de nuestro pueblo?	20	7	0	35.76
+710	Tu yilo'ob u sáastal tu kaajalo'ob wáaj	¿Ellos observaron el amanecer en sus pueblos?	Ellos saben su pueblo de su pueblo de ellos?	25	7	0	29.12
+711	Ta wile'ex u sáastal ta kaajale'ex wáaj	¿Ustedes observaron el amanecer en sus pueblos?	¿Ustedes van a sus pueblos?	24	7	0	42.43
+712	Tin wilaj u píik'il tin kaajal	Observé el amanecer en mi pueblo	El mercado de mi pueblo es largo	19	6	0	30.38
+713	Ta wilaj u píik'il ta kaajal	Tú observaste el amanecer en tu pueblo	El mercado de tu pueblo es largo	19	6	0	26.75
+714	Tu yilaj u píik'il tu kaajal	Él observó el amanecer en su pueblo	El mercado de su pueblo es pequeño	19	6	0	28.12
+715	tek ilaj u píik'il k kaajal	Nosotros observamos el amanecer en nuestro pueblo	nuestro pueblo es largo	19	6	0	32.15
+716	Tu yilo'ob u píik'il tu kaajalo'ob	Ellos observaron el amanecer en sus pueblos	Ellos sembrarán calabaza en su pueblo	24	6	0	29.19
+717	Ta wile'ex u píik'il ta kaajale'ex	Ustedes observaron el amanecer en sus pueblos	Ustedes van a tomar a sus pueblos	23	6	0	40.29
+718	Ma' tin wilaj u píik'il tin kaajali'	No observé el amanecer en mi pueblo	No siembras el pedazo de mi pueblo	23	7	0	30.48
+719	Ma' ta wilaj u píik'il ta kaajali'	Tú no observaste el amanecer en tu pueblo	No siembras ñame en tu pueblo	23	7	0	32.0
+720	Ma' tu yilaj u píik'il tu kaajali'	Él no observó el amanecer en su pueblo	No siembras ñame en su pueblo	23	7	0	33.04
+721	Ma' tek ilaj u píik'il k kaajali'	Nosotros no observamos el amanecer en nuestro pueblo	No es muy necesario que vaya al mercado	23	7	0	13.9
+722	Ma' tu yilo'ob u píik'il tu kaajalo'obi'	Ellos no observaron el amanecer en sus pueblos	No saben cuántos años nacieron ellos en su pueblo	27	7	0	32.23
+723	Ma' ta wile'ex u píik'il ta kaajale'exi'	Ustedes no observaron el amanecer en sus pueblos	No mencionaron ustedes su pueblo de ustedes	27	7	0	29.53
+724	Ta wilaj wáaj u píik'il ta kaajal	¿Tú observaste el amanecer en tu pueblo?	¿Ella píib en tu pueblo?	22	7	0	32.06
+725	Tu yilaj wáaj u píik'il tu kaajal	¿Él observó el amanecer en su pueblo?	¿Ellas van a vender al mercado?	22	7	0	14.0
+726	tek ilaj wáaj u píik'il k kaajal	¿Nosotros observamos el amanecer en nuestro pueblo?	¿Ellas tenemos a nuestro pueblo?	22	7	0	36.97
+727	Tu yilo'ob wáaj u píik'il tu kaajalo'ob	¿Ellos observaron el amanecer en sus pueblos?	¿Ellos sembrarán píib en su pueblo?	27	7	0	29.3
+728	Ta wile'ex wáaj u píik'il ta kaajale'ex	¿Ustedes observaron el amanecer en sus pueblos?	¿Ustedes van a tomar a sus pueblos?	26	7	0	43.65
+729	Ta wilaj u píik'il ta kaajal wáaj	¿Tú observaste el amanecer en tu pueblo?	¿Ella siembra píib en tu pueblo?	22	7	0	33.66
+730	Tu yilaj u píik'il tu kaajal wáaj	¿Él observó el amanecer en su pueblo?	¿Ellas sembrarán píib en su pueblo?	22	7	0	37.39
+731	tek ilaj u píik'il k kaajal wáaj	¿Nosotros observamos el amanecer en nuestro pueblo?	¿Ellas tenemos el pib?	22	7	0	12.83
+732	Tu yilo'ob u píik'il tu kaajalo'ob wáaj	¿Ellos observaron el amanecer en sus pueblos?	¿Ellos sembrarán píib en su pueblo?	27	7	0	29.3
+733	Ta wile'ex u píik'il ta kaajale'ex wáaj	¿Ustedes observaron el amanecer en sus pueblos?	¿Ustedes van a tomar a sus pueblos?	26	7	0	43.65
+734	Tin wilaj u jóok'ol k'iin tin kaajal	Observé el amanecer en mi pueblo	Ellos no irán a mi pueblo	23	7	0	27.98
+735	Ta wilaj u jóok'ol k'iin ta kaajal	Tú observaste el amanecer en tu pueblo	Ellos no irán a tu pueblo	23	7	0	23.92
+736	Tu yilaj u jóok'ol k'iin tu kaajal	Él observó el amanecer en su pueblo	El mercado de tu pueblo es muy largo	23	7	0	25.3
+737	tek ilaj u jóok'ol k'iin k kaajal	Nosotros observamos el amanecer en nuestro pueblo	nuestro pueblo es largo	23	7	0	32.15
+738	Tu yilo'ob u jóok'ol k'iin tu kaajalo'ob	Ellos observaron el amanecer en sus pueblos	Ellos sembrarán calabaza en su pueblo	28	7	0	29.19
+739	Ta wile'ex u jóok'ol k'iin ta kaajale'ex	Ustedes observaron el amanecer en sus pueblos	Ustedes no irán a sus pueblos en tu pueblo	27	7	0	39.14
+740	Ma' tin wilaj u jóok'ol k'iin tin kaajali'	No observé el amanecer en mi pueblo	No sabemos cómo es mi pueblo	27	8	0	28.0
+741	Ma' ta wilaj u jóok'ol k'iin ta kaajali'	Tú no observaste el amanecer en tu pueblo	No sabemos cómo es tu pueblo	27	8	0	24.28
+742	Ma' tu yilaj u jóok'ol k'iin tu kaajali'	Él no observó el amanecer en su pueblo	No sabemos cómo es su pueblo de ella	27	8	0	28.57
+743	Ma' tek ilaj u jóok'ol k'iin k kaajali'	Nosotros no observamos el amanecer en nuestro pueblo	No sabemos cómo es nuestro pueblo	27	8	0	35.22
+744	Ma' tu yilo'ob u jóok'ol k'iin tu kaajalo'obi'	Ellos no observaron el amanecer en sus pueblos	No saben ellos cómo son los pueblos de ellos	31	8	0	28.77
+745	Ma' ta wile'ex u jóok'ol k'iin ta kaajale'exi'	Ustedes no observaron el amanecer en sus pueblos	No mencionaron ustedes su pueblo de ustedes no es muy importante que ustedes no sean necesarios	31	8	0	33.39
+746	Ta wilaj wáaj u jóok'ol k'iin ta kaajal	¿Tú observaste el amanecer en tu pueblo?	¿Ella no tiene a tu pueblo?	26	8	0	29.52
+747	Tu yilaj wáaj u jóok'ol k'iin tu kaajal	¿Él observó el amanecer en su pueblo?	¿Ellas sembrarán calabaza en su pueblo?	26	8	0	36.91
+748	tek ilaj wáaj u jóok'ol k'iin k kaajal	¿Nosotros observamos el amanecer en nuestro pueblo?	¿Ellos no tienen a nuestro pueblo?	26	8	0	35.56
+749	Tu yilo'ob wáaj u jóok'ol k'iin tu kaajalo'ob	¿Ellos observaron el amanecer en sus pueblos?	¿Ellos sembrarán calabaza en su pueblo?	31	8	0	30.86
+750	Ta wile'ex wáaj u jóok'ol k'iin ta kaajale'ex	¿Ustedes observaron el amanecer en sus pueblos?	¿Ustedes no irán a sus pueblos?	30	8	0	41.26
+751	Ta wilaj u jóok'ol k'iin ta kaajal wáaj	¿Tú observaste el amanecer en tu pueblo?	¿Ella no tiene a tu pueblo?	26	8	0	29.52
+752	Tu yilaj u jóok'ol k'iin tu kaajal wáaj	¿Él observó el amanecer en su pueblo?	¿Ellos sembrarán calabaza en su pueblo?	26	8	0	37.98
+753	tek ilaj u jóok'ol k'iin k kaajal wáaj	¿Nosotros observamos el amanecer en nuestro pueblo?	¿Ellos no tienen a nuestro pueblo?	26	8	0	35.56
+754	Tu yilo'ob u jóok'ol k'iin tu kaajalo'ob wáaj	¿Ellos observaron el amanecer en sus pueblos?	¿Ellos sembrarán calabaza en su pueblo?	31	8	0	30.86
+755	Ta wile'ex u jóok'ol k'iin ta kaajale'ex wáaj	¿Ustedes observaron el amanecer en sus pueblos?	¿Ustedes no irán a sus pueblos?	30	8	0	41.26
+756	Tin wilaj u chíinil k'iin tin kaajal	Observé el anochecer en mi pueblo	Mi pueblo es largo	23	7	0	23.83
+757	Ta wilaj u chíinil k'iin ta kaajal	Tú observaste el anochecer en tu pueblo	El mercado de tu pueblo es largo	23	7	0	26.04
+758	Tu yilaj u chíinil k'iin tu kaajal	Él observó el anochecer en su pueblo	El mercado de su pueblo es largo	23	7	0	28.3
+759	tek ilaj u chíinil k'iin k kaajal	Nosotros observamos el anochecer en nuestro pueblo	nuestro pueblo es largo	23	7	0	31.45
+760	Tu yilo'ob u chíinil k'iin tu kaajalo'ob	Ellos observaron el anochecer en sus pueblos	Ellos sembrarán calabaza en su pueblo	28	7	0	27.62
+761	Ta wile'ex u chíinil k'iin ta kaajale'ex	Ustedes observaron el anochecer en sus pueblos	Ustedes no irán a sus pueblos	27	7	0	37.31
+762	Ma' tin wilaj u chíinil k'iin tin kaajali'	No observé el anochecer en mi pueblo	No sabemos cómo es mi pueblo	27	8	0	27.17
+763	Ma' ta wilaj u chíinil k'iin ta kaajali'	Tú no observaste el anochecer en tu pueblo	No sabemos cómo es tu pueblo	27	8	0	23.65
+764	Ma' tu yilaj u chíinil k'iin tu kaajali'	Él no observó el anochecer en su pueblo	No sabemos cómo es su pueblo de él	27	8	0	25.46
+765	Ma' tek ilaj u chíinil k'iin k kaajali'	Nosotros no observamos el anochecer en nuestro pueblo	No sabemos cómo es nuestro pueblo	27	8	0	34.13
+766	Ma' tu yilo'ob u chíinil k'iin tu kaajalo'obi'	Ellos no observaron el anochecer en sus pueblos	No saben ellos cómo es su pueblo de ellos	31	8	0	24.83
+767	Ma' ta wile'ex u chíinil k'iin ta kaajale'exi'	Ustedes no observaron el anochecer en sus pueblos	No mencionaron ustedes el cumpleaños	31	8	0	22.64
+768	Ta wilaj wáaj u chíinil k'iin ta kaajal	¿Tú observaste el anochecer en tu pueblo?	¿Ella sabe cómo es tu pueblo?	26	8	0	28.89
+769	Tu yilaj wáaj u chíinil k'iin tu kaajal	¿Él observó el anochecer en su pueblo?	¿Ellas irán a su pueblo?	26	8	0	28.21
+770	tek ilaj wáaj u chíinil k'iin k kaajal	¿Nosotros observamos el anochecer en nuestro pueblo?	¿Ellas tenemos cumpleaños?	26	8	0	10.9
+771	Tu yilo'ob wáaj u chíinil k'iin tu kaajalo'ob	¿Ellos observaron el anochecer en sus pueblos?	¿Ellos saben cómo es su pueblo de ellos?	31	8	0	29.92
+772	Ta wile'ex wáaj u chíinil k'iin ta kaajale'ex	¿Ustedes observaron el anochecer en sus pueblos?	¿Ustedes irán a sus pueblos?	30	8	0	39.94
+773	Ta wilaj u chíinil k'iin ta kaajal wáaj	¿Tú observaste el anochecer en tu pueblo?	¿Ustedes irán a tu pueblo?	26	8	0	27.73
+774	Tu yilaj u chíinil k'iin tu kaajal wáaj	¿Él observó el anochecer en su pueblo?	¿Ellas irán a su pueblo?	26	8	0	28.21
+775	tek ilaj u chíinil k'iin k kaajal wáaj	¿Nosotros observamos el anochecer en nuestro pueblo?	¿Ellos sembrarán calabaza en nuestro pueblo?	26	8	0	38.33
+776	Tu yilo'ob u chíinil k'iin tu kaajalo'ob wáaj	¿Ellos observaron el anochecer en sus pueblos?	¿Ellos saben cómo es su pueblo de ellos?	31	8	0	29.92
+777	Ta wile'ex u chíinil k'iin ta kaajale'ex wáaj	¿Ustedes observaron el anochecer en sus pueblos?	¿Ustedes irán al mercado por las noches?	30	8	0	28.61
+778	Tin wilaj u yáak'abtal tin kaajal	Observé el anochecer en mi pueblo	Ellos van a ir al mercado	22	6	0	10.81
+779	Ta wilaj u yáak'abtal ta kaajal	Tú observaste el anochecer en tu pueblo	Ellos están haciendo comida en tu pueblo	22	6	0	32.78
+780	Tu yilaj u yáak'abtal tu kaajal	Él observó el anochecer en su pueblo	El nombre de su pueblo de él es largo	22	6	0	29.4
+781	tek ilaj u yáak'abtal k kaajal	Nosotros observamos el anochecer en nuestro pueblo	nuestro pueblo es bajo	22	6	0	30.76
+782	Tu yilo'ob u yáak'abtal tu kaajalo'ob	Ellos observaron el anochecer en sus pueblos	Ellos van a sus pueblos en su pueblo	27	6	0	38.14
+783	Ta wile'ex u yáak'abtal ta kaajale'ex	Ustedes observaron el anochecer en sus pueblos	Ustedes van a sus pueblos en tu pueblo	26	6	0	39.39
+784	Ma' tin wilaj u yáak'abtal tin kaajali'	No observé el anochecer en mi pueblo	No sabemos cómo es su edad	26	7	0	8.91
+785	Ma' ta wilaj u yáak'abtal ta kaajali'	Tú no observaste el anochecer en tu pueblo	No sabemos cómo es su pueblo de tu pueblo	26	7	0	23.16
+786	Ma' tu yilaj u yáak'abtal tu kaajali'	Él no observó el anochecer en su pueblo	No sabemos cuántos años tiene él	26	7	0	9.16
+787	Ma' tek ilaj u yáak'abtal k kaajali'	Nosotros no observamos el anochecer en nuestro pueblo	No sabemos cómo es su pueblo de ella	26	7	0	19.62
+788	Ma' tu yilo'ob u yáak'abtal tu kaajalo'obi'	Ellos no observaron el anochecer en sus pueblos	No saben cuántos años tienen ellos	30	7	0	15.19
+789	Ma' ta wile'ex u yáak'abtal ta kaajale'exi'	Ustedes no observaron el anochecer en sus pueblos	No mencionaron ustedes su edad	30	7	0	20.34
+790	Ta wilaj wáaj u yáak'abtal ta kaajal	¿Tú observaste el anochecer en tu pueblo?	¿Ella tiene tarea de tu pueblo?	25	7	0	28.0
+791	Tu yilaj wáaj u yáak'abtal tu kaajal	¿Él observó el anochecer en su pueblo?	¿Ellas tienen a sus pueblos?	25	7	0	20.5
+792	tek ilaj wáaj u yáak'abtal k kaajal	¿Nosotros observamos el anochecer en nuestro pueblo?	¿Ellas tienen tarea de nuestro pueblo?	25	7	0	34.16
+793	Tu yilo'ob wáaj u yáak'abtal tu kaajalo'ob	¿Ellos observaron el anochecer en sus pueblos?	¿Ellos van a sus pueblos en su pueblo?	30	7	0	39.29
+794	Ta wile'ex wáaj u yáak'abtal ta kaajale'ex	¿Ustedes observaron el anochecer en sus pueblos?	¿Ustedes van a sus pueblos por las noches?	29	7	0	45.54
+795	Ta wilaj u yáak'abtal ta kaajal wáaj	¿Tú observaste el anochecer en tu pueblo?	¿Ustedes van a sus pueblos?	25	7	0	20.66
+796	Tu yilaj u yáak'abtal tu kaajal wáaj	¿Él observó el anochecer en su pueblo?	¿Ellas van a sus pueblos?	25	7	0	19.81
+797	tek ilaj u yáak'abtal k kaajal wáaj	¿Nosotros observamos el anochecer en nuestro pueblo?	¿Ellas tienen dos pueblos?	25	7	0	16.12
+798	Tu yilo'ob u yáak'abtal tu kaajalo'ob wáaj	¿Ellos observaron el anochecer en sus pueblos?	¿Ellos van a sus pueblos en su pueblo?	30	7	0	39.29
+799	Ta wile'ex u yáak'abtal ta kaajale'ex wáaj	¿Ustedes observaron el anochecer en sus pueblos?	¿Ustedes van a sus pueblos por las noches?	29	7	0	45.54
+800	Ooxol ka jóok'en áalkab	Hacía calor cuando salí a correr	Yo tengo tres plantas	18	4	0	7.33
+801	Ooxol ka jóok'ech áalkab	Hacía calor cuando saliste a correr	Yo tengo tres plantas	18	4	0	9.13
+802	Ooxol ka jóok'o'ob áalkab	Hacía calor cuando ellos salieron a correr	Ellos sembrarán cabeza de correr	20	4	0	23.63
+803	Ooxol ka jóok'e'ex áalkab	Hacía calor cuando ustedes salieron a correr	Ustedes tienen a sus escuelas	20	4	0	17.99
+804	Ma' ooxol ka jóok'en áalkabi'	No hacía calor cuando salí a correr	No es muy necesario que vayas al mercado	21	5	0	15.28
+805	Ma' ooxol ka jóok'ech áalkabi'	No hacía calor cuando saliste a correr	No es muy necesario que vayas al mercado	21	5	0	15.68
+806	Ma' ooxol ka jóok'o'on áalkabi'	No hacía calor cuando ellos salieron a correr	No estamos yendo a nuestro pueblo	23	5	0	13.1
+807	Ma' ooxol ka jóok'e'ex áalkabi'	No hacía calor cuando ustedes salieron a correr	No saben cómo es su pueblo de ustedes	23	5	0	20.44
+808	Ooxol wáaj ka jóok'en áalkab	¿Hacía calor cuando salí a correr?	¿Ellos tienen a correr?	21	5	0	26.84
+809	Ooxol wáaj ka jóok'ech áalkab	¿Hacía calor cuando saliste a correr?	¿Ellos saben cómo es nuestro pueblo?	21	5	0	11.07
+810	Ooxol wáaj ka jóok'o'ob áalkab	¿Hacía calor cuando ellos salieron a correr?	¿Ellos van a correr al mercado?	23	5	0	29.26
+811	Ooxol wáaj ka jóok'e'ex áalkab	¿Hacía calor cuando ustedes salieron a correr?	¿Ustedes tienen a sus maestros?	23	5	0	17.44
+812	Ooxol ka jóok'en áalkab wáaj	¿Hacía calor cuando salí a correr?	¿Ellos tienen examen de educación física?	21	5	0	12.15
+813	Ooxol ka jóok'ech áalkab wáaj	¿Hacía calor cuando saliste a correr?	¿Ellos saben cómo es nuestro pueblo?	21	5	0	11.07
+814	Ooxol ka jóok'o'ob áalkab wáaj	¿Hacía calor cuando ellos salieron a correr?	¿Ellos saben cómo es ella?	23	5	0	17.35
+815	Ooxol ka jóok'e'ex áalkab wáaj	¿Hacía calor cuando ustedes salieron a correr?	¿Ustedes tienen a sus maestros?	23	5	0	17.44
+816	Ooxol ka jóok'en xíimbal	Hacía calor cuando salí a caminar	Yo camina a caminar	17	4	0	27.33
+817	Ooxol ka jóok'ech xíimbal	Hacía calor cuando saliste a caminar	Yo camina rápido	17	4	0	20.6
+818	Ooxol ka jóok'o'ob xíimbal	Hacía calor cuando ellos salieron a caminar	Ellos caminan rápido	19	4	0	19.86
+819	Ooxol ka jóok'e'ex xíimbal	Hacía calor cuando ustedes salieron a caminar	Ustedes caminan a su pueblo	19	4	0	25.71
+820	Ma' ooxol ka jóok'en xíimbali'	No hacía calor cuando salí a caminar	No es muy necesario que yo vaya al mercado	21	5	0	14.74
+821	Ma' ooxol ka jóok'ech xíimbali'	No hacía calor cuando saliste a caminar	No es muy necesario que vayas al mercado	21	5	0	15.29
+822	Ma' ooxol ka jóok'o'ob xíimbali'	No hacía calor cuando ellos salieron a caminar	No saben cómo nacieron ellos	23	5	0	22.93
+823	Ma' ooxol ka jóok'e'ex xíimbali'	No hacía calor cuando ustedes salieron a caminar	No saben cómo nacieron ustedes	23	5	0	27.33
+824	Ooxol wáaj ka jóok'en xíimbal	¿Hacía calor cuando salí a caminar?	¿Ellos camina rápido?	20	5	0	24.07
+825	Ooxol wáaj ka jóok'ech xíimbal	¿Hacía calor cuando saliste a caminar?	¿Ellos caminará rápido?	20	5	0	22.84
+826	Ooxol wáaj ka jóok'o'ob xíimbal	¿Hacía calor cuando ellos salieron a caminar?	¿Ellos van a caminar en su solar?	22	5	0	29.97
+827	Ooxol wáaj ka jóok'e'ex xíimbal	¿Hacía calor cuando ustedes salieron a caminar?	¿Ustedes van a caminar?	22	5	0	33.03
+828	Ooxol ka jóok'en xíimbal wáaj	¿Hacía calor cuando salí a caminar?	¿Ellos camina rápido?	20	5	0	24.07
+829	Ooxol ka jóok'ech xíimbal wáaj	¿Hacía calor cuando saliste a caminar?	¿Ellos camina rápido?	20	5	0	22.61
+830	Ooxol ka jóok'o'ob xíimbal wáaj	¿Hacía calor cuando ellos salieron a caminar?	¿Ellos caminarán a correr?	22	5	0	25.16
+831	Ooxol ka jóok'e'ex xíimbal wáaj	¿Hacía calor cuando ustedes salieron a caminar?	¿Ustedes camina rápido?	22	5	0	25.47
+832	ke'el ka jóok'en áalkab	Hacía frío cuando salí a correr	en la escuela hay clase de cocina	19	4	0	11.53
+833	ke'el ka jóok'ech áalkab	Hacía frío cuando saliste a correr	en la escuela hay clase de cocina	19	4	0	12.3
+834	ke'el ka jóok'o'ob áalkab	Hacía frío cuando ellos salieron a correr	en la escuela se comerán	21	4	0	10.48
+835	ke'el ka jóok'e'ex áalkab	Hacía frío cuando ustedes salieron a correr	en su pueblo de ustedes es largo	21	4	0	18.96
+836	Ma' ke'el ka jóok'en áalkabi'	No hacía frío cuando salí a correr	No sabemos cómo es su edad	22	5	0	9.52
+837	Ma' ke'el ka jóok'ech áalkabi'	No hacía frío cuando saliste a correr	No sabemos cómo es nuestro pueblo	22	5	0	11.63
+838	Ma' ke'el ka jóok'o'ob áalkabi'	No hacía frío cuando ellos salieron a correr	No saben ellos cómo son ellos	24	5	0	15.37
+839	Ma' ke'el ka jóok'e'ex áalkabi'	No hacía frío cuando ustedes salieron a correr	No mencionaron ustedes la edad	24	5	0	23.23
+840	ke'el wáaj ka jóok'en áalkab	¿Hacía frío cuando salí a correr?	¿Ella tiene examen de informática?	22	5	0	8.85
+841	ke'el wáaj ka jóok'ech áalkab	¿Hacía frío cuando saliste a correr?	¿Ellos no tienen examen de informática?	22	5	0	11.13
+842	ke'el wáaj ka jóok'o'ob áalkab	¿Hacía frío cuando ellos salieron a correr?	¿Ellos tienen examen de educación física?	24	5	0	14.66
+843	ke'el wáaj ka jóok'e'ex áalkab	¿Hacía frío cuando ustedes salieron a correr?	¿Ustedes tienen examen de informática?	24	5	0	17.14
+844	ke'el ka jóok'en áalkab wáaj	¿Hacía frío cuando salí a correr?	¿Ellos no tienen examen de a la escuela?	22	5	0	11.0
+845	ke'el ka jóok'ech áalkab wáaj	¿Hacía frío cuando saliste a correr?	¿Ellos no tienen examen de educación física?	22	5	0	12.91
+846	ke'el ka jóok'o'ob áalkab wáaj	¿Hacía frío cuando ellos salieron a correr?	¿Ellos no tienen examen de a correr?	24	5	0	26.39
+847	ke'el ka jóok'e'ex áalkab wáaj	¿Hacía frío cuando ustedes salieron a correr?	¿Ustedes no tienen examen de educación física?	24	5	0	18.73
+848	ke'el ka jóok'en xíimbal	Hacía frío cuando salí a caminar	en la noche camina a la escuela	18	4	0	23.59
+849	ke'el ka jóok'ech xíimbal	Hacía frío cuando saliste a caminar	en la noche pueblo hay niños	18	4	0	8.8
+850	ke'el ka jóok'o'ob xíimbal	Hacía frío cuando ellos salieron a caminar	en su pueblo hay niños	20	4	0	7.23
+851	ke'el ka jóok'e'ex xíimbal	Hacía frío cuando ustedes salieron a caminar	en su pueblo ustedes se camina	20	4	0	31.82
+852	Ma' ke'el ka jóok'en xíimbali'	No hacía frío cuando salí a caminar	No es muy importante que vayas al mercado	22	5	0	14.6
+853	Ma' ke'el ka jóok'ech xíimbali'	No hacía frío cuando saliste a caminar	No es muy importante que vayas al mercado	22	5	0	15.58
+854	Ma' ke'el ka jóok'o'ob xíimbali'	No hacía frío cuando ellos salieron a caminar	No saben cómo nacieron ellos	24	5	0	23.46
+855	Ma' ke'el ka jóok'e'ex xíimbali'	No hacía frío cuando ustedes salieron a caminar	No mencionaron ustedes la edad	24	5	0	24.1
+856	ke'el wáaj ka jóok'en xíimbal	¿Hacía frío cuando salí a caminar?	¿Ella no está yendo a caminar?	21	5	0	32.16
+857	ke'el wáaj ka jóok'ech xíimbal	¿Hacía frío cuando saliste a caminar?	¿Ella no camina rápido?	21	5	0	23.09
+858	ke'el wáaj ka jóok'o'ob xíimbal	¿Hacía frío cuando ellos salieron a caminar?	¿Ellos van a caminar en su solar?	23	5	0	30.67
+859	ke'el wáaj ka jóok'e'ex xíimbal	¿Hacía frío cuando ustedes salieron a caminar?	¿Ustedes van a caminar?	23	5	0	33.81
+860	ke'el ka jóok'en xíimbal wáaj	¿Hacía frío cuando salí a caminar?	¿Ellos no camina rápido?	21	5	0	24.45
+861	ke'el ka jóok'ech xíimbal wáaj	¿Hacía frío cuando saliste a caminar?	¿Ellos caminarán rápido?	21	5	0	22.75
+862	ke'el ka jóok'o'ob xíimbal wáaj	¿Hacía frío cuando ellos salieron a caminar?	¿Ellos van a caminar a correr?	23	5	0	30.57
+863	ke'el ka jóok'e'ex xíimbal wáaj	¿Hacía frío cuando ustedes salieron a caminar?	¿Ustedes van a caminar a correr?	23	5	0	34.09
+864	Síis óol ka jóok'en áalkab	Hacía fresco cuando salí a correr	¿Ella camina a la escuela?	21	5	0	11.99
+865	Síis óol ka jóok'ech áalkab	Hacía fresco cuando saliste a correr	¿Ella camina a la escuela?	21	5	0	11.56
+866	Síis óol ka jóok'o'ob áalkab	Hacía fresco cuando ellos salieron a correr	Ellos acostumbran cocinar cabeza de cocina	23	5	0	18.74
+867	Síis óol ka jóok'e'ex áalkab	Hacía fresco cuando ustedes salieron a correr	Ustedes acostumbran cocinar el pedazo de cocina	23	5	0	24.23
+868	Ma' Síis óol ka jóok'en áalkabi'	No hacía fresco cuando salí a correr	No sabemos cómo es su edad	24	6	0	11.38
+869	Ma' Síis óol ka jóok'ech áalkabi'	No hacía fresco cuando saliste a correr	No es muy necesario que vayas al mercado	24	6	0	15.78
+870	Ma' Síis óol ka jóok'o'ob áalkabi'	No hacía fresco cuando ellos salieron a correr	No saben cómo es su edad	26	6	0	10.08
+871	Ma' Síis óol ka jóok'e'ex áalkabi'	No hacía fresco cuando ustedes salieron a correr	No sabemos cómo es su edad	26	6	0	10.91
+872	Síis óol wáaj ka jóok'en áalkab	¿Hacía fresco cuando salí a correr?	¿Ella no tiene a correr?	24	6	0	25.41
+873	Síis óol wáaj ka jóok'ech áalkab	¿Hacía fresco cuando saliste a correr?	¿Es muy importante que ellos vayas a la escuela?	24	6	0	16.18
+874	Síis óol wáaj ka jóok'o'ob áalkab	¿Hacía fresco cuando ellos salieron a correr?	¿Ellos saben cómo es ella?	26	6	0	17.43
+875	Síis óol wáaj ka jóok'e'ex áalkab	¿Hacía fresco cuando ustedes salieron a correr?	¿Ustedes irán a correr?	26	6	0	30.09
+876	Síis óol ka jóok'en áalkab wáaj	¿Hacía fresco cuando salí a correr?	¿Ella escribe en la escuela?	24	6	0	11.1
+877	Síis óol ka jóok'ech áalkab wáaj	¿Hacía fresco cuando saliste a correr?	¿Es muy necesario que vayas al mercado?	24	6	0	15.26
+878	Síis óol ka jóok'o'ob áalkab wáaj	¿Hacía fresco cuando ellos salieron a correr?	¿Ellos saben cómo es su edad?	26	6	0	16.72
+879	Síis óol ka jóok'e'ex áalkab wáaj	¿Hacía fresco cuando ustedes salieron a correr?	¿Ustedes saben cómo es su edad?	26	6	0	21.01
+880	Síis óol ka jóok'en xíimbal	Hacía fresco cuando salí a caminar	Ellos caminarán rápido	20	5	0	24.02
+881	Síis óol ka jóok'ech xíimbal	Hacía fresco cuando saliste a caminar	¿Ella camina rápido?	20	5	0	23.15
+882	Síis óol ka jóok'o'ob xíimbal	Hacía fresco cuando ellos salieron a caminar	Ellos caminarán a correr	22	5	0	25.6
+883	Síis óol ka jóok'e'ex xíimbal	Hacía fresco cuando ustedes salieron a caminar	Ustedes caminarán a su pueblo	22	5	0	27.76
+884	Ma' Síis óol ka jóok'en xíimbali'	No hacía fresco cuando salí a caminar	No es muy necesario que vayas al mercado	24	6	0	16.08
+885	Ma' Síis óol ka jóok'ech xíimbali'	No hacía fresco cuando saliste a caminar	No es muy necesario que vayas al mercado	24	6	0	15.92
+886	Ma' Síis óol ka jóok'o'ob xíimbali'	No hacía fresco cuando ellos salieron a caminar	No saben cómo nacieron ellos	26	6	0	22.86
+887	Ma' Síis óol ka jóok'e'ex xíimbali'	No hacía fresco cuando ustedes salieron a caminar	No es muy necesario que ustedes vayas al mercado	26	6	0	24.26
+888	Jach síis óol ka binen xíimbali'	Hacía mucho fresco cuando me fui a caminar	Es muy necesario que vayas a mi casa	22	6	0	13.43
+889	Ajka'ansaj	maestro	Tu esposa está comiendo	12	1	0	23.24
+890	Ixka'ansaj	maestra	Xica	13	1	0	3.91
+891	ixwak' k'áan	hurdidora de hamaca	nuestro pueblo es largo	15	2	0	5.68
+892	ajwak' k'áan	hurdidor de hamaca	en su pueblo hay perro	14	2	0	8.2
+893	ixkonjaanal	vendedora de comida	nuestro pueblo	12	1	0	6.17
+894	ajkonjaanal	vendedor de comida	en su pueblo	11	1	0	5.71
+895	ixkonkaax	vendedora de pollo	nuestra esposa	13	1	0	9.89
+896	ajkonkaax	vendedor de pollo	en frente de ustedes	12	1	0	12.21
+897	ixkonnook'	vendedora de ropa	nuestro esposo	13	1	0	9.22
+898	ajkonnook'	vendedor de ropa	en su pueblo	12	1	0	7.68
+899	ixkonxanab	vendedora de zapato	acostumbro	12	1	0	5.34
+900	ajkonxanab	vendedor de zapato	en frente de ella	11	1	0	11.97
+901	ixkonkay	vendedora de pescado	nuestro esposo	11	1	0	8.88
+902	ajkonkay	vendedor de pescado	en su pueblo	10	1	0	7.55
+903	ixkonk'áan	vendedora de hamaca	nuestro esposo	14	1	0	5.14
+904	ajkonk'áan	vendedor de hamaca	en su pueblo hay perro	13	1	0	10.29
+905	ixchuynook'	modista	nuestro sobrino	14	1	0	10.19
+906	ajchuynook'	sastre	en su casa	13	1	0	16.59
+907	ixkonnal	vendedora de elote	aquí	11	1	0	1.84
+908	ajkonnal	vendedor de elote	en su pueblo	10	1	0	8.52
+909	chuyxanab	costurero de zapato	en frente de ella	10	1	0	8.26
+910	konwaj	vendedora de tortilla	en su casa	9	1	0	5.02
+911	konsi'	vendedor de leña	en su pueblo	10	1	0	7.68
+912	konchuuk	vendedor de carbon	en su pueblo	10	1	0	6.84
+913	chukkay	pescador	su cuñada	10	1	0	10.71
+914	kolnáal	agricultor	en la plaza	10	1	0	3.4
+915	kabnáal	apicultor	en la plaza	10	1	0	7.64
+916	konja'	vendedor de agua	en su pueblo	10	1	0	7.68
+917	ch'a'ap'o'	lavar ropa agena	en su pueblo se llama	15	1	0	10.44
+918	tene' aj ka'ansajen	soy maestro	tengo dos maestras	15	3	0	42.3
+919	tene' Ix ka'ansajen	soy maestra	aquí en Mérida	16	3	0	6.41
+920	tene' ix wa'ak'anilen	soy hurdidora de hamaca	tengo tres dientes	18	3	0	6.12
+921	tene' aj wa'ak'anilen	soy hurdidor de hamaca	tengo dos dientes	17	3	0	8.35
+922	tene' ix konjaanalen	soy vendedora de comida	tengo tres abuelos	15	3	0	8.73
+923	tene' aj konjaanalen	soy vendedor de comida	tengo tres maestros	14	3	0	9.91
+924	tene' ix konkaaxen	soy vendedora de pollo	tengo tres maestros	17	3	0	9.01
+925	tene' aj konkaaxen	soy vendedor de pollo	tengo tres maestros	16	3	0	8.48
+926	tene' ix konnook'en	soy vendedora de ropa	aquí en el mercado	16	3	0	12.69
+927	tene' aj konnook'en	soy vendedor de ropa	tengo tres maestros	15	3	0	11.89
+928	tene' ix konxanaben	soy vendedora de zapato	tengo cuatro abuelos	15	3	0	11.15
+929	tene' aj konxanaben	soy vendedor de zapato	tengo a vender	14	3	0	20.21
+930	tene' ix konkayen	soy vendedora de pescado	tengo tres cochinos	15	3	0	11.77
+931	tene' aj konkayen	soy vendedor de pescado	tengo tres plantas	14	3	0	9.64
+932	tene' ix konk'áanen	soy vendedora de hamaca	aquí en el mercado	17	3	0	13.35
+933	tene' aj konk'áanen	soy vendedor de hamaca	tengo dos abuelos	16	3	0	9.26
+934	tene' ix chuynok'en	soy modista	tengo tres plantas	16	3	0	9.07
+935	tene' aj chuynok'en	soy sastre	tengo tres zapatos	15	3	0	16.75
+936	tene' ix konnalen	soy vendedora de elote	tengo tres esposas	15	3	0	11.93
+937	tene' aj konnalen	soy vendedor de elote	tengo una tienda	14	3	0	10.0
+938	tene' chuyxanaben	soy costurero de zapato	tengo tres amigos	13	2	0	10.62
+939	tene' konwajen	soy vendedora de tortilla	tengo cuatro esposas	13	2	0	10.26
+940	tene' konsi'en	soy vendedor de leña	tengo dos amigos	14	2	0	9.28
+941	tene' konchuuken	soy vendedor de carbon	tengo cuatro esposas	13	2	0	9.8
+942	tene' chukkayen	soy pescador	tengo cuatro cuñadas	13	2	0	12.22
+943	tene' kolnáalen	soy agricultor	tengo cuatro plantas	13	2	0	13.19
+944	tene' kabnáalen	soy apicultor	tengo cuatro abuelos	13	2	0	12.73
+945	tene' konja'en	soy vendedor de agua	tengo tres hermanas	14	2	0	10.85
+946	tene' ch'a'ap'o'en	soy lavadora de ropa agena	en su casa se come carne de pollo	19	2	0	11.76
+947	teche' aj ka'ansajech	eres maestro	en su pueblo se vende calabaza	16	3	0	8.45
+948	teche' ix ka'ansajech	eres maestra	en su pueblo se vende calabaza	17	3	0	8.45
+949	teche' ix wa'ak'anilech	eres hurdidora de hamaca	en tu casa se come carne de pollo	18	3	0	11.44
+950	teche' aj wa'ak'anilech	eres hurdidor de hamaca	en tu casa se come carne de pollo	17	3	0	11.87
+951	teche' ix konjaanalech	eres vendedora de comida	en tu casa se vende	16	3	0	18.66
+952	teche' aj konjaanalech	eres vendedor de comida	en tu casa se vende	15	3	0	18.61
+953	teche' ix konkaaxech	vendedora de pollo	en su parque se vende	16	3	0	21.06
+954	teche' aj konkaaxech	eres vendedor de pollo	en su pueblo se vende perro	15	3	0	25.89
+955	teche' ix konnok'ech	eres vendedora de ropa	en su pueblo hay perro	16	3	0	12.56
+956	teche' aj konnook'ech	eres vendedor de ropa	en su casa se vende dulce	15	3	0	25.62
+957	teche' ix konxanabech	eres vendedora de zapato	en su pueblo se vende	16	3	0	18.26
+958	teche' aj konxanabech	eres vendedor de zapato	en tu pueblo se vende	15	3	0	19.92
+959	teche' ix konkayech	eres vendedora de pescado	en su pueblo se vende cocina	15	3	0	19.53
+960	teche' aj konkayech	eres vendedor de pescado	en su pueblo se vende	14	3	0	19.09
+961	teche' ix konk'áanech	eres vendedora de hamaca	en su pueblo hay perro	17	3	0	10.75
+962	teche' aj konk'áanech	eres vendedor de hamaca	en tu pueblo se vende comida	16	3	0	20.31
+963	teche' ix chuynok'ech	eres modista	en su casa se vende dulce	16	3	0	7.81
+964	teche' aj chuynok'ech	eres sastre	en su casa se vende dulce	15	3	0	14.42
+965	teche' ix konnalech	eres vendedora de elote	en tu casa se vende	15	3	0	18.61
+966	teche' aj konnalech	eres vendedor de elote	en tu casa se vende	14	3	0	18.57
+967	teche' chuyxanabech	eres costurero de zapato	en tu pueblo hay chico	14	2	0	9.07
+968	teche' konwajech	eres vendedora de tortilla	en su pueblo se vende	13	2	0	16.85
+969	teche' konsi'ech	eres vendedor de leña	en su pueblo se separó	14	2	0	11.22
+970	teche' konchuukech	eres vendedor de carbon	en su pueblo se vende	14	2	0	19.92
+971	teche' chukkayech	eres pescador	en su pueblo se camina	14	2	0	12.73
+972	teche' kolnáalech	eres agricultor	en tu casa se vende	14	2	0	9.48
+973	teche' kabnáalech	eres apicultor	en tu casa se barre	14	2	0	13.88
+974	teche' konja'ech	eres vendedor de agua	en su pueblo se vende	14	2	0	20.89
+975	teche' ch'a'ap'o'ech	eres lavadora de ropa agena	en su pueblo se escribe	19	2	0	9.08
+976	leti'e' aj ka'ansaj	ella es maestra	en su pueblo hay plantas	16	3	0	12.82
+977	leti'e' ix ka'ansaj	el es maestro	en su pueblo hay perro	17	3	0	12.22
+978	leti'e' ix wa'ak'anil	ella es hurdidora de hamaca	Ella tiene cabello corto	19	3	0	13.59
+979	leti'e' aj wa'ak'anil	el es hurdidor de hamaca	Ella tiene tarea de ella	18	3	0	10.09
+980	leti'e' ix konjaanal	ella es vendedora de comida	Ella tiene cuatro plantas	16	3	0	13.36
+981	leti'e' aj konjaanal	el es vendedor de comida	Ella está comiendo	15	3	0	20.76
+982	leti'e' ix konkaax	ella es vendedora de pollo	Ella tiene cabello corto	17	3	0	18.84
+983	leti'e' aj konkaax	el es vendedor de pollo	Ella está comiendo	16	3	0	13.96
+984	leti'e' ix konnook'	ella es vendedora de ropa	Ella es gorda	16	3	0	18.67
+985	leti'e' aj konnook'	el es vendedor de ropa	Ella es gorda	15	3	0	11.38
+986	leti'e' ix konxanab	ella es vendedora de zapato	Ella está comiendo	16	3	0	20.29
+987	leti'e' aj konxanab	el es vendedor de zapato	Ella vive en el mercado	15	3	0	13.65
+988	leti'e' ix konkay	ella es vendedora de pescado	Ella tiene cabello rizado	15	3	0	18.1
+989	leti'e' aj konkay	el es vendedor de pescado	Ella está comiendo	14	3	0	12.77
+990	letie' ix konk'áan	ella es vendedora de hamaca	en la tienda se vende	16	3	0	19.18
+991	leti'e' aj konk'áan	el es vendedor de hamaca	Ella está comiendo	16	3	0	13.31
+992	leti'e' ix chuynok'	ella es modista	Ella tiene cuatro plantas	16	3	0	16.19
+993	leti'e' aj chuynok'	el es sastre	Ella vive en su casa	15	3	0	12.2
+994	leti'e' ix konnal	ella es vendedora de elote	Ella está yendo a comer	15	3	0	22.83
+995	leti'e' aj konnal	el es vendedor de elote	Ella está comiendo	14	3	0	13.91
+996	leti'e' chuyxanab	es costurero de zapato	Ella vive con él	14	2	0	4.74
+997	leti'e' konwaj	es vendedora de tortilla	Ella es nueva	13	2	0	11.65
+998	leti'e' konsi'	es vendedor de leña	Ella es gorda	14	2	0	12.63
+999	leti'e' konchuuk	es vendedor de carbon	Ella acostumbra desayunar	14	2	0	11.55
+1000	leti'e' chukkay	es pescador	Ella es gorda	14	2	0	13.43
+1001	leti'e' kolnáal	es agricultor	Ella está comiendo	14	2	0	11.83
+1002	leti'e' kabnáal	es apicultor	Ella está enferma	14	2	0	10.02
+1003	leti'e' konja'	es vendedor de agua	Ella es gorda	14	2	0	13.74
+1004	leti'e' ch'a'ap'o'	lava ropa agena	Ella no es delgada	19	2	0	11.29
+1005	juntúul aj ka'ansaj	un maestro	en su pueblo hay plantas	15	3	0	10.42
+1006	juntúul ix ka'ansaj	una maestra	aún nuestro pueblo es largo	16	3	0	19.8
+1007	juntúul ix wa'ak'anil	una hurdidora de hamaca	aún tengo dos dientes	18	3	0	7.74
+1008	juntúul aj wa'ak'anil	un hurdidor de hamaca	en su casa hay perro	17	3	0	12.42
+1009	juntúul ix konjaanal	una vendedora de comida	aún frente de ella	15	3	0	10.67
+1010	juntúul aj konjaanal	un vendedor de comida	en su pueblo se vende	14	3	0	19.02
+1011	juntúul ix konkaax	una vendedora de pollo	aún frente a nuestra esposa	16	3	0	11.92
+1012	juntúul aj konkaax	un vendedor de pollo	en su pueblo se vende comida	15	3	0	23.21
+1013	juntúul ix konnook'	una vendedora de ropa	aún frente de ella	15	3	0	11.67
+1014	juntúul aj konnook'	un vendedor de ropa	en su casa se vende	14	3	0	21.64
+1015	juntúul ix konxanab	una vendedora de zapato	aún frente al mercado	15	3	0	12.89
+1016	juntúul aj konxanab	un vendedor de zapato	en su pueblo se vende	14	3	0	19.96
+1017	juntúul ix konkay	una vendedora de pescado	aún frente de ella	14	3	0	11.08
+1018	juntúul aj konkay	un vendedor de pescado	en su pueblo se vende	13	3	0	20.83
+1019	juntúul ix konk'áan	una vendedora de hamaca	aquí en el mercado	16	3	0	14.23
+1020	juntúul aj konk'áan	un vendedor de hamaca	en su pueblo hay perro	15	3	0	10.29
+1021	juntúul ix chuynok'	una modista	aún frente de ella	15	3	0	7.58
+1022	juntúul aj chuynok'	un sastre	en su pueblo se vende	14	3	0	10.4
+1023	juntúul ix konnal	una vendedora de elote	aquí en el mercado	14	3	0	13.95
+1024	juntúul aj konnal	un vendedor de elote	en su casa se come	13	3	0	7.18
+1025	juntúul ix chuyxanab	un costurero de zapato	aún viven ellos	15	3	0	6.61
+1026	juntúul konwaj	una vendedora de tortilla	en su casa se vende	12	2	0	17.08
+1027	juntúul konsi'	un vendedor de leña	en su solar	13	2	0	9.22
+1028	juntúul konchuuk	un vendedor de carbon	en su pueblo se vende	13	2	0	19.96
+1029	juntúul chukkay	un pescador	en su pueblo se ríe	13	2	0	10.61
+1030	juntúul kolnáal	un agricultor	en su plaza	13	2	0	5.85
+1031	juntúul kabnáal	un apicultor	en su pueblo se separó	13	2	0	10.75
+1032	juntúul konja'	un vendedor de agua	en su pueblo se vende	13	2	0	22.09
+1033	juntúul ch'a'ap'o'	un lavador de ropa agena	en su casa se separó	18	2	0	9.64
+1034	ka'atúul aj ka'ansaj	dos maestros	en su pueblo hay plantas	17	3	0	7.81
+1035	ka'atúul ix ka'ansaj	dos maestras	aquí en la plaza	18	3	0	4.39
+1036	ka'atúul ix wa'ak'anil	dos hurdidoras de hamaca	en su pueblo hay flores	20	3	0	8.98
+1037	ka'atúul aj wa'ak'anil	dos hurdidores de hamaca	en su pueblo hay niños	19	3	0	9.89
+1038	ka'atúul ix konjaanal	dos vendedoras de comida	en su pueblo hay plantas	17	3	0	8.09
+1039	ka'atúul aj konjaanal	dos vendedores de comida	en la noche se vende	16	3	0	19.33
+1040	ka'atúul ix konkaax	dos vendedoras de pollo	aquí en la plaza	18	3	0	6.32
+1041	ka'atúul aj konkaax	dos vendedores de pollo	en la noche se vende comida	17	3	0	19.75
+1042	ka'atúul ix konnook'	dos vendedoras de ropa	en su pueblo hay perro	17	3	0	12.56
+1043	ka'atúul aj konnook'	dos vendedores de ropa	en su pueblo se vende comida	16	3	0	22.07
+1044	ka'atúul ix konxanab	dos vendedoras de zapato	en su pueblo se vende comida	17	3	0	19.56
+1045	ka'atúul aj konxanab	dos vendedores de zapato	en la noche se vende comida	16	3	0	19.75
+1046	ka'atúul ix konkay	dos vendedoras de pescado	en su pueblo hay perro	16	3	0	9.51
+1047	ka'atúul aj konkay	dos vendedores de pescado	en su pueblo se vende comida	15	3	0	21.07
+1048	ka'atúul ix konk'áan	dos vendedoras de hamaca	en su pueblo hay niño	18	3	0	8.34
+1049	ka'atúul aj konk'áan	dos vendedores de hamaca	en su pueblo hay maestro	17	3	0	13.78
+1050	ka'atúul ix chuynok'	dos modistas	en su pueblo se vende a nuestro pueblo	17	3	0	11.27
+1051	ka'atúul aj chuynok'	dos sastres	en su pueblo se vende dulce	16	3	0	8.18
+1052	ka'atúul ix konnal	dos vendedoras de elote	en la noche tengo tres maestros	16	3	0	15.09
+1053	ka'atúul aj konnal	dos vendedores de elote	en su pueblo se vende comida	15	3	0	22.02
+1054	ka'atúul ix chuyxanab	dos costureros de zapato	en su pueblo hay perro	17	3	0	9.89
+1055	ka'atúul konwaj	dos vendedoras de tortilla	en su pueblo se vende	14	2	0	16.89
+1056	ka'atúul konsi'	dos vendedores de leña	en su pueblo se escribe	15	2	0	12.43
+1057	ka'atúul konchuuk	dos vendedores de carbon	en su pueblo se vende calabaza	15	2	0	24.12
+1058	ka'atúul chukkay	dos pescadores	en su pueblo se escribe	15	2	0	15.72
+1059	ka'atúul kolnáal	dos agricultores	en la plaza	15	2	0	3.62
+1060	ka'atúul kabnáal	dos apicultores	en la plaza se separó	15	2	0	10.44
+1061	ka'atúul konja'	dos vendedores de agua	en la noche se vende comida	15	2	0	21.45
+1062	ka'atúul ch'a'ap'o'	dos lavadores de ropa agena	en su pueblo se vende calabaza	20	2	0	13.66
+1063	óoxtúul aj ka'ansaj	tres maestros	óizquierda a su pueblo	17	3	0	7.46
+1064	óoxtúul ix ka'ansaj	tres maestras	óizquierdo a la plaza	18	3	0	5.05
+1065	óoxtúul ix wa'ak'anil	tres hurdidoras de hamaca	óizquierdo a la plaza	20	3	0	9.51
+1066	óoxtúul aj wa'ak'anil	tres hurdidores de hamaca	óizquierda a la escuela	19	3	0	10.88
+1067	óoxtúul ix konjaanal	tres vendedoras de comida	óizquierdo a vender	17	3	0	19.16
+1068	óoxtúul aj konjaanal	tres vendedores de comida	óizquierda a comprar	16	3	0	10.42
+1069	óoxtúul ix konkaax	tres vendedoras de pollo	óizquierdo a nuestro pueblo	18	3	0	14.81
+1070	óoxtúul aj konkaax	tres vendedores de pollo	óizquierda a la plaza	17	3	0	4.9
+1071	óoxtúul ix konnook'	tres vendedoras de ropa	óizquierdo a nuestro pueblo	17	3	0	16.35
+1072	óoxtúul aj konnook'	tres vendedores de ropa	óizquierdo a su pueblo	16	3	0	9.35
+1073	óoxtúul ix konxanab	tres vendedoras de zapato	óizquierda a vender	17	3	0	18.32
+1074	óoxtúul aj konxanab	tres vendedores de zapato	óizquierda a comprar	16	3	0	7.08
+1075	óoxtúul ix konkay	tres vendedoras de pescado	óizquierda a vender	16	3	0	16.85
+1076	óoxtúul aj konkay	tres vendedores de pescado	óizquierda a su pueblo	15	3	0	6.01
+1077	óoxtúul ix konk'áan	tres vendedoras de hamaca	óizquierdo a nuestro konká	18	3	0	9.87
+1078	óoxtúul aj konk'áan	tres vendedores de hamaca	óizquierdo a su konká	17	3	0	6.33
+1079	óoxtúul ix chuynok'	tres modistas	óizquierdo a su pueblo	17	3	0	10.05
+1080	óoxtúul aj chuynok'	tres sastres	óizquierdo a su pueblo	16	3	0	8.05
+1081	óoxtúul ix konnal	tres vendedoras de elote	óizquierdo a vender	16	3	0	19.13
+1082	óoxtúul aj konnal	tres vendedores de elote	óizquierdo a correr	15	3	0	8.38
+1083	óoxtúul ix chuyxanab	tres costureros de zapato	óizquierda a la noche	17	3	0	8.69
+1084	óoxtúul konwaj	tres vendedoras de tortilla	óizquierda	14	2	0	3.93
+1085	óoxtúul konsi'	tres vendedores de leña	ócuyo esposo	15	2	0	4.63
+1086	óoxtúul konchuuk	tres vendedores de carbon	óizquierda	15	2	0	3.4
+1087	óoxtúul chukkay	tres pescadores	óizquierda	15	2	0	5.05
+1088	óoxtúul kolnáal	tres agricultores	óizquierdo en la plaza	15	2	0	8.03
+1089	óoxtúul kabnáal	tres apicultores	óizquierda a la plaza	15	2	0	8.62
+1090	óoxtúul konja'	tres vendedores de agua	ócuatro plantas	15	2	0	8.96
+1091	óoxtúul ch'a'ap'o'	tres lavadores de ropa agena	son dos los dientes	20	2	0	12.08
+1092	kantúul aj ka'ansaj	cuatro maestros	en su pueblo hay plantas	15	3	0	8.77
+1093	kantúul ix ka'ansaj	cuatro maestras	aquí en la plaza	16	3	0	6.04
+1094	kantúul ix wa'ak'anil	cuatro hurdidoras de hamaca	en su pueblo hay perro	18	3	0	9.6
+1095	kantúul aj wa'ak'anil	cuatro hurdidores de hamaca	en su casa hay perro	17	3	0	11.27
+1096	kantúul ix konjaanal	cuatro vendedoras de comida	en frente de ella	15	3	0	8.44
+1097	kantúul aj konjaanal	cuatro vendedores de comida	en frente de nuestro pueblo	14	3	0	14.99
+1098	kantúul ix konkaax	cuatro vendedoras de pollo	aquí en el mercado	16	3	0	10.98
+1099	kantúul aj konkaax	cuatro vendedores de pollo	en la tienda se vende	15	3	0	18.42
+1100	kantúul ix konnook'	cuatro vendedoras de ropa	aquí en el mercado	15	3	0	11.45
+1101	kantúul aj konnook'	cuatro vendedores de ropa	en su casa se come	14	3	0	9.03
+1102	kantúul ix konxanab	cuatro vendedoras de zapato	en frente de ella	15	3	0	8.44
+1103	kantúul aj konxanab	cuatro vendedores de zapato	en frente de ella	14	3	0	9.99
+1104	kantúul ix konkay	cuatro vendedoras de pescado	en su pueblo hay perro	14	3	0	10.69
+1105	kantúul aj konkay	cuatro vendedores de pescado	en su pueblo se vende	13	3	0	17.07
+1106	kantúul ix konk'áan	cuatro vendedoras de hamaca	en su pueblo hay gato	16	3	0	10.43
+1107	kantúul aj konk'áan	cuatro vendedores de hamaca	en su pueblo hay perro	15	3	0	11.07
+1108	kantúul ix chuynok'	cuatro modistas	en su pueblo hay chico	15	3	0	7.88
+1109	kantúul aj chuynok'	cuatro sastres	en su pueblo se vende	14	3	0	7.34
+1110	kantúul ix konnal	cuatro vendedoras de elote	aquí en el mercado	14	3	0	11.8
+1111	kantúul aj konnal	cuatro vendedores de elote	en frente de ella	13	3	0	17.08
+1112	kantúul ix chuyxanab	cuatro costureros de zapato	en frente de ella	15	3	0	6.13
+1113	kantúul konwaj	cuatro vendedoras de tortilla	en su casa se vende	12	2	0	16.1
+1114	kantúul konsi'	cuatro vendedores de leña	en su solar	13	2	0	7.78
+1115	kantúul konchuuk	cuatro vendedores de carbon	en su pueblo se vende	13	2	0	16.96
+1116	kantúul chukkay	cuatro pescadores	en su cuñada	13	2	0	10.3
+1117	kantúul kolnáal	cuatro agricultores	en su parque	13	2	0	6.1
+1118	kantúul kabnáal	cuatro apicultores	en la plaza	13	2	0	6.57
+1119	kantúul konja'	cuatro vendedores de agua	en su pueblo se come	13	2	0	9.66
+1120	kantúul ch'a'ap'o'	cuatro lavadores de ropa agena	en su pueblo se vende tomate	18	2	0	11.24
+1121	Bek'ech a chi'	Tu boca es delgado	Buenas noches aquí	14	3	0	11.12
+1122	Bek'ech a nool	Tu abuelo es delgado	Buenas tardes a tu abuelo	14	3	0	35.18
+1123	Bek'ech a waal	Tu hijo es delgado	Tu acostumbras comer tortilla	14	3	0	9.75
+1124	Bek'ech a wíinkilil	Tu cuerpo es delgado	Buenas noches, aquí	17	3	0	9.93
+1125	Bek'ech a xikin	Tus orejas son delgados	Buenas noches a tu hermana	15	3	0	9.03
+1126	Bek'ech in chi'	Mi boca es delgado	Yo tengo dos abuela	13	3	0	14.41
+1127	Bek'ech in nool	Mi abuelo es delgado	Buenas noches a mi abuelo	13	3	0	34.19
+1128	Bek'ech in waal	Mi hijo es delgado	Buenas noches mi gato	13	3	0	11.9
+1129	Bek'ech in wíinkilil	Mi cuerpo es delgado	Hoy me llamo	16	3	0	6.48
+1130	Bek'ech in xikin	Mis orejas son delgados	Buenas noches mi hermana	14	3	0	9.12
+1131	Bek'ech le ko'olelo'	La señora es delgada	El mercado es largo	15	3	0	12.03
+1132	Le ko'olelo' bek'ech	La señora es delgada	El mercado es largo	15	3	0	12.03
+1133	Leti'e bek'ech	Ella es delgada	Ella es delgada	14	2	0	100.0
+1134	Le k'áaxo' ya'ab bek'ech che' yaan ti'	El monte tiene abundantes árboles delgados	Ellos tienen dos dientes	26	7	0	21.29
+1135	Bek'echech	Eres delgado	El pueblo es Bekechach	11	1	0	10.7
+1136	Bek'echech	Eres delgada	El pueblo es Bekechach	11	1	0	9.37
+1137	Bek'echen	Soy delgado	El pueblo es Beke	11	1	0	4.63
+1138	Bek'echen	Soy delgada	El pueblo es Beke	11	1	0	4.63
+1139	Boox a chi'	Tu boca es negra	¿Qué día te llamas?	13	3	0	6.13
+1140	Boox a me'ex	Tu bigote es negro	¿Quién ustedes están comiendo?	14	3	0	11.61
+1141	Boox a wich	Tus ojos son negros	Cómo es tu hijo?	13	3	0	7.65
+1142	Boox a wíinkilil	Tu piel es morena	¿Qué día te llamas?	16	3	0	8.19
+1143	Boox in chi'	Mi boca es negra	Voy a comprar	12	3	0	8.05
+1144	Boox in me'ex	Mi bigote es negro	¿Quién me llaman?	13	3	0	3.33
+1145	Boox in wich	Mis ojos son negros	Voy a dormir	12	3	0	4.5
+1146	Boox in wíinkilil	Mi piel es morena	¿Quién me llamo?	15	3	0	10.9
+1147	Boox u tso'otsel a pool	Tu cabello es negro	¿Cuántos años tiene tu cabello?	18	5	0	39.82
+1148	Boox u tso'otsel in pool	Mi cabello es negro	¿Qué día me voy?	17	5	0	3.25
+1149	Boox u tso'otsel u pool in watan	Mi esposo tiene pelo negro	¿Qué día tienes ella?	21	7	0	16.64
+1150	Boox u tso'otsel u pool le xi'ipalo'	El joven tiene pelo negro	¿Qué sucede en su pueblo?	24	7	0	8.02
+1151	Boox u yich Fernando	Fernando tiene ojos negros	¿Quién te llamará?	15	4	0	4.63
+1152	Le xi'ipalo' Boox u tso'otsel u pool	El joven tiene pelo negro	El perro tiene cabello largo	24	7	0	24.92
+1153	Leti'e boox	Él es moreno	Ella es gorda	13	2	0	11.79
+1154	Leti'e boox u wíinkilil	Él es moreno	Ella tiene ojos negros	20	4	0	12.84
+1155	Boox u me'ex in nool	Mi esposo tiene bigote	¿Quién ustedes están yendo a mi abuelo?	17	5	0	13.11
+1156	Booxech	Eres moreno	Cuántos años tiene él?	10	1	0	10.02
+1157	Booxech	Eres morena	Cuántos años tiene él?	10	1	0	10.02
+1158	Booxen	Soy moreno	Bueno,	10	1	0	13.07
+1159	Booxen	Soy morena	Bueno,	10	1	0	8.21
+1160	Chak a wich	Tus ojos están rojos	Tu esposa es feliz	12	3	0	10.23
+1161	Chak in wich	Mis ojos están rojos	Acostumbro desayunar	11	3	0	11.73
+1162	Chak u tso'otsel a pool	Tu cabello es rojo	Su cabello corto tu cabello	17	5	0	42.13
+1163	Chak u tso'otsel in pool	Mi cabello es rojo	Su sobrino tiene cabello corto	16	5	0	35.5
+1164	Chak u tso'otsel u pool in chiich	Mi abuela tiene el pelo rojo	Su cabello corto es largo	20	7	0	14.18
+1165	Le otocho' ya'ab chak loolo'ob yan ti'	La casa tiene muchas flores rojas	Ellos van a comer en el mercado	23	7	0	14.18
+1166	Chichan a chi'	Tu boca es chica	Tu abuela es pequeña	13	3	0	13.77
+1167	Chichan a k'ab	Tus manos son chicas	Tu abuelo es bajo	14	3	0	8.2
+1168	Chichan a ni'	Tu nariz es chica	Tu mamá está comiendo	13	3	0	11.42
+1169	Chichan a wich	Tus ojos son chicos	Tu esposa es feliz	13	3	0	9.64
+1170	Chichan a wook	Tus pies son pequeños	Tu casa es pequeña	13	3	0	30.3
+1171	Chichan a xikin	Tus orejas son chicas	Tu hermana es pequeña	14	3	0	9.31
+1172	Chichan in chi'	Mi boca es chica	Mi abuela es pequeña	12	3	0	13.77
+1173	Chichan in k'ab	Mis manos son chicas	Mi abuelo es pequeño	13	3	0	6.92
+1174	Chichan in ni'	Mi nariz es chica	Mi mamá es pequeña	12	3	0	9.57
+1175	Chichan in wich	Mis ojos son chicos	Mi esposa es feliz	12	3	0	9.64
+1176	Chichan in wook	Mis pies son pequeños	Mi casa es pequeña	12	3	0	30.3
+1177	Chichan in xikin	Mis orejas son chicas	Mi hermana es pequeña	13	3	0	9.31
+1178	Chichan le xch'úupalo'	La niña es pequeña	Bueno, donde nació él	18	3	0	7.55
+1179	Chichan u kooj le paalo'	Los dientes del niño son pequeños	Su pueblo de él es pequeño	17	5	0	23.95
+1180	Chichan u xikin Carlos	Las orejas de Carlos son pequeñas	El hijo es José	15	4	0	5.4
+1181	Le otocho' chichan u béentanailo'ob	La casa tiene ventanas pequeñas	Ellos acostumbran comprar el frio	21	5	0	9.19
+1182	Le paalo' Chichan u kooj	Los dientes del niño son pequeños	El pueblo tiene cocina	17	5	0	10.94
+1183	Chichanech	Eres pequeño	Buenos días	10	1	0	7.87
+1184	Chichanech	Eres pequeña	Buenos días	10	1	0	7.87
+1185	Chichanen	Soy pequeño	Bueno	10	1	0	9.17
+1186	Chichanen	Soy pequeña	Bueno	10	1	0	9.17
+1187	Chowak a k'ab	Tus manos son largas	Tu abuelo es largo	14	3	0	17.82
+1188	Chowak a ni'	Tu nariz es larga	Tu mamá es gorda	13	3	0	12.27
+1189	Chowak a wíich'ak	Tus uñas son largas grandes	Tu esposo es largo	16	3	0	16.09
+1190	Chowak a wook	Tus pies son largas	Tu casa es chico	13	3	0	13.21
+1191	Chowak a xikin	Tus orejas son largas	Tu hermana es gorda	14	3	0	13.37
+1192	Chowak in k'ab	Mis manos son largas	A lo mejor mi abuelo es largo	13	3	0	15.22
+1193	Chowak in ni'	Mi nariz es larga	Mi mamá es gorda	12	3	0	12.27
+1194	Chowak in wíich'ak	Mis uñas son largas grandes	A lo mejor mi esposo es largo	15	3	0	14.18
+1195	Chowak in wook	Mis pies son largas	Acostumbro desayunar en mi casa	12	3	0	12.06
+1196	Chowak in xikin	Mis orejas son largas	Acostumbro desayunar en pib	13	3	0	11.38
+1197	Chowak u me'ex le máako'	El señor tiene barba larga	Su mamá de ustedes es largo	18	5	0	14.05
+1198	Chowak u tso'otsel a pool	Tu cabello es largo	Su cabello largo tu cabello	18	5	0	52.7
+1199	Chowak u tso'otsel in pool	Mi cabello es largo	Su sobrino tiene cabello largo	17	5	0	46.04
+1200	Chowak u tso'otsel u pool in na'	Mi mamá tiene el cabello largo	Su cabello largo su mamá es largo	21	7	0	49.31
+1201	Chowak u tso'otsel u pool in suku'un	Mi hermano tiene pelo largo	Su cabello largo su hermano	22	7	0	44.29
+1202	Le máako' Chowak u me'ex	El señor tiene barba larga	Ellos saben cómo es su edad	18	5	0	10.68
+1203	Le otocho' chowak u kwaartoilo'ob	La casa tiene cuartos largos	Ellos sembrarán cabeza de cochino	21	5	0	13.44
+1204	Leti'e chowak u k'ab	Ella tiene manos grandes	Ella sembrará su abuelo	18	4	0	17.33
+1205	Leti'e chowak u tso'otsel u pool	Ella tiene el pelo largo	Ella sembrará su cabello largo	22	6	0	34.88
+1206	Te' otocho' yaan chowak k'áano'obi'	En la casa hay hamacas	Porque ellos tienen cabeza de cochino	24	5	0	7.25
+1207	Jats'uts a ni'	Tu nariz es bonita	Tu mamá es bonita	15	3	0	48.2
+1208	Jats'uts a wich	Tus ojos son bonitos	Tu esposa es bonita	15	3	0	24.34
+1209	Jats'uts a xikin	Tus orejas son bonitas	Tu hermana es bonita	16	3	0	28.06
+1210	Jats'uts in ni'	Mi nariz es bonita	Mi mamá es bonita	14	3	0	48.2
+1211	Jats'uts in wich	Mis ojos son bonitos	Mi esposo es bonito	14	3	0	33.48
+1212	Jats'uts in xikin	Mis orejas son bonitas	Mi hermana es bonita	15	3	0	28.06
+1213	Jats'uts le chaampalo'	El bebé es muy bonito	Es bonito el pueblo	16	3	0	31.37
+1214	Jats'uts u tso'otsel u pool le paalo'	El cabello de la niña es bonito	Su cabello es bonito	24	7	0	46.83
+1215	Jats'uts u yich María	María tiene ojos bonitos	Su esposa es bonita	17	4	0	25.11
+1216	Le otocho' jats'uts	La casa es bonita	El gato es bonito	17	3	0	38.92
+1217	Le paalo' Jats'uts u tso'otsel u pool	El cabello de la niña es bonito	Su cabello es bonito	24	7	0	46.83
+1218	Le otocho' jejeláas u boonil u mayakche'ilo'ob	La casa tiene mesas coloridas	Ellos acostumbran desayunar en el mercado	30	7	0	20.55
+1219	Kaabal a wíinkilil	Eres de estura baja	Tu esposo es largo	17	3	0	9.64
+1220	Kaabal in wíinkilil	Soy de estatura baja	Acostumbro desayunar en el parque	16	3	0	14.79
+1221	Kaabal le paalo	La niña es baja de estatura	El pueblo es largo	13	3	0	6.51
+1222	Kaabal u wíinkilil Marco	Marco es bajo de estatura	Acostumbro desayunar en el mercado	18	4	0	19.34
+1223	Le paalo Kaabal	La niña es baja de estatura	El pueblo es Bueno	13	3	0	6.51
+1224	Luisae' kaabal	Luisa es bajita	Ella es baja	14	2	0	34.68
+1225	Kaabalech	Eres bajo	A lo mejor es así	10	1	0	19.75
+1226	Kaabalech	Eres baja	A lo mejor es así	10	1	0	15.81
+1227	Kaabalen	Soy bajo	A lo mejor es Bueno	10	1	0	8.01
+1228	Kaabalen	Soy baja	A lo mejor es Bueno	10	1	0	3.88
+1229	Kaachal a ni'	Tu nariz está quebrada	Tu pueblo es largo	14	3	0	14.12
+1230	Kaachal a wíich'ak	Tus unas están quebradas	Tu esposo es bajo	17	3	0	10.34
+1231	Kaachal in ni'	Mi nariz está quebrada	A lo mejor mi mamá es chico	13	3	0	7.78
+1232	Kaachal in wíich'ak	Mis unas están quebradas	A lo mejor mi esposo es gordo	16	3	0	7.05
+1233	Káafej a wich	Tus ojos son cafes	Tu esposo es feliz	14	3	0	15.95
+1234	Káafej in wich	Mis ojos son cafes	Bueno, aquí mi hijo	13	3	0	8.85
+1235	Káafej u tso'otsel a pool	Tu cabello es café	Ellos están comiendo	19	5	0	12.13
+1236	Káafej u tso'otsel in pool	Mi cabello es café	Ellos están yendo a mi cabello	18	5	0	41.06
+1237	Káafej u tso'otsel u pool in waal	Mi hijo tiene pelo café	Ellos tienen cabello largo	22	7	0	21.31
+1238	Jach ka'anal le máako'	El señor es muy alto	Es muy necesario que vayas al mercado	16	4	0	19.97
+1239	Ka'anal a suku'un	Tu hermano es alto	Tu hermano es alto	15	3	0	100.0
+1240	Ka'anal a wíinkilil	Eres alto estatura alta	Tu esposo es alto	17	3	0	26.12
+1241	Jach ka'anal in suku'un	Mi hermano es muy alto	Mi hermano es muy largo	16	4	0	75.67
+1242	Ka'anal in suku'un	Mi hermano es alto	No es mi hermano	14	3	0	51.53
+1243	Ka'anal in wíinkilil	Soy de estatura alta	Mi esposo es gordo	16	3	0	7.09
+1244	Le máako' jach ka'anal	El señor es muy alto	El mercado es muy largo	16	4	0	25.59
+1245	Leti'e ka'anal	Él es alto	Ella es alta	14	2	0	38.71
+1246	Le otocho' yaan ti' jump'éel ka'anal teecho'	La casa tiene un techo muy alto	El perro tiene tres cabello largo	26	7	0	16.87
+1247	Ka'analech	Eres alto	Es nuestro pueblo	11	1	0	14.4
+1248	Ka'analech	Eres alta	Es nuestro pueblo	11	1	0	12.62
+1249	Ka'analen	Soy alto	Ellos están comiendo	11	1	0	7.25
+1250	Ka'analen	Soy alta	Ellos están comiendo	11	1	0	5.43
+1251	Tene' ka'analen	Yo soy alta	Yo soy detrás	14	2	0	33.64
+1252	K'an a kooj	Tus dientes son amarillos	Tu eres delgado	14	3	0	10.86
+1253	K'an in kooj	Mis dientes son amarillos	Mi esposa es grande	13	3	0	13.78
+1254	Le otocho' k'an	La casa es amarilla	El gato está enfermo	15	3	0	7.27
+1255	K'an u joolnajil le otocho'	La casa tiene puertas amarillas	El mercado está lleno	21	5	0	10.69
+1256	Ki'ichkelmech	Eres guapo	Es muy necesario que vayas	12	1	0	11.63
+1257	Ki'ichkelmen	Soy guapo	Ellos es antiguo	12	1	0	11.09
+1258	Ki'ichpanech	Eres hermosa	Es muy antiguo	12	1	0	7.44
+1259	Ki'ichpanen	Soy hermosa	Nosotros estamos comiendo	12	1	0	13.71
+1260	K'olisech	Eres calvo	Ellos es José	11	1	0	10.85
+1261	K'olisech	Eres calva	Ellos es José	11	1	0	9.08
+1262	K'olisen	Soy calvo	Ellos son de Mérida	11	1	0	6.94
+1263	K'olisen	Soy calva	Ellos son de Mérida	11	1	0	5.21
+1264	Koom u tso'otsel a pool	Tu cabello es corto	Ellos tienen cabello largo	18	5	0	35.02
+1265	Koom u tso'otsel in pool	Mi cabello es corto	Acostumbro desayunar en mi cabello	17	5	0	41.11
+1266	Kóom a k'ab	Tus manos son cortas	Tu abuelo es corto	14	3	0	17.82
+1267	Kóom a ni'	Tu nariz es corta	Tu mamá es corto	13	3	0	34.26
+1268	Kóom a wíich'ak	Tus uñas son cortas	Tu esposo es corto	16	3	0	19.9
+1269	Kóom in k'ab	Mis manos son cortas	Mi abuelo es corto	13	3	0	17.82
+1270	Kóom in ni'	Mi nariz es corta	Mi mamá es corto	12	3	0	34.26
+1271	Kóom in wíich'ak	Mis uñas son cortas	Mi esposo es corto	15	3	0	19.9
+1272	Kóom u k'ab Adriana	Adriana tiene dedos cortos	Su abuelo es corto	16	4	0	20.96
+1273	Leti'e kóom u tso'otsel u pool	El tiene el pelo corto	Ella tiene el cabello corto	23	6	0	57.45
+1274	Le áalbanyilo' jach muk'a'an	El albañil es muy fuerte	Ellos están comiendo	22	4	0	9.45
+1275	Le xlóobayeno' Muk'a'an u yook	La joven tiene piernas fuertes	Ellos están yendo a su ropa	24	5	0	10.66
+1276	Muk'a'an a wook	Tus pies son fuertes	Tu casa tiene ropa	16	3	0	14.25
+1277	Muk'a'an in wook	Mis pies son fuertes	Yo me voy a mi casa	15	3	0	4.07
+1278	Muk'a'an u yook le xlóobayeno'	La joven tiene piernas fuertes	Mañana tiene el ojos negros	24	5	0	19.0
+1279	Muk'a'anech	Eres fuerte	Nosotros estamos comiendo	13	1	0	8.05
+1280	Muk'a'anen	Soy fuerte	Nosotros estamos comiendo	13	1	0	7.06
+1281	Mulix u máatsab le ko'olelo'	La señora tiene pestañas rizadas	¿Quién sabes de dónde es?	19	5	0	7.54
+1282	Mulix u tso'otsel a pool	Tu cabello es chino	¿Quién tienes el cabello corto?	18	5	0	35.2
+1283	Mulix u tso'otsel in pool	Mi cabello es chino	¿Quién te llevará a mi cabello?	17	5	0	37.48
+1284	Mulix u tso'otsel u pool in prima	Mi prima tiene el pelo chino	¿Quién tiene el cabello corto?	20	7	0	30.15
+1285	Mulix u tso'otsel u pool in watan	Mi esposo tiene el pelo lacio	¿Quién tiene el cabello corto?	21	7	0	27.63
+1286	Tene' mulix u tso'otsel in pool	Yo tengo el pelo chino	Yo tengo cuatro cabello largo	20	6	0	33.74
+1287	Le paalo' Mulix pool	El niño es de pelo chino	El pueblo es Mulia	14	4	0	13.15
+1288	Mulix pool le paalo'	El niño es de pelo chino	Cuál es el pueblo?	14	4	0	10.23
+1289	Mulixech	Eres de cabello risado	Cuál es nuestro pueblo?	10	1	0	11.38
+1290	Mulixen	Soy de cabello risado	Cuál es nuestro pueblo?	9	1	0	9.11
+1291	Mu'uk'a'an le ko'olelo'	La señora es fuerte	Nosotros no tenemos el libro de nuestro pueblo	19	3	0	12.3
+1292	Le otocho' nojoch	La casa es amplia	El gato es grande	14	3	0	7.23
+1293	Le otocho' nojoch u baañoil	La casa tiene baño grande	El mercado es grande	19	5	0	24.84
+1294	Le otocho' nojoch u k'óobenil	La casa tiene cocina grande	El mercado de su cocina es grande	21	5	0	36.01
+1295	Le otocho' nojoch u mayakche'ilo'ob	La casa tiene mesas grandes	Ellos acostumbran comer el gato	23	5	0	14.25
+1296	Le otocho' nojoch u solaril	La casa tiene patio amplio	El solar es grande	18	5	0	6.47
+1297	Nojoch a chi'	Tu boca es grande	Tu casa es grande	13	3	0	61.66
+1298	Nojoch a ni'	Tu nariz es grande	Tu casa es grande	13	3	0	48.2
+1299	Nojoch a wich	Tus ojos son grandes	Tu esposa es feliz	13	3	0	11.24
+1300	Nojoch in wich	Mis ojos son grandes	Mi esposo es gordo	12	3	0	16.32
+1301	Nojoch a wook	Tus pies son grandes	Tu casa es grande	13	3	0	31.27
+1302	Nojoch a wook	Mis pies son grandes	Tu casa es grande	13	3	0	28.15
+1303	Nojoch a xikin	Tus orejas son grandes	Tu esposo es alto	14	3	0	12.2
+1304	Nojoch in chi'	Mi boca es grande	Mi abuela es grande	12	3	0	58.37
+1305	Nojoch in ni'	Mi nariz es grande	Mi casa es grande	12	3	0	48.2
+1306	Nojoch a wich	tus ojos son grandes	Tu esposa es feliz	13	3	0	9.16
+1307	Nojoch in wook	Yo tengo los pies grandes	Mi casa es grande	12	3	0	33.19
+1308	Nojoch in wook	Mis pies son grandes	Mi casa es grande	12	3	0	31.27
+1309	Nojoch in xikin	Mis orejas son grandes	Mi esposo es pequeño	13	3	0	10.91
+1310	Nojoch u chi' le ch'úupalo'	La muchacha tiene boca grande	Su pueblo de él es pequeño	20	5	0	6.26
+1311	Nojoch u k'ab in paal	Mi hijo tiene manos grandes	Su esposa está feliz	17	5	0	8.48
+1312	Nojoch u ni' in waal	Mi hijo tiene nariz grande	Su esposo come	16	5	0	2.5
+1313	Nojoch u pool Luis	La cabeza de Luis es grande	Su cabello de Luis es grande	13	4	0	65.94
+1314	Nojoch u yich in nool	Mi abuelo tiene ojos grandes	Su pueblo de mi abuelo es grande	16	5	0	42.88
+1315	Yaan ten jump'éel nojoch chi'ibal uj tin wíinkilil	Yo tengo lunares	¿Ella camina a mi pueblo?	28	8	0	7.65
+1316	Yaan ten jump'éel nojoch chi'ibal k'iin tin wíinkilil	Yo tengo lunares	¿Nosotros vamos a ir al mercado por las noches?	30	8	0	10.62
+1317	Nojochech	Eres grande	En la noche estamos casados	10	1	0	12.13
+1318	Nojochen	Soy grande	Ellos están casados	10	1	0	7.86
+1319	Nuumech	Eres invalido	Suumá	10	1	0	0.0
+1320	Nuumech	Eres invalida	Suumá	10	1	0	0.0
+1321	Nuumen	Soy invalido	Nosotros somos de Mérida	9	1	0	7.8
+1322	Nuumen	Soy invalida	Nosotros somos de Mérida	9	1	0	9.42
+1323	Le otocho' piim u pak'ilo'ob	La casa tiene paredes gruesas	Ellos siembran plátano en su solar	21	5	0	12.35
+1324	Le paalo' Piim u móojton	La niña tiene cejas tupídas	El pueblo de él es Pii	18	5	0	6.88
+1325	Piim a chi'	Tu boca es gruesa	Tu abuela es pequeña	13	3	0	16.5
+1326	Piim in chi'	Mi boca es gruesa	Mi abuela es pequeña	12	3	0	16.5
+1327	Piim u chi' in chiich	Mi abuela tiene labios gruesos	Su abuela es pequeña	16	5	0	21.18
+1328	Piim u móojton le paalo'	La niña tiene cejas tupídas	El pueblo de él es pequeño	18	5	0	5.9
+1329	Piim u tso'otsel a pool	Tu cabello es tupído	Su sobrino tiene cabello largo	18	5	0	31.24
+1330	Piim u tso'otsel in pool	Mi cabello es tupído	Mi cuñada tiene cabello largo	17	5	0	36.3
+1331	Polok a chaampal	Tu bebé es gordo	Tu acostumbras comer cabeza de cochino	14	3	0	12.87
+1332	Polok a chiich	Tu abuela es gorda	Tu abuela es gorda	13	3	0	100.0
+1333	Polok a wook	Tus pies están gordos	Tu casa es gorda	13	3	0	17.45
+1334	Polok in chaampal	Mi bebé es gordo	Acostumbro comer un pedazo de aguacate	13	3	0	8.82
+1335	Polok in chaampal	Mi bebé es gorda	Acostumbro comer un pedazo de aguacate	13	3	0	9.87
+1336	Polok in chiich	MI abuela es gorda	Acostumbro desayunar en su abuela	12	3	0	28.53
+1337	Polok in chiich	Tu abuela es gorda	Acostumbro desayunar en su abuela	12	3	0	35.16
+1338	Polok in wook	Mis pies están gordos	Acostumbro desayunar en mi casa	12	3	0	12.76
+1339	Polok le ko'olelo'	La señora es gorda	El mercado es largo	14	3	0	14.41
+1340	Polok Lupita	Lupita es gordita	Ellos están comiendo	11	2	0	7.55
+1341	Polok u muuk' a wook	Tus piernas son gruesas	Su acostumbra desayunar en tu casa	18	5	0	14.75
+1342	Polok u muuk' in wook	Mis piernas son gruesas	Su acostumbra desayunar en mi casa	17	5	0	14.75
+1343	Polok u muuk' in wook	Tus piernas son gruesas	Su acostumbra desayunar en mi casa	17	5	0	15.52
+1344	Polok u muuk' u k'ab María	Mariana tiene brazos gruesos	Su edad de María es María	21	6	0	11.99
+1345	Le otocho' wa'akúunta'an yéetel polok che'	La casa esta hecha de madera	Tu acostumbras comer tortilla delgada con mi hijo	26	6	0	16.41
+1346	Le otocho' wa'akúunta'an yéetel polok tuunich	La casa es hecha de piedra	Tu acostumbras comer tortilla delgada con mi abuela	26	6	0	14.51
+1347	Le táankelem xi'ipalo' polok u keléembal	El jovén tiene hombros gruesos	El mercado es largo	25	6	0	9.09
+1348	Polokech	Eres gordo	Ellos están comiendo	10	1	0	12.66
+1349	Polokech	Eres gorda	Ellos están comiendo	10	1	0	9.42
+1350	Poloken	Soy gordo	Nuestro pueblo es Polo	9	1	0	6.54
+1351	Poloken	Soy gorda	Nuestro pueblo es Polo	9	1	0	4.9
+1352	Le paalo' Sak u kooj	La niña tiene dientes blancos	El pueblo es Sake	16	5	0	7.38
+1353	Leti'e sak	Ella es blanca	Ella es gorda	12	2	0	36.81
+1354	Leti'e sak u wíinkilil	Ella es blanca	Ella tiene el diente?	19	4	0	17.55
+1355	Sak a chi'	Tu boca es blanca	Tu abuela es pequeña	12	3	0	16.5
+1356	Sak a kooj	Tus dientes son blancos	Tu pueblo es corto	12	3	0	13.35
+1357	Sak a me'ex	Tu bigote es blanco	Ustedes tienen ojos negros	13	3	0	10.65
+1358	Sak a wíinkilil	Tu cuerpo es blanco	Tu esposo es gordo	15	3	0	16.33
+1359	Sak a wíinkilil	Tu cuerpo es claro	Tu esposo es gordo	15	3	0	17.23
+1360	Sak in chi'	Mi boca es blanca	Mi abuela es pequeña	11	3	0	16.5
+1361	Sak in kooj	Mis dientes son blancos	Mi pueblo es gordo	11	3	0	11.55
+1362	Sak in me'ex	Mi bigote es blanco	Ustedes no tienen ojos negros	12	3	0	11.4
+1363	Sak in wíinkilil	Mi cuerpo es blanco	Mi esposo es gordo	14	3	0	15.21
+1364	Sak in wíinkilil	Mi cuerpo es claro	Mi esposo es gordo	14	3	0	16.04
+1365	Sak u kooj le paalo'	La niña tiene dientes blancos	Su pueblo de él es largo	16	5	0	8.5
+1366	Sak u kooj Raul	Raúl tiene dientes blancos	Su pueblo es largo	14	4	0	8.68
+1367	Sak u tso'otsel a pool	Tu cabello es blanco	Su sobrino tiene cabello corto	17	5	0	33.95
+1368	Sak u tso'otsel in pool	Mi cabello es blanco	Su sobrino tiene cabello corto	16	5	0	33.95
+1369	Sak u tso'otsel u pool in chiich	Mi abuela tiene el pelo canoso	Su cabello corto mi abuela	20	7	0	29.8
+1370	Sak u tso'otsel u pool in chiich	Mi abuela tiene el pelo blanco	Su cabello corto mi abuela	20	7	0	28.34
+1371	Sak u tso'otsel u pool le ko'olelo'	La señora tiene el pelo blanco	Su sobrino tiene cabello largo	22	7	0	22.52
+1372	Sak u wíinkilil in na'	Mi mamá tiene piel blanca	Su esposo es largo?	18	5	0	5.04
+1373	Le otocho' ya'ab sak luus yaan ti'	La casa tiene mucha luz blanca	Ellos tienen cabeza de cochino	22	7	0	21.23
+1374	Sakech	Eres blanco	Buenos días	9	1	0	8.33
+1375	Sakech	Eres blanca	Buenos días	9	1	0	6.67
+1376	Saken	Soy blanco	Bueno	9	1	0	4.88
+1377	Saken	Soy blanca	Bueno	9	1	0	4.88
+1378	Ts'oya'anech	Eres flaco	Ustedes ya comieron	14	1	0	16.59
+1379	Ts'oya'anech	Eres flaca	Ustedes ya comieron	14	1	0	11.34
+1380	Ts'oya'anen	Soy flaco	Yo estoy casado	14	1	0	11.34
+1381	Ts'oya'anen	Soy flaca	Yo estoy casado	14	1	0	13.43
+1382	U joolnajil le otocho' beeta'an yéetel ts'u'uy che'	Las puertas de la casa están hehas de madera	Su sobrino tiene cabeza de cochino	35	8	0	8.74
+1383	Uts yanik a kooj	Tu dentadura está bien(saludable)	Tu acostumbras comer tu ropa	15	4	0	10.5
+1384	Uts yanik in kooj	Mi dentadura está bien(saludable)	Mi esposa tiene ojos negros	14	4	0	11.8
+1385	Uts yanik u kooj	Su dentadura está bien(saludable)	Su pueblo de su pueblo es largo	15	4	0	12.15
+1386	Wóolis a wich	Tus ojos son redondos	Tu esposo es feliz	14	3	0	10.71
+1387	Wóolis in wich	Mis ojos son redondos	Mi esposo es wich	13	3	0	10.84
+1388	Ya'ax a wich	Tus ojos son verdes	¿Qué día te llamas?	15	3	0	4.17
+1389	Ya'ax in wich	Mis ojos son verdes	Xaquí aquí	14	3	0	0.0
+1390	Ya'ax u yich le ka'ansajo'	El maestro tiene ojos verdes	¿Qué día se llama él?	21	5	0	5.2
+1391	Fernandoe' biin Veracruz te' semaanaa'	Fernando fue a Veracruz en la semana	Fernando está sentado	21	5	0	25.63
+1392	Luise' ku biin méek'tankaaj tuláakal lunes	Luis va a la capital los lunes	Ella siembra tomate en la noche	25	6	0	10.99
+1393	In chiiche' ku biin kaaj u yil u yaabil	Mi abuela va al pueblo a ver a su nieto	Mi abuela hace su tarea	23	9	0	27.4
+1394	Maríae' ku biin Cisteil u yil u chiich	María va a Cisteil a ver a su abuela	Ella siembra su abuela	23	8	0	35.14
+1395	Tene' kin biin kajtal tuláakal domingos	Yo voy al rancho los domingos	Yo tengo una fiesta en la plaza	23	6	0	11.17
+1396	Tene' kin biin ti' bisikleeta Saki' (Valladolid)	Yo voy en bicicleta a Valladolid	Yo tengo una tortilla	25	7	0	11.41
+1397	Tene' kin biin ti' bisikleeta Valladolid	Yo voy en bicicleta a Valladolid	Yo tengo una tortilla	22	6	0	11.41
+1398	Tene' kin biin ti' taaksi tak Jo'	Yo voy en taxi a Mérida	Yo voy a ir a tu pueblo en Mérida	21	7	0	39.86
+1399	Tene' kin biin ti' taaksi tak Mérida	Yo voy en taxi a Mérida	Yo voy a ir a tu pueblo en Mérida	21	7	0	39.86
+1400	Tene' kin biin ti' abyon tak Yucatán	Yo voy en avión a Yucatán	Yo tengo tarea de Mérida	22	7	0	10.09
+1401	Uts tin wich in biin Campeche	Me gusta ir a Campeche	Mi biera es dura	17	6	0	9.87
+1402	Kin biin Motul tu yóok'olal meyaj	Yo voy a Motul por trabajo	Mi esposa trabaja en la escuela	21	6	0	22.65
+1403	Ma' uts tin wich in biin Cancúni'	No me gusta ir a Cancún	No me recibieron mi biografía	20	7	0	16.01
+1404	Tene' binen Sisal ich verano	Yo fuí a Sisal en verano	Yo voy a comprar	17	5	0	8.54
+1405	Le ts'akyaajo'obo' bino'ob Tizimin	Los doctores fueron a Tizimin	Ellos ya comieron	24	4	0	14.18
+1406	Le xíimbalmáako'obo' ku bino'ob k'áaknáab uti'al u jayk'iintikubaob	Los turistas van a las playas para asolearse	Ellos caminarán al mercado	41	8	0	9.84
+1407	Le xíimbalmáako'obo' ku bino'ob Progreso ti' chéem	Los turistas van a progreso en barco	Ellos caminan en el centro	28	7	0	10.67
+1408	Tene' kin byaajar ti' chéem tak Cuba	Yo viajo en barco a Cuba	Yo tengo examen de Cuba	22	7	0	17.33
+1409	Tene' kin byaajar ti' abyon tak Cuba	yo viajo en avión a México	Yo tengo tarea de Cuba	21	7	0	6.58
+1410	Tene' kin byaajar ti' treen tak Puebla	Yo viajo en tren a puebla	Yo tengo clases de Valladolid	22	7	0	12.82
+1411	Tene' kin byaajar carretera tak Quintana Roo	Yo viajo en carretera a Quintana Roo	Yo tengo a correr en la plaza	21	7	0	14.74
+1412	Tene' kin byaajar ka'ach tin kaajal	Yo viajaba a mi pueblo	Yo tengo dos pueblos	21	6	0	24.76
+1413	Tene' kin byaajar tuláakal viernes u taal u chíinil k'iin	Yo viajo todos los viernes al atardecer	Yo tengo examen de informática	34	10	0	11.13
+1414	Tene' kin byaajar uti'al in bin in wil a wotoch	Yo viajo para ir ver tu casa	Yo voy a ir a tu casa por las noches	27	10	0	30.56
+1415	Tene' kin byaajar yéetel in walak' peek' tak México	Yo viajo con mi perro hasta México	Yo tengo suficientes zapatos para que vayas al mercado	28	9	0	13.25
+1416	Kin byaajar uti'al in bis jump'éel k'ubent'aan	Yo viajo para llevar un mensaje	Acostumbro hacer un pedazo de aguacate en pib	27	7	0	13.61
+1417	Kin byaajar chéen wa kin t'a'anal	Yo viajo solo si me hablan	Acostumbro hacer el tarea de tu tarea	23	6	0	9.49
+1418	Kin byaajar ja'atskab k'iin	Yo viajo en las mañanas	Acostumbro comer un pedazo de aguacate completo	19	4	0	7.83
+1419	Kin byaajar p'el u sáastal	Yo viajo apenas amanece	Acostumbro hacer el relleno de su pueblo	18	5	0	9.57
+1420	Kin byaajar tak Campeche tumen ti' ku kajtal in xsoobi'	Yo viajo a Campeche porque ahí vive mi sobrina	Acostumbro comer mi tortilla dura en la plaza	28	10	0	11.44
+1421	Kin byaajar tak Campeche tumen yaan meyaji'	Yo viajo a Campeche porque ahí hay trabajo	Acostumbro hacer el pedazo de tortilla en Mérida	21	7	0	11.09
+1422	Kin byaajar tak Jo' tu yóok'olal meyaj	Yo viajo en Mérida por trabajo	Hoy vamos a trabajar en la escuela	23	7	0	20.57
+1423	Kin byaajar tak Mérida tu yóok'olal meyaj	Yo viajo en Mérida por trabajo	Cómo se hace tarea de Mérida?	23	7	0	19.9
+1424	Kin byaajar tak México tumen leti' u beejil k'a'abéeto'	Yo viajo a México porque ese es el camino necesario	A lo mejor el libro de su bebé es largo	30	9	0	11.01
+1425	Kin byaajar tak México tumen páayt'aanta'aben ti' jump'éel tsikbal	Yo viajo a México porque me convocaron para un conversatorio	A lo mejor nuestro pueblo no tiene tarea de tortilla dura	34	9	0	14.03
+1426	Kin byaajar tak México tumen ti' kin bin xooki'	Yo viajo a México porque ahí voy a estudiar	¿Iré a ir a clases a la escuela?	23	9	0	9.17
+1427	Kin byaajar tak México tumen tu p'aten le aviono'	Yo viajo a México porque me dejó el avión	A lo mejor tengo una escuela	25	9	0	13.07
+1428	Kin byaajar tak México tumen yaan in ts'áaik xook	Yo viajo a México porque tengo que dar clases	Acostumbro hacer la escuela de la ciudad	27	9	0	12.43
+1429	Kin byaajar ti' kisbuts'	Yo viajo en camion	Acostumbro hacer el camote en pib	17	4	0	13.55
+1430	Kin byaajar ti' taaksi tumen tu p'aten le ADOjo'	Yo viajo en taxi porque me dejó el ADO	A lo mejor tengo dos apodos	27	9	0	12.45
+1431	Kin byaajar tu jeel Pascuala	Yo viajo en lugar de Pascuala	Bueno, mañana vamos a comprar en Pascuala	17	5	0	30.49
+1432	Kin byaajar tu tséel ka'atúul ka'anal máak	Yo viajo alado de dos personas altas	A lo mejor el mercado de nuestro pueblo es muy pequeño	27	7	0	16.64
+1433	Kin byaajar tumen síij in chaampal	Yo viajo porque nació mi hijo	Acostumbro hacer un pedazo de tortilla fría en mi casa	19	6	0	11.91
+1434	Kin byaajar tumen taak in k'aj óoltik Jo'	Yo viajo porque quiero conocer Mérida	A lo mejor tengo dos maestros	25	8	0	9.38
+1435	Kin byaajar tumen taak in k'aj óoltik Mérida	Yo viajo porque quiero conocer Mérida	Acostumbro hacer tarea de Mérida	25	8	0	21.07
+1436	Kin byaajar tumen taak in náaysik in wóol	Yo viajo porque quiero distraerme	Acostumbro hacer tarea de informática en mi casa	24	8	0	14.44
+1437	Kin byaajar tumen tu t'anen in na'	Yo viajo porque me hablo mi mamá	Acostumbro hacer el camote en mi casa	22	7	0	12.42
+1438	Kin byaajar tumen uts tin wich	Yo viajo porque me gusta mucho	Acostumbro hacer un pedazo de aguacate en mi wich	18	6	0	13.66
+1439	Kin byaajar uti'al in k'aay tu méek'tankaajil Chetumal	Yo viajo para cantar en el municipio de Chetumal	A lo mejor mi edad es pequeño	32	8	0	8.68
+1440	Kin byaajar uti'al in k'uchul ti' jump'éel kóonsyeerto	Yo viajo para llegar a un concierto	A lo mejor mi edad es muy corto	32	8	0	12.66
+1441	Kin byaajar uti'al in wil u yóok'ot le ko'olelo'	Yo viajo para ver bailar a esa señora	A lo mejor mi nieto tiene el pedazo de leche	29	9	0	8.1
+1442	Kin byaajar uti'al in wu'uyik u k'aay Shakira	Yo viajo para escuchar cantar a Shakira	Acostumbro comer un pedazo de aguacate maduro en la escuela	29	8	0	14.94
+1443	Kin byaajar yéetel siinko u túulul in walak' peek'	Yo viajo con mis cinco perros	Acostumbro comer un pedazo de aguacate maduro con mi hermana	29	9	0	22.4
+1444	Kin byaajar yéetel in walak' peek'	Yo viajo con mi perro	Acostumbro comer tortillas con mi hija	22	6	0	24.27
+1445	Kin byaajar yéetel jump'éel máaleta	Yo viajo con una maleta	Acostumbro comer un aguacate completo con mi esposa	22	5	0	20.01
+1446	Kin byaajar yéetel óoxp'éel aal máaleta	Yo viajo con tres maletas pesadas	Acostumbro comer un pedazo de aguacate completo con tu hijo	28	6	0	20.01
+1447	Kin byaajar yéetel u kisbuts' in watan	Yo viajo con el carro de mi esposa	Acostumbro comer un pedazo de aguacate con mi esposa	24	7	0	32.82
+1448	Kin byaajar yéetel in walak' miis	yo viajo con mi gato	Acostumbro comer tortillas con mi hija	21	6	0	23.56
+1449	Kin byaajar yéetel ka'atúul in wíits'in	Yo viajo con dos de mis hermanos	Acostumbro comer un pedazo de aguacate con mi hermanito	26	6	0	25.19
+1450	Kin byaajar yéetel le máako'	Yo viajo con ese señor	Acostumbro comer suficientes tortillas con él	19	5	0	15.95
+1451	Kin byaajar tu ts'éel in watan	Yo viajo alado de mi esposa	Mi esposa hace la tarea	21	6	0	27.89
+1452	Jo'oljeake' byaajarnajen ti' Autobus	Ayer viajé en autobus	En la noche ustedes van a la plaza	21	4	0	10.19
+1453	Jo'oljeake' byaajarnajen ti' kisbuts'	Ayer viajé en camión	En la noche se come tomate	23	4	0	7.49
+1454	Jo'oljeake' byaajarnajen ti' taaksi	Ayer viaje en taxi	En la noche ustedes van a tu perro	21	4	0	9.64
+1455	Jo'oljeake' byaajarnajen in wil in kiik k'oja'an	Ayer viajé para ver a mi hermana que está enferma	A lo mejor mi hermana tiene ojos negros	27	7	0	24.45
+1456	Jo'oljeake' byaajarnajen keex chúunk'in	Ayer viajé aunque ya era tarde	En la noche ustedes saben cómo es nuestro pueblo	23	4	0	8.38
+1457	Jo'oljeake' byaajarnajen keex jach aal in kuuch	ayer viajé aunque mi carga estaba pesada	A lo mejor ustedes van a comer	27	7	0	10.99
+1458	Jo'oljeake' byaajarnajen keex ma' jach toj in wóoli'	Ayer viajé aunque no estaba muy saludable	En la noche ustedes no van a comer	30	8	0	11.54
+1459	Jo'oljeake' byaajarnajen keex ma' jach toj in wóoli'	Ayer viajé aunque no estaba muy bien	En la noche ustedes no van a comer	30	8	0	11.98
+1460	Jo'oljeake' byaajarnajen keex ma' taak in bisa'ali'	Ayer viajé aunque no me querían llevar	En la noche ustedes no tienen tarea de mi hijo	28	7	0	11.7
+1461	Jo'oljeake' byaajarnajen keex mina'an in boleto	Ayer viajé aunque no tenía boleto	En la noche ustedes van a comprar en el mercado	25	6	0	12.3
+1462	Jo'oljeake' byaajarnajen Riviera Maya	Ayer viajé a la Riviera Maya	El mercado es grande	20	4	0	6.95
+1463	Jo'oljeake' byaajarnajen ti' ADO	Ayer viajé en ADO	Ellos están haciendo comida en nuestro pueblo	21	4	0	6.19
+1464	Jo'oljeake' byaajarnajen tin juunal	Ayer viajé solo	En la noche estamos yendo a mi casa	20	4	0	9.44
+1465	Jo'oljeake' byaajarnajen tumen máan in chokwil	Ayer viajé porque se me bajó la temperatura	En la noche vamos a mi hijo	25	6	0	6.58
+1466	Jo'oljeake' byaajarnajen tumen tin k'amaj taak'in	Ayer viajé porque recibí dinero	En la noche nuestro pueblo se hace comida en mi pueblo	28	6	0	10.47
+1467	Jo'oljeake' byaajarnajen tumen tin náajaltaj taak'in	Ayer viaje' porque gané dinero	En la noche nuestro pueblo se hace comida en mi pueblo	27	6	0	10.76
+1468	Jo'oljeake' byaajarnajen tumen ts'o'ok in meyaj	Ayer viajé porque terminé mi trabajo	En la noche ustedes no tienen tarea de mi tarea	29	6	0	10.89
+1469	Jo'oljeake' byaajarnajen tumen utschaj in kisbuts'	Ayer viajé porque se aregló mi coche	En la noche ustedes van a correr en mi casa	27	6	0	19.29
+1470	Jo'oljeake' byaajarnajen uti'al in ts'íibtikinbaaj tin xook	Ayer viajé para inscibirme en mi escuela	En la noche ustedes van a ir al mercado por la noche	34	7	0	14.69
+1471	Jo'oljeake' byaajarnajen yéetel in xoknáalo'ob	Ayer viajé con mis estudiantes	Ellos van a comer con mis hijos	28	5	0	22.36
+1472	Jo'oljeake' byaajarnajen yéetel le máak te' avyono'	Ayer viajé con ese señor en el avión	En la noche ustedes van a comer el pedazo de aguacate con él	30	7	0	14.37
+1473	Jo'oljeake' byaajarnajen keex mina'an ten taak'in	Ayer viajé aunque no tenía dinero	En la noche ustedes van a comer	27	6	0	12.23
+1474	A láak'tsilo'obe' ku byaajaro'ob uti'al u much'ikubaob k'áak'náab	tu familia viaja para reunirse en la playa	Tu esposo hace su tarea de ellas	42	8	0	10.13
+1475	Byaajarnajen Jo' uti'al in wil le máako'	Yo Viajé a la ciudad de Mérida para ver a ese señor	A lo mejor yo me voy al mercado	24	7	0	8.2
+1476	Byaajarnajen jo'oljeak uti'al in wil u túumben otochin chiich	Yo viajé ayer para ver la casa nueva de mi abuela	A lo mejor tengo tres plantas en su casa	32	9	0	12.56
+1477	Byaajarnajen kareteera tak Cancún	Yo viajé en carretera hasta Cancún	A lo mejor nuestra esposa está feliz	18	4	0	9.17
+1478	Byaajarnajen Mérida uti'al in wil le máako'	Yo Viajé a la ciudad de Mérida para ver a ese señor	A lo mejor me voy al mercado	24	7	0	8.29
+1479	Byaajarnajen uti'al in wil in chiich tu yotoch	Yo viajé para ver a mi abuela en su casa	A lo mejor mi abuela está cuidando en su casa	24	8	0	42.75
+1480	Byaajarnajen uti'al in wil le konwaajo'	Yo viajé para ver al panadero	A lo mejor me gusta mucho el pueblo	23	6	0	6.75
+1481	Byaajarnajen yéetel in wíits'in tu kaajil Jo'	Yo viajé con mi hermanito en la ciudad de Mérida	A lo mejor mi hermanita tiene tarea de Mérida	28	7	0	40.85
+1482	Byaajarnajen yéetel in wíits'in tu kaajil Mérida	Yo viajé con mi hermanito en la ciudad de Mérida	A lo mejor mi hermanita tiene a mi hermanito	28	7	0	30.46
+1483	Byaajarnajen yéetel in yuum tu kaajil Cancún	Yo viaje con mi papá en la ciudad de Cancún	A lo mejor tengo tres papás en su pueblo	25	7	0	11.08
+1484	Byaajarnajen yéetel le máak tu kaajil Cancúno'	Yo viajé con ese señor en el la ciudad de Cancún	A lo mejor viene con él en su pueblo	27	7	0	13.56
+1485	Byaajarnajen jo'oljeak uti'al in wil Juana	Yo viajé ayer para ver a Juana	A lo mejor tengo dos nietos	24	6	0	4.94
+1486	Byaajarnajen tu kaajil Jo' uti'al in wil Pedro	Yo viajé a la ciudad de Mérida para ver a Pedro	A lo mejor mi nieto es largo	25	8	0	6.89
+1487	Byaajarnajen tu kaajil Mérida uti'al in wil Pedro	Yo Viajé a la ciudad de Mérida para ver a Pedro	A lo mejor mi nieto es largo	25	8	0	6.89
+1488	Le xoknáalo'obo' tu xíimbaaltajo'ob Chochola'	Los estudiantes visitaron Chocholá	Ellos viven en pib	26	5	0	8.51
+1489	Carlose' ku ts'íib tu yóok'olal úuchik u bin xíimbal k'áak'náab	Carlos escribe sobre su visita a la playa	Ella se va a caminar en la escuela	41	10	0	14.48
+1490	In waale' ku xíimbal yéetel jump'éel nojoch máaleta	Mi hijo va de visita con una maleta grande	Mi esposa camina con mi hija	28	8	0	18.22
+1491	In wíits'íne' ku biin xíimbal tak Cancún	Mi hermanito va de visita a Cancún	Mi hermanita va a caminar en pib	23	7	0	38.73
+1492	In chiiche' biin xíimbal yéetel ka'ap'éel u yiipil	Mi abuela fue de visita con dos de sus hipiles	Mi abuela camina con su abuela	31	8	0	25.75
+1493	In na'e' biin xíimbal yéetel ka'atúul u éetail	Mi mamá fue de visita con sus dos amigas	Mi mamá camina con su hijo	31	8	0	29.51
+1494	In noole' biin xíimbal yéetel ka'ap'éel chocolate	Mi abuelo fue de visita con 2 chocolates	Mi casa se va a caminar con mis abuelos	27	7	0	22.72
+1495	In tiyoe' biin xíimbal yéetel ka'atúul xíimbalmáako'ob	Mi tío viajó con dos turistas	Mi esposa camina con mis amigos	33	7	0	13.87
+1496	In éetailo'obe' tu xíimbaltajo'ob Campeche	Mis amigas visitaron Campeche	Mi esposo se camina	26	5	0	14.07
+1497	In suku'une' bin xíimbal yéetel juntúul aalak'	Mi hermano fue de visita con una mascota	Mi hermano va a caminar con su hermano	27	7	0	33.23
+1498	In láak'tsilo'obe' tu xíimbaltajo'ob Yucatán	mi familia visitó Yucatán	Mi esposas camina en su pueblo	28	5	0	11.24
+1499	In priimo'obe' tu xíimbaltajo'ob jump'éel u k'áak'nabil péetlu'um	Mis primos visitaron a una playa de la penisnsula	Mi primos camina con sus amigos	40	8	0	18.51
+1500	In xíimbal tak k'áak'náabe' jach ma'alobchajij	Mi mi visita a la playa se puso bueno	Mi pueblo es muy largo	28	6	0	12.53
+1501	In noolo'obe' uts tu yicho'ob u xíimbaltiko'ob k'áak'náab	A mis abuelos les gusta visitar la playa	Mi nuera camina en su solar	37	8	0	11.45
+1502	In chiiche' ku biin kaaj u xíimbalt u yaabil	Mi abuela va al pueblo a visitar a su nieto	Mi abuela se va a caminar su edad	26	9	0	29.06
+1503	In xíimbal tak k'áak'náabe' leti' u jach ma'alobil	Mi visita a la playa es el mejor	Mi pueblo no es muy largo	30	8	0	11.2
+1504	Laurae' biin xíimbal yéetel ka'atúul u kiiko'ob	Laura fue de visita con sus dos hermanas	Laura camina con sus hermanas	30	7	0	45.82
+1505	Lupitae' biin xíimbal ti' ka'ap'éel avion	Lupita fue de visita en dos aviones	Cuántos días camina él?	26	6	0	7.99
+1506	K noole' tu xíimbaltajo'ob Jo'	Nuestros abuelos visitaron Mérida	Ellos caminan en Mérida	21	5	0	23.32
+1507	Maríae' ku xíimbaltik Baca sáansamal u taal u yáak'abtal	María visita Baca todos los días al atardecer	Ella va a caminar en la noche	32	9	0	10.58
+1508	Miguele' ki'imakchaj u yóol likil u xíimbaltik le k'áak'náabo'	Miguel se puso contento por haber visitado la playa	El camina a su pueblo de él es largo	39	9	0	11.28
+1509	Raule' sáansamal ku xíimbal te' mejen kaajo'obo'	Raúl diario va de visita a los pueblos	Ellos camina en el mercado	26	7	0	10.38
+1510	Pedroe' ma' tu xíimbaltaj k'áak'náabi'	Pedro no visitó la playa	Pedro no es camina en su pueblo	25	5	0	28.43
+1511	Tene' kin bin xíimbal ti' avion	Yo voy de visita en avión	Yo voy a ir a correr en pib	20	6	0	20.17
+1512	Tene' kin biin xíimbal yéetel jump'éel bolsa	Yo voy de visita con una bolsa	Yo voy a caminar con él	27	7	0	22.13
+1513	Tene' kin biin xíimbal tak Jo'	Yo voy de visita hasta Mérida	Yo voy a caminar en Mérida	20	6	0	31.11
+1514	Teen yéetel in kiike' kin bino'on xíimbal yéetel ka'atúul éetailo'ob	Mi hermana y yo vamos de visita con dos amigos	Acostumbro desayunar con mis hermanas	40	10	0	25.69
+1515	Teen yéetel in láak'tsilo'obe' kin xíimbaltiko'on le káaknáab ich bakasyoones	Mi familia y yo visitamos la playa en las vacaciones	Mi esposa camina con mis amigos	40	10	0	15.74
+1516	Tene' binen in xíimbalt a prima	Yo fui a visitar a tu prima	Yo voy a tu prima	20	6	0	35.34
+1517	Tene' binen in xíimbalt in chiich	Yo fui a visitar a mi abuela	Yo voy a caminar mi abuela	20	6	0	37.29
+1518	Tene' binen in xíimbalt a óoxtúul paal	Yo fui a visitar a tus tres hijos	Yo voy a tu pueblo por las noches	26	7	0	12.34
+1519	Tene' binen in xíimbalt in walak' peek' luna	Yo fui a visitara mi perrita luna	Yo voy a mi casa por las noches	25	8	0	12.12
+1520	Tene' binen in xíimbalt le ka'ap'éel kaajo'obo'	Yo fuia visitar los dos pueblos	Yo voy al mercado por las noches	29	7	0	12.26
+1521	Tene' binen in xíimbalt ka'atúul in walak' miis	Yo fuia visitar a mis dos gatos	Yo camina a mi casa	28	8	0	10.31
+1522	Tene' binen in xíimbalt le óoxp'éel kisbuts'o	Yo fui a visitar los tres camiones	Yo voy a caminar en el solar	30	7	0	17.76
+1523	Tene' binen in xíimbalt le ka'ap'éel múulo'obo'	Yo fui a visitar los dos cerros	Yo voy al mercado por las noches	29	7	0	13.34
+1524	Leti'e' binen u xíimbalt óoxtúul máak	Él fue a visitar 3 personas	Ella va a caminar óoxte en su solar	27	6	0	14.5
+1525	Tene' binen in xíimbalt le ts'ono'oto'obo'	Yo fui a visitar los cenotes	Yo voy a caminar en el solar	28	6	0	13.26
+1526	Tene' binen in xíimbalt in na'	Yo fui a visitar a mi mamá	Yo voy a mi mamá	20	6	0	31.15
+1527	Tene' binen in xíimbalt in yuum	Yo fui a visitar a mi papá	Yo voy a mi papá	20	6	0	31.15
+1528	Tene' binen in xíimbalt in éetailo'ob	Yo fui a visitar a mis amigas	Yo voy a ir a mi casa con mis amigos	24	6	0	34.27
+1529	Tene' binen in xíimbalt in láak'o'ob	Yo fui a visitar a mis parientes	Yo voy a ir a mi casa por las noches	24	6	0	16.85
+1530	Tene' binen in xíimbalt a waale'ex	Yo fui a visitar a sus hijos de ustedes	Yo voy a tu casa por las noches	23	6	0	10.19
+1531	Tene' tin xíimbaltaj in éetailo'ob	Yo visité a mis amigas	Yo voy a caminar con mis amigos	22	5	0	36.52
+1532	Tene' tin xíimbaltaj in noobyo	Yo visité a mi novio	Yo caminando en mi casa	20	5	0	16.82
+1533	Tene' tin xíimbaltaj a láak'o'ob	Yo visité a tu familia	Yo voy a caminar en la escuela	23	5	0	15.15
+1534	Tene' tin xíimbaltaj le k'oja'ano'	Yo visité al enfermo	Yo caminando en el pueblo	22	5	0	11.35
+1535	Tene' tin xíimbaltaj in priima'ob	Yo visite a mis primas	Yo voy a caminar en mi casa	20	5	0	17.5
+1536	Tene' tin xíimbaltaj le kaajo'	Yo visité el pueblo	Yo caminando en el pueblo	19	5	0	41.04
+1537	Tene' tin xíimbaltaj le Nojkaajo'	Yo visité la ciudad	Yo camina en el pueblo	20	5	0	9.21
+1538	Tene' tin xíimbaltaj le wíitso'obo'	Yo visité las montañas	Yo caminando en el pueblo	23	5	0	8.64
+1539	Tene' tin xíimbaltaj Pedro	Yo visité a Pedro	Yo voy a caminar	16	4	0	12.47
+1540	Tene' tin xíimbaltaj Chichen Itzá	Yo visité Chichen Itzá	Yo voy a caminar en Mérida	19	5	0	11.41
+1541	Tene' tin xíimbaltaj in suku'uno'on	Yo visité a mis hermanos	Yo caminamos en mi hermano	21	5	0	34.51
+1542	Tene' tin xíimbaltaj in priimo'on	Yo visité a mis primos	Yo camina a mi primo	20	5	0	25.23
+1543	Tene' tin xíimbaltaj in ka'ansajo'ob	Yo visité a los maestros	Yo caminando en mi pueblo	22	5	0	10.81
+1544	Tene' tin xíimbaltaj u k'áaxilo'ob Yucatán	Yo visité a la selva de Yucatán	Yo camina a su pueblo de ellos	27	6	0	14.25
+1545	Tene' tin xíimbaltaj in tiyo'ob	Yo visité a mis tíos	Yo voy a caminar en mi casa	20	5	0	15.21
+1546	Tene' tin xíimbaltaj desyeerto	Yo visité el desierto	Yo voy a caminar en su pueblo	19	4	0	11.6
+1547	Tene' tin xíimbaltaj k'áak'náab ich Verano	Yo visité la playa en verano	Yo voy a ir a ir a ver en Mérida	25	6	0	19.21
+1548	Tene' tin xíimbaltaj le xoknáalo'obo'	Yo visité a los estudiantes	Yo camina en la escuela	23	5	0	9.83
+1549	Tene' tin xíimbaltaj tuláakal le méek'tankaajo'obo'	Yo visité todos los municipios	Yo camina en la plaza	29	6	0	6.23
+1550	Tin xíimbaltaj in chiich jo'oljeak	Yo visité a mi abuela ayer	Mi abuela caminó en la plaza	19	5	0	29.57
+1551	Tin xíimbaltaj in chiich tu yotoch	Yo visité a mi abuela en su casa	Mi casa se ríe en su casa	18	6	0	28.84
+1552	Tin xíimbaltaj in wíits'in tu kaajil Jo'	yo visité a mi hermanito en la ciudad de Mérida	Mi hermanita caminó en su pueblo	24	7	0	27.77
+1553	Tin xíimbaltaj in wíits'in tu kaajil Mérida	yo visité a mi hermanito en la ciudad de Mérida	Mi hermanita caminó en Mérida	24	7	0	35.67
+1554	Tin xíimbaltaj Juana Jo'oljeak	Yo visité a Juana ayer	Vivo en Mérida	18	4	0	8.93
+1555	Tin xíimbaltaj le konwaaj tu k'íiwikil Peto	Yo visité al panadero en la plaza de Peto	Hoy camina en el mercado	25	7	0	9.94
+1556	Tin xíimbaltaj le máak tu kaajil Jo'o'	Yo visité al señor en la ciudad de Mérida	En la noche camina la escuela de Mérida	23	7	0	27.13
+1557	Tin xíimbaltaj le máak tu kaajil Méridao'	Yo visité al señor en la ciudad de Mérida	Hoy camina la escuela de Mérida	23	7	0	27.11
+1558	Tin xíimbaltaj Pedro tu kaajil Jo'	yo visité a Pedro en la ciudad de Mérida	Vivo en la escuela	19	6	0	13.85
+1559	Tin xíimbaltaj Pedro tu kaajil Mérida	yo visité a Pedro en la ciudad de Mérida	Vivo en Mérida	19	6	0	18.2
+1560	Tene' kin xíimbaltik Francia	Yo visito Francia	Yo camina a Mérida	17	4	0	11.19
+1561	Tene' kin xíimbaltik a wotoch	Yo visito tu casa	Yo caminar tu casa	20	5	0	33.15
+1562	Tene' kin xíimbaltik a kaajal	Yo visito tu pueblo	Yo caminar tu pueblo	20	5	0	43.37
+1563	Tene' kin xíimbaltik in chiich	Yo visito a mi abuelita	Yo caminar mi abuela	19	5	0	34.5
+1564	Tene' kin xíimbaltik in fáamilyaa	Yo visito a mi familia	Yo voy a caminar mi familia	20	5	0	49.32
+1565	Tene' kin xíimbaltik in kaajal	Yo visito mi pueblo	Yo caminar mi pueblo	19	5	0	43.37
+1566	Tene' kin xíimbaltik le chan kaaja'	Yo visito el pequeño pueblo	Yo caminar la plaza	21	6	0	5.44
+1567	Tene' kin xíimbaltik México ti' avión	Yo visito México en avión	Yo camina a su casa	21	6	0	7.67
+1568	Tene' kin xíimbaltik México yéetel in yuum	Yo visito México con mi papá	Yo voy a caminar con mi papá	24	7	0	38.25
+1569	Tene' kin xíimbaltik Paris ti' avión	Yo visito Paris en avión	Yo camina a la escuela	21	6	0	8.59
+1570	Tene' kin xíimbaltik k'áak'náab	Yo visito la playa	Yo camina a la escuela	23	4	0	13.04
+1571	Tene' kin xíimbaltik saki'	Yo visito Valladolid	Yo caminar a mi gato	19	4	0	9.58
+1572	To'one' yaan k jel tsikbal uti'al k bin xíimbalt Playa bonita	Nosotros tenemos que platicar para ir de visita a Playa Bonita	Nosotros vamos a caminar en la plaza	33	11	0	22.67
+1573	Uts tin wich in xíimbaltik u k'áak'nabil Telchac	Me gusta visitar las playas de Telchac	Acostumbro desayunar en el centro de Telcha	29	8	0	25.4
+1574	Uts tin wich in xíimbaltik u k'áak'nabilo'ob Yucatán	Me gusta visitar las playas de Yucatán	Acostumbro desayunar en el centro de Mérida	31	8	0	11.68
+1575	Uts tin wich in bin ximbalt Izamal le domingo ku taala'	Me gusta visitar a Izamal el domingo que viene	Mi esposa va a caminar	27	11	0	11.39
+1576	U xíimballta'al k'áak'náabe' jach ma'alob	Las visitas a las playas son buenos	Su pueblo de ellos es muy largo	28	5	0	8.93
+1577	Le xíimbalmáako'obo' ku xíimbaltiko'ob Motul u jaanto'ob huevos motuleños	Los turistas visitan Motul para comer los huevos motuleños	Ellos caminan en el mercado	36	9	0	9.42
+1578	Le xíimbalmáako'obo' ku xíimbaltiko'ob u Puertoil Progreso	Los turistas visitan el puerto de Progreso	Ellos caminan con su pueblo	30	7	0	9.57
+1579	Le xíimbalmáako'obo' uts tu yicho'ob u xíimbaltiko'ob le k'áak'náabo'obo'	A los turistas les gusta visitar las playas	Ellos caminan en su solar	43	9	0	10.21
+1580	Le xoknáalo'obo' ku xíimbaltiko'ob u k'aak'nabilo'ob Riviera Maya	Los estudiantes visitan a las playas de la Riviera Maya	Ellos caminan en su pueblo	36	8	0	7.31
+1581	Jach náach u biin xíimbal máak tak Yaxcabá	Ir de visita a Yaxcabá está muy lejos	Acostumbro ir a caminar en pib en la escuela de Yacá	25	8	0	14.5
+1582	Jats'uts u biin xíimbal máak tak Sisal	Es bonito ir de visita a Sisal	Su biera de ustedes es bonita	23	7	0	24.9
+1583	Jach jats'uts a xíimbaltik k'áak'náab	Las visitas a las playas son muy bonitas	Tu camina rápido en la plaza	27	5	0	10.31
+1584	Jach ma'alob a xíimbaltik k''áak'náab ich verano	En verano es mejor visitar las playas	Es muy importante que vayas al mercado	29	7	0	18.99
+1585	Ich in bakasyoone' tin xíimbaltaj u k'áaknáabil Sisal	En mis vacaciones visité la playa de Sisal	Mi esposo caminó en la plaza	28	8	0	16.24
+1586	Ich in máan xíimbale' tin manaj ka'ap'éel p'óok	En mis paseos compré 2 sombreros	Mi esposa camina en mi casa	29	8	0	12.36
+1587	Bejla'ake' tin xíimbaltaj Riviera Maya	Hoy visité la Riviera Maya	Ella va a caminar en Valladolid	20	5	0	8.81
