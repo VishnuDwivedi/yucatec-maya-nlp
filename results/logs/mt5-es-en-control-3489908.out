@@ -1,0 +1,29 @@
+=====================================================================
+Loaded: mamba 2.9.0
+
+Usage example:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+More info: docs.rc.asu.edu/python
+
+
+=====================================================================
+     
+WARNING: Ignoring invalid distribution ~ympy (/home/vdwived2/.local/lib/python3.14/site-packages)
+WARNING: Ignoring invalid distribution ~ympy (/home/vdwived2/.local/lib/python3.14/site-packages)
+WARNING: Ignoring invalid distribution ~ympy (/home/vdwived2/.local/lib/python3.14/site-packages)
+    WARNING: Ignoring invalid distribution ~ympy (/home/vdwived2/.local/lib/python3.14/site-packages)
+  WARNING: The scripts proton and proton-viewer are installed in '/home/vdwived2/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script tqdm is installed in '/home/vdwived2/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script tabulate is installed in '/home/vdwived2/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+[2026-12-09T11:59:17.599] error: *** JOB 3489908 ON sg013 CANCELLED AT 2026-12-09T11:59:17 DUE to SIGNAL Terminated ***

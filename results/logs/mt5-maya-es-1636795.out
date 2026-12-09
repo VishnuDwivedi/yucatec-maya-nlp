@@ -1,0 +1,37 @@
+=====================================================================
+Loaded: mamba 2.9.0
+
+Usage example:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+More info: docs.rc.asu.edu/python
+
+
+=====================================================================
+     
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/192 [00:00<?, ?it/s]Loading weights: 100%|██████████| 192/192 [00:00<00:00, 33759.80it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Map:   0%|          | 0/10822 [00:00<?, ? examples/s]Map:   9%|▉         | 1000/10822 [00:00<00:02, 4214.11 examples/s]Map:  28%|██▊       | 3000/10822 [00:00<00:00, 8793.39 examples/s]Map:  46%|████▌     | 5000/10822 [00:00<00:00, 10608.70 examples/s]Map:  65%|██████▍   | 7000/10822 [00:00<00:00, 12402.07 examples/s]Map:  83%|████████▎ | 9000/10822 [00:00<00:00, 13621.59 examples/s]Map: 100%|██████████| 10822/10822 [00:00<00:00, 13978.30 examples/s]Map: 100%|██████████| 10822/10822 [00:03<00:00, 2935.27 examples/s] 
+Map:   0%|          | 0/1352 [00:00<?, ? examples/s]Map: 100%|██████████| 1352/1352 [00:00<00:00, 13145.42 examples/s]Map: 100%|██████████| 1352/1352 [00:00<00:00, 12987.25 examples/s]
+Map:   0%|          | 0/1354 [00:00<?, ? examples/s]Map: 100%|██████████| 1354/1354 [00:00<00:00, 13349.21 examples/s]Map: 100%|██████████| 1354/1354 [00:00<00:00, 13188.84 examples/s]
+Downloading builder script: 0.00B [00:00, ?B/s]Downloading builder script: 8.15kB [00:00, 20.2MB/s]
+Downloading builder script: 0.00B [00:00, ?B/s]Downloading builder script: 9.01kB [00:00, 29.2MB/s]
+Traceback (most recent call last):
+  File "/home/vdwived2/yucatec-maya-nlp/scripts/finetune_mt5.py", line 125, in <module>
+    main()
+    ~~~~^^
+  File "/home/vdwived2/yucatec-maya-nlp/scripts/finetune_mt5.py", line 105, in main
+    trainer = Seq2SeqTrainer(
+        model=model,
+    ...<5 lines>...
+        compute_metrics=compute_metrics,
+    )
+TypeError: Seq2SeqTrainer.__init__() got an unexpected keyword argument 'tokenizer'

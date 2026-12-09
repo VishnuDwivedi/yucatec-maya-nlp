@@ -83,18 +83,29 @@ def load_bible():
     es = read_lines(d / "bible-uedin.en-es.es")
     en = read_lines(d / "bible-uedin.en-es.en")
     xml = (d / "bible-uedin.en-es.xml").read_text(encoding="utf-8")
-    # One <link> per Moses line, in order; ids look like b.MAT.5.3.1 (book.chapter.verse.sent)
-    links = re.findall(r'<link xtargets="([^";]*);([^"]*)"', xml)
+    # One <link> per Moses line, in order; ids look like b.MAT.5.3.1 (book.chapter.verse.sent).
+    # The file holds TWO alignment groups: English-WEB<->Spanish and English (KJV-style)<->
+    # Spanish, so every Spanish verse appears twice with different English. Keeping both put
+    # the same Spanish source in train and test with different references (v1 of this corpus,
+    # job 3490511), so only the WEB group is used.
+    links, groups = [], []
+    for grp in re.split(r"(?=<linkGrp )", xml)[1:]:
+        from_doc = re.search(r'fromDoc="([^"]*)"', grp).group(1)
+        for m in re.findall(r'<link xtargets="([^";]*);([^"]*)"', grp):
+            links.append(m)
+            groups.append(from_doc)
     assert len(links) == len(es) == len(en), (len(links), len(es), len(en))
-    pairs = []
-    for (en_ids, _), s, e in zip(links, es, en):
+    nt, ot = [], []
+    for (en_ids, _), grp, s, e in zip(links, groups, es, en):
         ids = en_ids.split()
-        if not ids:
+        if "English-WEB" not in grp or not ids:
             continue
         _, book, _chapter, verse, _ = ids[0].split(".")
-        if book in NT_BOOKS and plausible_pair(s, e):
-            pairs.append((f"{verse}{s.strip()}", f"{verse}{e.strip()}"))
-    return pairs
+        if plausible_pair(s, e):
+            (nt if book in NT_BOOKS else ot).append((f"{verse}{s.strip()}", f"{verse}{e.strip()}"))
+    # NT alone (one English version, deduplicated) is slightly smaller than the 7,974 Bible
+    # pairs CPLM needs across splits; OT verses are used only when an NT length bin runs out.
+    return nt, ot
 
 
 def load_legal():
@@ -122,11 +133,17 @@ def cplm_targets():
 
 def main():
     rng = random.Random(SEED)
-    pools = {"bible": load_bible(), "legal": load_legal()}
-    # Bucket by (domain, length bin of the Spanish side without its verse number), deduplicated.
+    nt, ot = load_bible()
+    pools = {"bible": nt, "bible_ot": ot, "legal": load_legal()}
+    # Bucket by (domain, length bin of the Spanish side without its verse number).
+    # Deduplicated on the Spanish side, so no source sentence can land in two splits.
     buckets = defaultdict(list)
+    seen_es = set()
     for domain, pairs in pools.items():
-        for es, en in dict.fromkeys(pairs):
+        for es, en in pairs:
+            if es in seen_es:
+                continue
+            seen_es.add(es)
             buckets[(domain, length_bin(re.sub(r"^\d+", "", es)))].append((es, en))
     for b in buckets.values():
         rng.shuffle(b)
@@ -134,17 +151,21 @@ def main():
     targets = cplm_targets()
     manifest = {"seed": SEED, "sources": OPUS, "splits": {}}
     shortfalls = 0
+    ot_used = 0
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for split in SPLITS:
         chosen = []
         for domain, lb in targets[split]:
-            bucket = buckets[(domain, lb)]
-            if not bucket:  # fall back to the nearest non-empty bin in the same domain
+            # Preference order: same domain + same length bin; for Bible, OT in the same bin;
+            # then the nearest non-empty length bin (NT before OT for Bible).
+            pools_in_order = [domain, "bible_ot"] if domain == "bible" else [domain]
+            key = next(((p, lb) for p in pools_in_order if buckets[(p, lb)]), None)
+            if key is None:
                 shortfalls += 1
-                lb = min((k[1] for k in buckets if k[0] == domain and buckets[k]),
-                         key=lambda x: abs(x - lb))
-                bucket = buckets[(domain, lb)]
-            chosen.append((domain, *bucket.pop()))
+                cands = [k for k in list(buckets) if k[0] in pools_in_order and buckets[k]]
+                key = min(cands, key=lambda k: (abs(k[1] - lb), pools_in_order.index(k[0])))
+            ot_used += key[0] == "bible_ot"
+            chosen.append((domain, *buckets[key].pop()))
         with open(OUT_DIR / f"{split}.spanish", "w", encoding="utf-8") as fs, \
              open(OUT_DIR / f"{split}.english", "w", encoding="utf-8") as fe:
             for _, es, en in chosen:
@@ -160,6 +181,11 @@ def main():
         }
         print(split, manifest["splits"][split])
     manifest["length_bin_fallbacks"] = shortfalls
+    manifest["bible_pairs_from_old_testament"] = ot_used
+    manifest["version"] = 2
+    manifest["v2_change"] = ("v1 kept both English Bible versions in bible-uedin, so ~40% of test "
+                             "Spanish sources also occurred in train with a different English "
+                             "reference. v2 uses only English-WEB and dedupes on the Spanish side.")
     (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"Wrote {OUT_DIR}/ (length-bin fallbacks: {shortfalls})")
 

@@ -1,0 +1,20 @@
+=====================================================================
+Loaded: mamba 2.9.0
+
+Usage example:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+More info: docs.rc.asu.edu/python
+
+
+=====================================================================
+     
+ERROR: Could not install packages due to an OSError: [Errno 2] No such file or directory: '/home/vdwived2/.local/lib/python3.14/site-packages/nvidia/cu13/include/nvJitLink.h'
+

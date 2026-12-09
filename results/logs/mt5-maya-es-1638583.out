@@ -1,0 +1,35 @@
+=====================================================================
+Loaded: mamba 2.9.0
+
+Usage example:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+More info: docs.rc.asu.edu/python
+
+
+=====================================================================
+     
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/192 [00:00<?, ?it/s]Loading weights: 100%|██████████| 192/192 [00:00<00:00, 32919.36it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Map:   0%|          | 0/10822 [00:00<?, ? examples/s]Map:   9%|▉         | 1000/10822 [00:00<00:01, 9277.67 examples/s]Map:  28%|██▊       | 3000/10822 [00:00<00:00, 12674.82 examples/s]Map:  46%|████▌     | 5000/10822 [00:00<00:00, 13722.69 examples/s]Map:  65%|██████▍   | 7000/10822 [00:00<00:00, 14348.22 examples/s]Map:  83%|████████▎ | 9000/10822 [00:00<00:00, 14721.30 examples/s]Map: 100%|██████████| 10822/10822 [00:00<00:00, 14563.88 examples/s]Map: 100%|██████████| 10822/10822 [00:00<00:00, 13999.82 examples/s]
+Map:   0%|          | 0/1352 [00:00<?, ? examples/s]Map: 100%|██████████| 1352/1352 [00:00<00:00, 12114.24 examples/s]Map: 100%|██████████| 1352/1352 [00:00<00:00, 11977.60 examples/s]
+Map:   0%|          | 0/1354 [00:00<?, ? examples/s]Map: 100%|██████████| 1354/1354 [00:00<00:00, 12191.88 examples/s]Map: 100%|██████████| 1354/1354 [00:00<00:00, 12058.79 examples/s]
+Traceback (most recent call last):
+  File "/home/vdwived2/yucatec-maya-nlp/scripts/finetune_mt5.py", line 126, in <module>
+    main()
+    ~~~~^^
+  File "/home/vdwived2/yucatec-maya-nlp/scripts/finetune_mt5.py", line 87, in main
+    training_args = Seq2SeqTrainingArguments(
+        output_dir=args.output_dir,
+    ...<14 lines>...
+        report_to=[],
+    )
+TypeError: Seq2SeqTrainingArguments.__init__() got an unexpected keyword argument 'warmup_ratio'

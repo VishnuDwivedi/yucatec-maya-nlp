@@ -10,22 +10,25 @@
       "n_bible": 6394,
       "n_legal": 4428,
       "cplm_n_bible": 6394,
-      "mean_spanish_words": 26.31
+      "mean_spanish_words": 26.17
     },
     "dev": {
       "n_pairs": 1352,
       "n_bible": 778,
       "n_legal": 574,
       "cplm_n_bible": 778,
-      "mean_spanish_words": 27.26
+      "mean_spanish_words": 26.95
     },
     "test": {
       "n_pairs": 1354,
       "n_bible": 802,
       "n_legal": 552,
       "cplm_n_bible": 802,
-      "mean_spanish_words": 26.27
+      "mean_spanish_words": 26.36
     }
   },
-  "length_bin_fallbacks": 61
+  "length_bin_fallbacks": 8,
+  "bible_pairs_from_old_testament": 141,
+  "version": 2,
+  "v2_change": "v1 kept both English Bible versions in bible-uedin, so ~40% of test Spanish sources also occurred in train with a different English reference. v2 uses only English-WEB and dedupes on the Spanish side."
 }

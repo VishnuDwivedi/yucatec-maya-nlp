@@ -1,0 +1,28 @@
+{
+  "test_loss": 2.2777702808380127,
+  "test_bleu": 5.164049083977427,
+  "test_chrf": 24.235060266148302,
+  "test_runtime": 152.4411,
+  "test_samples_per_second": 8.882,
+  "test_steps_per_second": 0.558,
+  "test_src_truncated": 83,
+  "test_src_truncated_frac": 0.061299852289512555,
+  "_config": {
+    "epochs": 3,
+    "batch_size": 16,
+    "lr": 0.0003,
+    "data_dir": "data/raw/cplm_maya_spanish",
+    "src_ext": "maya",
+    "tgt_ext": "spanish",
+    "src_name": "Maya",
+    "tgt_name": "Spanish",
+    "max_src_len": 256,
+    "max_tgt_len": 128,
+    "output_dir": "results/mt5_maya_es_src256",
+    "metrics_out": "results/mt5_maya_es_src256_test_metrics.json",
+    "predictions_out": "results/mt5_maya_es_src256_test_predictions.tsv",
+    "max_train_samples": null,
+    "max_eval_samples": null,
+    "no_bf16": false
+  }
+}
