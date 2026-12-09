@@ -34,6 +34,9 @@
 #                   control for s4_nllb. If it stays near mT5-small, size does not explain
 #                   NLLB's lead.
 #
+# Optional SEED=<int> (exported like EXP): training seed for fine-tuning (and continued
+# pretraining); outputs then get a _seed<SEED> suffix. Unset = seed 42, the original runs.
+#
 # Submit from the repo root on sol, e.g.:
 #   sbatch --job-name=mt5-es-en-control --export=ALL,EXP=es_en_control  scripts/submit_mt5_experiment.sbatch
 #   sbatch --job-name=mt5-maya-es-rerun --export=ALL,EXP=maya_es_rerun  scripts/submit_mt5_experiment.sbatch
@@ -70,6 +73,8 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 cd "$SLURM_SUBMIT_DIR"
 
 COMMON=(--epochs 3 --batch_size 16 --lr 3e-4)
+SEED_ARGS=(); TAG_SUFFIX=""
+if [ -n "${SEED:-}" ]; then SEED_ARGS=(--seed "$SEED"); TAG_SUFFIX="_seed${SEED}"; fi
 BOTH_TESTS=(--test_sets cplm=data/raw/cplm_maya_spanish ccc=data/raw/yua_es_ccc_split)
 MULTI_TEST=0
 # Intermediate models (several GB each) go outside the repo, one dir per job.
@@ -90,7 +95,7 @@ case "${EXP:-}" in
   s3_combined)
     ARGS=(--data_dir data/raw/combined_cplm_ccc "${BOTH_TESTS[@]}"); MULTI_TEST=1 ;;
   s4_cpt)
-    python3 scripts/pretrain_mt5_maya.py --model_id google/mt5-small --out_dir "$MODELS/cpt"
+    python3 scripts/pretrain_mt5_maya.py --model_id google/mt5-small --out_dir "$MODELS/cpt" ${SEED:+--seed "$SEED"}
     ARGS=(--model_id "$MODELS/cpt" "${COMBINED[@]}"); MULTI_TEST=1 ;;
   s4_tokext)
     python3 scripts/extend_mt5_vocab.py --glottal_in_pieces --tok_out "$MODELS/tok" \
@@ -118,11 +123,11 @@ esac
 
 echo "EXP=$EXP  job=$SLURM_JOB_ID  node=$(hostname)"
 if [ "$MULTI_TEST" = 1 ]; then
-  OUT_TAG="${EXP}_{test}"   # finetune_mt5.py replaces {test} with each test-set name
+  OUT_TAG="${EXP}${TAG_SUFFIX}_{test}"   # finetune_mt5.py replaces {test} with each test-set name
 else
-  OUT_TAG="${EXP}"
+  OUT_TAG="${EXP}${TAG_SUFFIX}"
 fi
-python3 scripts/finetune_mt5.py "${COMMON[@]}" ${ARGS[@]+"${ARGS[@]}"} \
-  --output_dir "results/mt5_${EXP}" \
+python3 scripts/finetune_mt5.py "${COMMON[@]}" ${SEED_ARGS[@]+"${SEED_ARGS[@]}"} ${ARGS[@]+"${ARGS[@]}"} \
+  --output_dir "results/mt5_${EXP}${TAG_SUFFIX}" \
   --metrics_out "results/mt5_${OUT_TAG}_test_metrics.json" \
   --predictions_out "results/mt5_${OUT_TAG}_test_predictions.tsv"

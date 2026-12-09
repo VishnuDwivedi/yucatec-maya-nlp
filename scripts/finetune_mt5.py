@@ -71,6 +71,8 @@ def main():
                     help="Evaluate on these test sets (each DIR/test.{src_ext,tgt_ext}) instead of "
                          "data_dir's test split. --metrics_out/--predictions_out must then contain "
                          "'{test}', which is replaced by NAME.")
+    ap.add_argument("--seed", type=int, default=42,
+                    help="Training seed (42 = the Trainer default used by all earlier runs).")
     ap.add_argument("--no_bf16", action="store_true",
                     help="Disable bf16 (local CPU smoke tests only; GPU runs use bf16).")
     args = ap.parse_args()
@@ -140,6 +142,7 @@ def main():
         predict_with_generate=True,
         generation_max_length=args.max_tgt_len,
         bf16=not args.no_bf16,
+        seed=args.seed,
         logging_steps=50,
         save_total_limit=1,
         load_best_model_at_end=True,
