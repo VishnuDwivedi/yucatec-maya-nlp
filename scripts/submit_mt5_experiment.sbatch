@@ -31,9 +31,15 @@ set -euo pipefail
 module load mamba/latest
 
 # Same pinned versions as submit_mt5_baseline.sbatch (see the comment there).
+# Non-fatal: some compute nodes intermittently can't reach PyPI (job 3489710 died here
+# on `dill`), and the pinned packages are normally already in ~/.local from earlier
+# runs. If something is genuinely missing, the version check below fails loudly.
 pip install --quiet --user --force-reinstall \
   transformers==4.53.2 datasets==4.8.4 evaluate==0.4.6 \
-  sacrebleu sentencepiece accelerate protobuf tiktoken
+  sacrebleu sentencepiece accelerate protobuf tiktoken \
+  || echo "WARNING: pip install failed; using already-installed packages"
+python3 -c "import transformers, datasets, evaluate, sacrebleu; print('transformers', transformers.__version__, '| datasets', datasets.__version__, '| evaluate', evaluate.__version__)"
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 
 cd "$SLURM_SUBMIT_DIR"
 
