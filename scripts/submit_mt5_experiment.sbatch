@@ -30,6 +30,9 @@
 #   s4_nllb         NLLB-200-distilled-600M fine-tuned instead of mT5 (lr 1e-4, a standard
 #                   NLLB fine-tuning rate). Yucatec Maya has no NLLB language code; quy_Latn
 #                   is used as a placeholder source tag.
+#   s5_mt5_base     mT5-base (580M, ~NLLB-600M's size) with the unchanged mT5 recipe: size
+#                   control for s4_nllb. If it stays near mT5-small, size does not explain
+#                   NLLB's lead.
 #
 # Submit from the repo root on sol, e.g.:
 #   sbatch --job-name=mt5-es-en-control --export=ALL,EXP=es_en_control  scripts/submit_mt5_experiment.sbatch
@@ -106,8 +109,10 @@ case "${EXP:-}" in
     COMMON=(--epochs 3 --batch_size 16 --lr 1e-4)
     ARGS=(--model_id facebook/nllb-200-distilled-600M --nllb_src_lang quy_Latn --nllb_tgt_lang spa_Latn
           "${COMBINED[@]}"); MULTI_TEST=1 ;;
+  s5_mt5_base)
+    ARGS=(--model_id google/mt5-base "${COMBINED[@]}"); MULTI_TEST=1 ;;
   *)
-    echo "Set EXP to one of: es_en_control, maya_es_rerun, maya_es_src256, s3_cplm_only, s3_ccc_only, s3_combined, s4_cpt, s4_tokext, s4_tokext_std, s4_tokext_cpt, s4_nllb" >&2
+    echo "Set EXP to one of: s5_mt5_base, es_en_control, maya_es_rerun, maya_es_src256, s3_cplm_only, s3_ccc_only, s3_combined, s4_cpt, s4_tokext, s4_tokext_std, s4_tokext_cpt, s4_nllb" >&2
     exit 1 ;;
 esac
 
