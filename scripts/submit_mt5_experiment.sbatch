@@ -12,10 +12,17 @@
 #                  Maya test sources are truncated vs 5% of the same sentences in
 #                  Spanish; this measures how much of the gap is plain truncation.
 #
+# Step 3 (more data / register coverage). Each model is tested on BOTH the CPLM test set
+# and the held-out-context YUA-ES-CCC test set; outputs are results/mt5_<EXP>_<cplm|ccc>_*:
+#   s3_cplm_only   trained on CPLM only (= Baseline 2 recipe), evaluated on both tests.
+#   s3_ccc_only    trained on the YUA-ES-CCC context split only.
+#   s3_combined    trained on CPLM + CCC (data/raw/combined_cplm_ccc, 22,318 pairs).
+#
 # Submit from the repo root on sol, e.g.:
 #   sbatch --job-name=mt5-es-en-control --export=ALL,EXP=es_en_control  scripts/submit_mt5_experiment.sbatch
 #   sbatch --job-name=mt5-maya-es-rerun --export=ALL,EXP=maya_es_rerun  scripts/submit_mt5_experiment.sbatch
 #   sbatch --job-name=mt5-maya-es-src256 --export=ALL,EXP=maya_es_src256 scripts/submit_mt5_experiment.sbatch
+#   for e in s3_cplm_only s3_ccc_only s3_combined; do sbatch --job-name=mt5-$e --export=ALL,EXP=$e scripts/submit_mt5_experiment.sbatch; done
 #SBATCH --job-name=mt5-experiment
 #SBATCH --account=class_cse57669240fall2026
 #SBATCH --partition=general
@@ -46,6 +53,8 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 cd "$SLURM_SUBMIT_DIR"
 
 COMMON=(--epochs 3 --batch_size 16 --lr 3e-4)
+BOTH_TESTS=(--test_sets cplm=data/raw/cplm_maya_spanish ccc=data/raw/yua_es_ccc_split)
+MULTI_TEST=0
 case "${EXP:-}" in
   es_en_control)
     ARGS=(--data_dir data/raw/es_en_control --src_ext spanish --tgt_ext english
@@ -54,13 +63,24 @@ case "${EXP:-}" in
     ARGS=() ;;
   maya_es_src256)
     ARGS=(--max_src_len 256) ;;
+  s3_cplm_only)
+    ARGS=(--data_dir data/raw/cplm_maya_spanish "${BOTH_TESTS[@]}"); MULTI_TEST=1 ;;
+  s3_ccc_only)
+    ARGS=(--data_dir data/raw/yua_es_ccc_split "${BOTH_TESTS[@]}"); MULTI_TEST=1 ;;
+  s3_combined)
+    ARGS=(--data_dir data/raw/combined_cplm_ccc "${BOTH_TESTS[@]}"); MULTI_TEST=1 ;;
   *)
-    echo "Set EXP to one of: es_en_control, maya_es_rerun, maya_es_src256" >&2
+    echo "Set EXP to one of: es_en_control, maya_es_rerun, maya_es_src256, s3_cplm_only, s3_ccc_only, s3_combined" >&2
     exit 1 ;;
 esac
 
 echo "EXP=$EXP  job=$SLURM_JOB_ID  node=$(hostname)"
+if [ "$MULTI_TEST" = 1 ]; then
+  OUT_TAG="${EXP}_{test}"   # finetune_mt5.py replaces {test} with each test-set name
+else
+  OUT_TAG="${EXP}"
+fi
 python3 scripts/finetune_mt5.py "${COMMON[@]}" ${ARGS[@]+"${ARGS[@]}"} \
   --output_dir "results/mt5_${EXP}" \
-  --metrics_out "results/mt5_${EXP}_test_metrics.json" \
-  --predictions_out "results/mt5_${EXP}_test_predictions.tsv"
+  --metrics_out "results/mt5_${OUT_TAG}_test_metrics.json" \
+  --predictions_out "results/mt5_${OUT_TAG}_test_predictions.tsv"

@@ -1,0 +1,37 @@
+{
+  "source": "data/raw/yua_es_ccc/YUA_ES_communicative_contexts_corpus_v1.tsv",
+  "split_unit": "communicative context",
+  "test_contexts": [
+    "COMMC0004",
+    "COMMC0007",
+    "COMMC0023",
+    "COMMC0027",
+    "COMMC0029"
+  ],
+  "dev_contexts": [
+    "COMMC0002",
+    "COMMC0030",
+    "COMMC0031"
+  ],
+  "pairs_before_dedup": {
+    "train": 11496,
+    "dev": 1248,
+    "test": 1588
+  },
+  "dropped": {
+    "train_in_cplm_dev_test": 0,
+    "dev_seen_in_train": 0,
+    "test_seen_in_train": 0,
+    "dev_in_test": 0
+  },
+  "pairs": {
+    "train": 11496,
+    "dev": 1248,
+    "test": 1588
+  },
+  "mean_maya_words": {
+    "train": 5.26,
+    "dev": 5.9,
+    "test": 4.71
+  }
+}

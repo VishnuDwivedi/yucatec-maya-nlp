@@ -60,6 +60,10 @@ def main():
                     help="Cap train set size for a fast smoke-test run.")
     ap.add_argument("--max_eval_samples", type=int, default=None,
                     help="Cap dev/test set size for a fast smoke-test run.")
+    ap.add_argument("--test_sets", nargs="+", default=None, metavar="NAME=DIR",
+                    help="Evaluate on these test sets (each DIR/test.{src_ext,tgt_ext}) instead of "
+                         "data_dir's test split. --metrics_out/--predictions_out must then contain "
+                         "'{test}', which is replaced by NAME.")
     ap.add_argument("--no_bf16", action="store_true",
                     help="Disable bf16 (local CPU smoke tests only; GPU runs use bf16).")
     args = ap.parse_args()
@@ -70,12 +74,18 @@ def main():
 
     train_ds = load_split(args.data_dir, "train", args.src_ext, args.tgt_ext)
     dev_ds = load_split(args.data_dir, "dev", args.src_ext, args.tgt_ext)
-    test_ds = load_split(args.data_dir, "test", args.src_ext, args.tgt_ext)
+    if args.test_sets:
+        test_dirs = dict(t.split("=", 1) for t in args.test_sets)
+        for path in (args.metrics_out, args.predictions_out):
+            assert "{test}" in path, "--test_sets needs '{test}' in --metrics_out and --predictions_out"
+    else:
+        test_dirs = {None: args.data_dir}
+    test_sets = {name: load_split(d, "test", args.src_ext, args.tgt_ext) for name, d in test_dirs.items()}
     if args.max_train_samples:
         train_ds = train_ds.select(range(min(args.max_train_samples, len(train_ds))))
     if args.max_eval_samples:
         dev_ds = dev_ds.select(range(min(args.max_eval_samples, len(dev_ds))))
-        test_ds = test_ds.select(range(min(args.max_eval_samples, len(test_ds))))
+        test_sets = {n: t.select(range(min(args.max_eval_samples, len(t)))) for n, t in test_sets.items()}
 
     def preprocess(batch):
         inputs = [src_prefix + s for s in batch["src"]]
@@ -86,7 +96,6 @@ def main():
 
     train_tok = train_ds.map(preprocess, batched=True, remove_columns=train_ds.column_names)
     dev_tok = dev_ds.map(preprocess, batched=True, remove_columns=dev_ds.column_names)
-    test_tok = test_ds.map(preprocess, batched=True, remove_columns=test_ds.column_names)
 
     collator = DataCollatorForSeq2Seq(tokenizer, model=model)
 
@@ -137,32 +146,38 @@ def main():
 
     trainer.train()
 
-    # predict() computes the same metrics as evaluate() and also returns the generations.
-    test_out = trainer.predict(test_tok, metric_key_prefix="test")
-    test_metrics = dict(test_out.metrics)
-    preds = test_out.predictions[0] if isinstance(test_out.predictions, tuple) else test_out.predictions
-    hyps = decode(preds)
+    for name, test_ds in test_sets.items():
+        metrics_out = args.metrics_out.replace("{test}", name) if name else args.metrics_out
+        predictions_out = args.predictions_out.replace("{test}", name) if name else args.predictions_out
+        test_tok = test_ds.map(preprocess, batched=True, remove_columns=test_ds.column_names)
 
-    src_lens = [len(tokenizer(src_prefix + s)["input_ids"]) for s in test_ds["src"]]
-    n_trunc = sum(n > args.max_src_len for n in src_lens)
-    test_metrics["test_src_truncated"] = n_trunc
-    test_metrics["test_src_truncated_frac"] = n_trunc / len(src_lens)
-    test_metrics["_config"] = {k: v for k, v in vars(args).items()}
+        # predict() computes the same metrics as evaluate() and also returns the generations.
+        test_out = trainer.predict(test_tok, metric_key_prefix="test")
+        test_metrics = dict(test_out.metrics)
+        preds = test_out.predictions[0] if isinstance(test_out.predictions, tuple) else test_out.predictions
+        hyps = decode(preds)
 
-    os.makedirs(os.path.dirname(args.metrics_out) or ".", exist_ok=True)
-    with open(args.metrics_out, "w", encoding="utf-8") as f:
-        json.dump(test_metrics, f, indent=2)
+        src_lens = [len(tokenizer(src_prefix + s)["input_ids"]) for s in test_ds["src"]]
+        n_trunc = sum(n > args.max_src_len for n in src_lens)
+        test_metrics["test_src_truncated"] = n_trunc
+        test_metrics["test_src_truncated_frac"] = n_trunc / len(src_lens)
+        test_metrics["test_set"] = test_dirs[name]
+        test_metrics["_config"] = {k: v for k, v in vars(args).items()}
 
-    with open(args.predictions_out, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, delimiter="\t", quoting=csv.QUOTE_MINIMAL)
-        w.writerow(["idx", "source", "reference", "hypothesis",
-                    "src_tokens", "src_words", "src_truncated", "sent_chrf"])
-        for i, (s, r, h, n) in enumerate(zip(test_ds["src"], test_ds["tgt"], hyps, src_lens)):
-            w.writerow([i, s, r, h, n, len(s.split()), int(n > args.max_src_len),
-                        round(sacrebleu.sentence_chrf(h, [r]).score, 2)])
+        os.makedirs(os.path.dirname(metrics_out) or ".", exist_ok=True)
+        with open(metrics_out, "w", encoding="utf-8") as f:
+            json.dump(test_metrics, f, indent=2)
 
-    print("Test metrics:", test_metrics)
-    print(f"Wrote {args.metrics_out} and {args.predictions_out}")
+        with open(predictions_out, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, delimiter="\t", quoting=csv.QUOTE_MINIMAL)
+            w.writerow(["idx", "source", "reference", "hypothesis",
+                        "src_tokens", "src_words", "src_truncated", "sent_chrf"])
+            for i, (s, r, h, n) in enumerate(zip(test_ds["src"], test_ds["tgt"], hyps, src_lens)):
+                w.writerow([i, s, r, h, n, len(s.split()), int(n > args.max_src_len),
+                            round(sacrebleu.sentence_chrf(h, [r]).score, 2)])
+
+        print(f"Test metrics ({name or 'test'}):", test_metrics)
+        print(f"Wrote {metrics_out} and {predictions_out}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,13 @@
+{
+  "train": {
+    "cplm": 10822,
+    "ccc": 11496,
+    "total": 22318
+  },
+  "dev": {
+    "cplm": 1352,
+    "ccc": 1248,
+    "total": 2600
+  },
+  "test": "none: evaluate on data/raw/cplm_maya_spanish and data/raw/yua_es_ccc_split test sets"
+}
