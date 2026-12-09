@@ -46,6 +46,13 @@ def main():
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--batch_size", type=int, default=16)
     ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--model_id", default=MODEL_ID,
+                    help="Model to fine-tune: a hub id or a local dir (e.g. a continued-pretrained "
+                         "or vocabulary-extended mT5 from scripts/pretrain_mt5_maya.py / extend_mt5_vocab.py).")
+    ap.add_argument("--nllb_src_lang", default=None,
+                    help="NLLB models only: source language code. Yucatec Maya has none in NLLB-200, "
+                         "so a placeholder code is used (see submit_mt5_experiment.sbatch).")
+    ap.add_argument("--nllb_tgt_lang", default="spa_Latn", help="NLLB models only: target language code.")
     ap.add_argument("--data_dir", default="data/raw/cplm_maya_spanish")
     ap.add_argument("--src_ext", default="maya", help="File extension of the source side.")
     ap.add_argument("--tgt_ext", default="spanish", help="File extension of the target side.")
@@ -68,9 +75,15 @@ def main():
                     help="Disable bf16 (local CPU smoke tests only; GPU runs use bf16).")
     args = ap.parse_args()
 
-    src_prefix = f"translate {args.src_name} to {args.tgt_name}: "
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-    model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_ID)
+    tokenizer = AutoTokenizer.from_pretrained(args.model_id)
+    model = AutoModelForSeq2SeqLM.from_pretrained(args.model_id)
+    if args.nllb_src_lang:
+        # NLLB marks languages with special tokens instead of a text prefix.
+        src_prefix = ""
+        tokenizer.src_lang, tokenizer.tgt_lang = args.nllb_src_lang, args.nllb_tgt_lang
+        model.generation_config.forced_bos_token_id = tokenizer.convert_tokens_to_ids(args.nllb_tgt_lang)
+    else:
+        src_prefix = f"translate {args.src_name} to {args.tgt_name}: "
 
     train_ds = load_split(args.data_dir, "train", args.src_ext, args.tgt_ext)
     dev_ds = load_split(args.data_dir, "dev", args.src_ext, args.tgt_ext)

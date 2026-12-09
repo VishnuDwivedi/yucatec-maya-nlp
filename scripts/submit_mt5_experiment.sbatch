@@ -18,11 +18,25 @@
 #   s3_ccc_only    trained on the YUA-ES-CCC context split only.
 #   s3_combined    trained on CPLM + CCC (data/raw/combined_cplm_ccc, 22,318 pairs).
 #
+# Step 4 (model-side interventions). All fine-tune on the Step 3 combined data with the same
+# recipe and are tested on both test sets; compare against s3_combined.
+#   s4_cpt          continued pretraining of mT5-small on Maya train text (span corruption,
+#                   10 epochs), then fine-tune.
+#   s4_tokext       mT5 vocabulary extended with Maya subwords whose pieces may span the
+#                   glottal stop (Maya tokens/word 3.21 -> 1.34 on CPLM dev), then fine-tune.
+#   s4_tokext_std   same, but default SentencePiece script splitting (no pieces across the
+#                   apostrophe; 3.21 -> 2.29). Isolates the glottal-stop effect.
+#   s4_tokext_cpt   glottal-aware extended vocabulary + continued pretraining + fine-tune.
+#   s4_nllb         NLLB-200-distilled-600M fine-tuned instead of mT5 (lr 1e-4, a standard
+#                   NLLB fine-tuning rate). Yucatec Maya has no NLLB language code; quy_Latn
+#                   is used as a placeholder source tag.
+#
 # Submit from the repo root on sol, e.g.:
 #   sbatch --job-name=mt5-es-en-control --export=ALL,EXP=es_en_control  scripts/submit_mt5_experiment.sbatch
 #   sbatch --job-name=mt5-maya-es-rerun --export=ALL,EXP=maya_es_rerun  scripts/submit_mt5_experiment.sbatch
 #   sbatch --job-name=mt5-maya-es-src256 --export=ALL,EXP=maya_es_src256 scripts/submit_mt5_experiment.sbatch
 #   for e in s3_cplm_only s3_ccc_only s3_combined; do sbatch --job-name=mt5-$e --export=ALL,EXP=$e scripts/submit_mt5_experiment.sbatch; done
+#   for e in s4_cpt s4_tokext s4_tokext_std s4_tokext_cpt s4_nllb; do sbatch --job-name=mt5-$e --export=ALL,EXP=$e scripts/submit_mt5_experiment.sbatch; done
 #SBATCH --job-name=mt5-experiment
 #SBATCH --account=class_cse57669240fall2026
 #SBATCH --partition=general
@@ -55,6 +69,9 @@ cd "$SLURM_SUBMIT_DIR"
 COMMON=(--epochs 3 --batch_size 16 --lr 3e-4)
 BOTH_TESTS=(--test_sets cplm=data/raw/cplm_maya_spanish ccc=data/raw/yua_es_ccc_split)
 MULTI_TEST=0
+# Intermediate models (several GB each) go outside the repo, one dir per job.
+MODELS="$HOME/models/${EXP:-none}_${SLURM_JOB_ID}"
+COMBINED=(--data_dir data/raw/combined_cplm_ccc "${BOTH_TESTS[@]}")
 case "${EXP:-}" in
   es_en_control)
     ARGS=(--data_dir data/raw/es_en_control --src_ext spanish --tgt_ext english
@@ -69,8 +86,28 @@ case "${EXP:-}" in
     ARGS=(--data_dir data/raw/yua_es_ccc_split "${BOTH_TESTS[@]}"); MULTI_TEST=1 ;;
   s3_combined)
     ARGS=(--data_dir data/raw/combined_cplm_ccc "${BOTH_TESTS[@]}"); MULTI_TEST=1 ;;
+  s4_cpt)
+    python3 scripts/pretrain_mt5_maya.py --model_id google/mt5-small --out_dir "$MODELS/cpt"
+    ARGS=(--model_id "$MODELS/cpt" "${COMBINED[@]}"); MULTI_TEST=1 ;;
+  s4_tokext)
+    python3 scripts/extend_mt5_vocab.py --glottal_in_pieces --tok_out "$MODELS/tok" \
+      --model_out "$MODELS/ext" --stats_out "results/tokenizer_extension_stats_${EXP}.json"
+    ARGS=(--model_id "$MODELS/ext" "${COMBINED[@]}"); MULTI_TEST=1 ;;
+  s4_tokext_std)
+    python3 scripts/extend_mt5_vocab.py --tok_out "$MODELS/tok" \
+      --model_out "$MODELS/ext" --stats_out "results/tokenizer_extension_stats_${EXP}.json"
+    ARGS=(--model_id "$MODELS/ext" "${COMBINED[@]}"); MULTI_TEST=1 ;;
+  s4_tokext_cpt)
+    python3 scripts/extend_mt5_vocab.py --glottal_in_pieces --tok_out "$MODELS/tok" \
+      --model_out "$MODELS/ext" --stats_out "results/tokenizer_extension_stats_${EXP}.json"
+    python3 scripts/pretrain_mt5_maya.py --model_id "$MODELS/ext" --out_dir "$MODELS/ext_cpt"
+    ARGS=(--model_id "$MODELS/ext_cpt" "${COMBINED[@]}"); MULTI_TEST=1 ;;
+  s4_nllb)
+    COMMON=(--epochs 3 --batch_size 16 --lr 1e-4)
+    ARGS=(--model_id facebook/nllb-200-distilled-600M --nllb_src_lang quy_Latn --nllb_tgt_lang spa_Latn
+          "${COMBINED[@]}"); MULTI_TEST=1 ;;
   *)
-    echo "Set EXP to one of: es_en_control, maya_es_rerun, maya_es_src256, s3_cplm_only, s3_ccc_only, s3_combined" >&2
+    echo "Set EXP to one of: es_en_control, maya_es_rerun, maya_es_src256, s3_cplm_only, s3_ccc_only, s3_combined, s4_cpt, s4_tokext, s4_tokext_std, s4_tokext_cpt, s4_nllb" >&2
     exit 1 ;;
 esac
 
