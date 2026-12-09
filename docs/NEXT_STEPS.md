@@ -290,6 +290,100 @@ data), even though it doesn't include Yucatec Maya.
 
 ---
 
+## Step 3b — Model-side interventions (runs `s4_*`) ✅ done
+
+**Why.** Steps 2–3 ruled out data volume and truncation as the main levers. The
+remaining candidates are (i) the model's lack of exposure to Maya and (ii) the
+tokenizer itself. Five runs, all fine-tuned on the Step 3 combined data (22,318
+pairs) with the Baseline 2 recipe and tested on both test sets; compare against
+`s3_combined`. sol jobs 3510241, 3510247, 3510250, 3510252, 3510258 (1× A100).
+
+- `s4_cpt`: **continued pretraining** of mT5-small with its own span-corruption
+  objective on the Maya side of the training data (10 epochs; `scripts/pretrain_mt5_maya.py`),
+  then fine-tune. OPUS holds only ~2.6k lines of other monolingual Yucatec Maya (UI
+  strings), so this is in-domain pretraining on text the model also sees in
+  fine-tuning. It tests the objective, not additional text.
+- `s4_tokext_std` / `s4_tokext`: **mT5 vocabulary extended with Maya subwords**
+  learned from the training text only (`scripts/extend_mt5_vocab.py`; new rows
+  initialised as the mean of the old pieces they replace). `_std` uses default
+  SentencePiece settings; `s4_tokext` lets pieces span the **glottal stop**.
+- `s4_tokext_cpt`: glottal-aware vocabulary + continued pretraining + fine-tune.
+- `s4_nllb`: **NLLB-200-distilled-600M** fine-tuned instead of mT5 (lr 1e-4; Yucatec
+  Maya has no NLLB language code, so `quy_Latn` is a placeholder source tag).
+
+**Tokenizer finding (no training needed).** Maya writes the glottal stop with an
+apostrophe, as a letter. SentencePiece's default script splitting treats it as
+punctuation, so no learned piece can span it, and `ba'atelo'obo'` stays split as
+`▁ba ' atelo ' obo '`. Measured on dev text with the tokenizers used on sol
+(`results/tokenizer_extension_stats_s4_*.json`):
+
+| mT5 tokenizer | New pieces | Maya CPLM dev tok/word | Maya CCC dev | Spanish CPLM dev |
+|---|---|---|---|---|
+| original | 0 | 3.21 | 2.90 | 1.75 |
+| + Maya pieces (default) | 6,123 | 2.31 (−28%) | 2.29 (−21%) | 1.71 |
+| + Maya pieces spanning the glottal stop | 7,027 | **1.39 (−57%)** | **1.72 (−41%)** | 1.71 |
+
+**About half of Maya's over-fragmentation comes from tokenisers treating its
+glottal-stop letter as punctuation.** With glottal-aware pieces, Maya needs fewer
+tokens per word than English does under the original mT5 tokenizer (1.56), and
+Spanish is unaffected.
+
+**Translation results** (full-reference BLEU / ChrF; `results/mt5_prediction_analysis.json` → `step3`):
+
+| Run | CPLM test | CPLM unseen-in-train ChrF | CCC test (held-out topics) | Maya src truncated (CPLM) |
+|---|---|---|---|---|
+| `s3_combined` (reference) | 4.91 / 21.65 | 20.94 | 9.97 / 25.67 | 22.0% |
+| `s4_cpt` | 6.59 / 24.49 | 23.48 | 12.91 / 29.17 | 22.0% |
+| `s4_tokext_std` | 5.44 / 23.58 | 22.20 | 10.43 / 25.96 | 12.2% |
+| `s4_tokext` (glottal) | 3.20 / 19.90 | 18.65 | 5.25 / 20.54 | 3.8% |
+| `s4_tokext_cpt` | 5.64 / 24.62 | 22.84 | 11.33 / 27.17 | 3.8% |
+| **`s4_nllb`** | **25.55 / 46.58** | **46.87** | **24.50 / 40.63** | 16.8% |
+| *es→en control (Step 2, for scale)* | *27.33 / 48.47* | – | – | 4.2% |
+
+**1. NLLB-200 nearly closes the gap.** Fine-tuned on exactly the same data, NLLB
+reaches ChrF 46.6 on CPLM (46.9 on sentences unseen in training) and 40.6 on the
+held-out everyday topics. That's +25 and +15 ChrF over the best mT5-small setup, and
+within 2 ChrF of the Spanish→English control. Sanity checks: outputs are
+genuine translations, not copies (0.4% exact matches on Bible text; exact matches
+on legal text are concentrated in the CPLM sentences that also occur in training,
+26% vs 11% on unseen ones, and that leakage was equally available to every mT5
+run). Held-out-topic vocabulary such as *kool* "milpa" occurs in training (28
+lines), and NLLB uses it where every mT5 model outputs *escuela*. **What this
+doesn't separate:** NLLB differs from mT5-small in size (600M vs 300M parameters),
+in pretraining objective (supervised many-to-many translation, including
+Indigenous languages of the Americas, vs denoising), in tokenizer (2.77 vs 3.19
+Maya tokens/word), and in possible incidental Maya exposure in its mined training
+data. The cheapest disambiguating run is **mT5-base (580M)** with the same recipe:
+if it stays near mT5-small, size isn't the explanation.
+
+**2. Exposure helps mT5; it's the largest mT5 gain.** Continued pretraining on the
+Maya training text alone gives +2.8 ChrF on CPLM (+2.5 unseen) and +3.5 on CCC.
+Repeated identical CPLM-only runs vary by ≤0.15 ChrF, so this is well outside
+run-to-run noise (single seed).
+
+**3. Less fragmentation isn't automatically better.** The moderate extension
+(`_std`) helps on CPLM (+1.9 ChrF) but barely on CCC (+0.3). Part of its CPLM gain is
+likely reduced truncation (22% → 12%; Step 2's 256-token run gained +2.4 the same
+way). The glottal-aware extension, which fragments least, is the **worst** run
+(−1.8 CPLM, −5.1 CCC). Many frequent Maya words become single new tokens with
+averaged initial embeddings that ~22k sentence pairs can't train well. The model
+loses subword sharing across related forms and falls back on stock training
+phrases (e.g. *"Ellas no siembran plátano en su solar"* for a sentence about
+dawn); its outputs are also less varied (965 distinct outputs for 1,588 CCC test
+items vs 1,105 for `s3_combined`). Adding continued pretraining (`s4_tokext_cpt`)
+recovers most of this (CPLM 24.6, CCC 27.2) but doesn't beat pretraining alone.
+
+**What this means for the project's claim.** Over-fragmentation is real,
+measurable, and partly caused by a specific, fixable mismatch (the glottal stop).
+But reducing fragmentation alone, without the data to learn the new units, doesn't
+improve translation at this scale. The variables that moved quality most were
+**exposure to Maya** (+3 ChrF for mT5) and, by far, **starting from a model built for
+low-resource translation** (+15 to +25 ChrF). For the final report: present the
+glottal-stop finding as a tokenizer-design result, and NLLB as the strongest
+system, with the size/objective caveat until the mT5-base control is run.
+
+---
+
 ## Step 4 — Provenance housekeeping ✅ done (all five Baseline 2 logs now in `results/logs/`)
 
 **What.** Pull the remaining Slurm `.out` log off `sol` into `results/logs/`

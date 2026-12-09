@@ -34,3 +34,8 @@ into this directory under the name above, then commit it.
 | 3494672 | s3_cplm_only   | COMPLETED (valid): CPLM test ChrF 22.01, CCC test ChrF 12.52 (Trainer) |
 | 3494673 | s3_ccc_only    | COMPLETED (valid): CPLM test ChrF 8.28, CCC test ChrF 25.66 (Trainer) |
 | 3494674 | s3_combined    | COMPLETED (valid): CPLM test ChrF 22.42, CCC test ChrF 25.67 (Trainer) |
+| 3510241 | s4_cpt         | COMPLETED (valid): continued pretraining + fine-tune |
+| 3510247 | s4_tokext      | COMPLETED (valid): glottal-aware Maya vocabulary extension |
+| 3510250 | s4_tokext_std  | COMPLETED (valid): default Maya vocabulary extension |
+| 3510252 | s4_tokext_cpt  | COMPLETED (valid): glottal-aware extension + continued pretraining |
+| 3510258 | s4_nllb        | COMPLETED (valid): NLLB-200-distilled-600M fine-tune |

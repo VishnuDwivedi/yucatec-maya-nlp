@@ -39,6 +39,8 @@ cse576/
 │   ├── prepare_ccc_split.py       # context-held-out CCC split + combined CPLM+CCC set
 │   ├── analyze_mt5_predictions.py # sentence-level analysis of all mT5 runs
 │   ├── setup_sol_env.sh           # one-time venv on sol for the mT5 jobs
+│   ├── extend_mt5_vocab.py        # add Maya subword pieces to mT5's vocabulary (+ glottal-aware option)
+│   ├── pretrain_mt5_maya.py       # continued span-corruption pretraining on Maya text
 │   ├── submit_mt5_experiment.sbatch # Slurm: es->en control, Maya rerun, Maya src-len-256 ablation
 │   ├── prepare_glyph_classification.py # Phase 3 start: build glyph word_class dataset
 │   └── train_glyph_classifier.py  # Phase 3 start: ResNet18 transfer learning + 5-fold CV
@@ -264,6 +266,14 @@ error analysis, and next steps. Short version:
   model gets ChrF 12.5 on everyday phrases, a CCC-only model 7.9 on Bible/legal
   text. Best everyday score on unseen topics: ChrF 25.7 (combined). Details in
   `docs/NEXT_STEPS.md` (Step 3 results).
+
+- **Model-side interventions (Step 3b, runs `s4_*`):** done. **NLLB-200 (600M)**
+  fine-tuned on the same data reaches ChrF 46.6 (CPLM) / 40.6 (CCC held-out topics),
+  vs 24.5 / 29.2 for the best mT5-small setup and 48.5 for the es→en control.
+  Continued pretraining on Maya text gives mT5 +3 ChrF. **Tokenizer finding:** letting
+  subword pieces span the glottal-stop apostrophe cuts Maya fertility from 3.2 to 1.4
+  tokens/word, but that vocabulary *hurts* translation unless the new tokens are
+  pretrained (too little data to learn them). Details in `docs/NEXT_STEPS.md`.
 
 **Next steps and the reasoning behind their order:** see
 [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md).

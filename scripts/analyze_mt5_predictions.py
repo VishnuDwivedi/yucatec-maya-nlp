@@ -139,18 +139,21 @@ def main():
                 },
             }
 
-    # Step 3: each model (CPLM-only, CCC-only, combined) on both test sets; for the CPLM test
+    # Steps 3-4: each model on both test sets (Step 4 models all fine-tune on the combined data
+    # and compare against s3_combined); for the CPLM test
     # set also the subset whose source does not occur in CPLM train.
     with open(TRAIN_SRC["maya_es_rerun"], encoding="utf-8") as f:
         cplm_train = {l.strip() for l in f}
     step3 = {}
-    for model in ("s3_cplm_only", "s3_ccc_only", "s3_combined"):
+    for model in ("s3_cplm_only", "s3_ccc_only", "s3_combined",
+                  "s4_cpt", "s4_tokext_std", "s4_tokext", "s4_tokext_cpt", "s4_nllb"):
         for test in ("cplm", "ccc"):
             p = Path(f"results/mt5_{model}_{test}_test_predictions.tsv")
             if not p.exists():
                 continue
             rows = load(p)
             entry = corpus_scores(rows)
+            entry["src_truncated_frac"] = round(sum(r["src_truncated"] for r in rows) / len(rows), 3)
             if test == "cplm":
                 entry["unseen_in_cplm_train"] = corpus_scores(
                     [r for r in rows if r["source"] not in cplm_train])
