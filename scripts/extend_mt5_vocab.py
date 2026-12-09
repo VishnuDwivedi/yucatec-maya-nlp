@@ -91,7 +91,9 @@ def main():
     tok_out = Path(args.tok_out)
     tok_out.mkdir(parents=True, exist_ok=True)
     (tok_out / "spiece.model").write_bytes(ext_proto.SerializeToString())
-    for f in ("tokenizer_config.json", "special_tokens_map.json"):
+    # config.json tells AutoTokenizer this is an mT5 tokenizer (mT5's tokenizer_config.json has
+    # no tokenizer_class; without it, loading only worked when the dir name contained "mt5").
+    for f in ("tokenizer_config.json", "special_tokens_map.json", "config.json"):
         shutil.copy(hf_hub_download(BASE, f), tok_out / f)
     base_tok = AutoTokenizer.from_pretrained(BASE)
     ext_tok = AutoTokenizer.from_pretrained(str(tok_out))
