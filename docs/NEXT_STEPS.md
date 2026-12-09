@@ -64,7 +64,7 @@ committed mid-progress run exactly. Figure:
 
 ---
 
-## Step 2 — Spanish→English control experiment (next, GPU)
+## Step 2 — Spanish→English control experiment (prepared; awaiting `sol` runs)
 
 **What.** Fine-tune mT5-small on a Spanish→English parallel set with the
 *same* recipe as Baseline 2: 10,822 train / 1,352 dev / 1,354 test pairs,
@@ -103,9 +103,33 @@ from pretraining exposure. To get closer to fertility alone, add:
   cross-language confound. This needs no extra training run, only the saved
   predictions from the next run.
 
-**Cost.** One `sol` job (~same wall-clock as job 1639176) using
-`submit_mt5_baseline.sbatch` with the data paths and language fields made
-configurable.
+**Cost.** One `sol` job (~same wall-clock as job 1639176).
+
+**Status (prepared, not yet run).**
+- Control corpus built: `data/raw/es_en_control/` (`scripts/prepare_es_en_control.py`).
+  Building it showed CPLM is **not purely legal text**: ~59% of pairs are New
+  Testament verses (verse numbers kept on both sides, which a model can copy),
+  ~41% Mexican legal text. The control mirrors this per split: 6,394 / 778 / 802
+  Bible pairs from OPUS bible-uedin (NT), the rest from JRC-Acquis, length-matched
+  (mean Spanish length 26.3 vs CPLM 26.6 words; 61 of 13,528 pairs needed a
+  neighbouring length bin). The legal half is EU law, not the Mexican
+  constitution, so domains are register-matched rather than content-matched.
+- `finetune_mt5.py` is now configurable (data dir, language pair, max lengths)
+  and writes per-sentence test predictions. Defaults are unchanged.
+- `scripts/submit_mt5_experiment.sbatch` runs three jobs, one per experiment:
+  `es_en_control`, `maya_es_rerun` (Baseline 2 again, saving predictions and
+  checking it reproduces) and `maya_es_src256` (below).
+
+**A related finding while preparing this: truncation.** Baseline 2 truncates
+sources at 128 mT5 tokens. On the CPLM test set that cuts off **22.0% of Maya
+sources (298/1,354) but only 5.2% of the same sentences in Spanish (71/1,354)**.
+For roughly one Maya sentence in five, the model never sees the end of the
+sentence but is still scored against the full reference. That's a concrete way
+over-fragmentation lowers MT quality under a fixed context budget.
+`maya_es_src256` reruns Baseline 2 with a 256-token source limit and nothing
+else changed. The gain it gives is the share of the gap that comes from
+truncation alone. Whatever gap remains after it is the part the control and
+the within-Maya analysis have to explain.
 
 ---
 

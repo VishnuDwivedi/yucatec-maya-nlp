@@ -5,3 +5,7 @@ node_modules/
 package-lock.json
 data/raw/maya_corpus_epigraphic/maya_corpus.db
 data/raw/maya_sign_catalog/images/
+# Raw OPUS downloads (re-created by scripts/prepare_es_en_control.py)
+data/raw/es_en_control/_download/
+# mT5 training checkpoints (several GB each); metrics/predictions files are kept
+results/mt5_*/

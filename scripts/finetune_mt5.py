@@ -1,17 +1,25 @@
 """
-Phase 2 Baseline 2: fine-tune mT5-small on the CPLM Maya<->Spanish corpus for
-Maya -> Spanish translation, then report BLEU/ChrF on the held-out test split.
+Phase 2 Baseline 2: fine-tune mT5-small on a parallel corpus and report BLEU/ChrF on the
+held-out test split. Defaults reproduce the original Maya -> Spanish run on CPLM
+(job 1639176); the same script runs the Spanish -> English control (docs/NEXT_STEPS.md,
+Step 2) by pointing it at data/raw/es_en_control with different extensions/names.
+
+Besides aggregate test metrics, it writes one row per test sentence (source, reference,
+hypothesis, source token count, whether the source was truncated, sentence ChrF) so
+sentence-level quality can be related to tokenization fertility and truncation.
 
 Designed to run on a single GPU (ASU RC `sol` cluster, A100/L40/H100 partitions).
 mT5-small (not mT5-base) is used deliberately for speed/cost, per the proposal's
 own Phase 2 contingency ("GPU quota -> ASU RC cluster", scope to what fits).
 """
 import argparse
+import csv
 import json
 import os
 
 import evaluate
 import numpy as np
+import sacrebleu
 from datasets import Dataset
 from transformers import (
     AutoModelForSeq2SeqLM,
@@ -21,20 +29,16 @@ from transformers import (
     Seq2SeqTrainingArguments,
 )
 
-DATA_DIR = "data/raw/cplm_maya_spanish"
 MODEL_ID = "google/mt5-small"
-MAX_SRC_LEN = 128
-MAX_TGT_LEN = 128
-SRC_PREFIX = "translate Maya to Spanish: "
 
 
-def load_split(split):
-    with open(f"{DATA_DIR}/{split}.maya", encoding="utf-8") as f:
-        maya = [l.strip() for l in f if l.strip()]
-    with open(f"{DATA_DIR}/{split}.spanish", encoding="utf-8") as f:
-        spanish = [l.strip() for l in f if l.strip()]
-    assert len(maya) == len(spanish), f"{split}: maya/spanish line count mismatch"
-    return Dataset.from_dict({"maya": maya, "spanish": spanish})
+def load_split(data_dir, split, src_ext, tgt_ext):
+    with open(f"{data_dir}/{split}.{src_ext}", encoding="utf-8") as f:
+        src = [l.strip() for l in f if l.strip()]
+    with open(f"{data_dir}/{split}.{tgt_ext}", encoding="utf-8") as f:
+        tgt = [l.strip() for l in f if l.strip()]
+    assert len(src) == len(tgt), f"{split}: {src_ext}/{tgt_ext} line count mismatch"
+    return Dataset.from_dict({"src": src, "tgt": tgt})
 
 
 def main():
@@ -42,24 +46,41 @@ def main():
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--batch_size", type=int, default=16)
     ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--data_dir", default="data/raw/cplm_maya_spanish")
+    ap.add_argument("--src_ext", default="maya", help="File extension of the source side.")
+    ap.add_argument("--tgt_ext", default="spanish", help="File extension of the target side.")
+    ap.add_argument("--src_name", default="Maya", help="Source language name in the task prefix.")
+    ap.add_argument("--tgt_name", default="Spanish", help="Target language name in the task prefix.")
+    ap.add_argument("--max_src_len", type=int, default=128)
+    ap.add_argument("--max_tgt_len", type=int, default=128)
     ap.add_argument("--output_dir", default="results/mt5_maya_es")
+    ap.add_argument("--metrics_out", default="results/mt5_maya_es_test_metrics.json")
+    ap.add_argument("--predictions_out", default="results/mt5_maya_es_test_predictions.tsv")
     ap.add_argument("--max_train_samples", type=int, default=None,
-                     help="Cap train set size for a fast smoke-test run.")
+                    help="Cap train set size for a fast smoke-test run.")
+    ap.add_argument("--max_eval_samples", type=int, default=None,
+                    help="Cap dev/test set size for a fast smoke-test run.")
+    ap.add_argument("--no_bf16", action="store_true",
+                    help="Disable bf16 (local CPU smoke tests only; GPU runs use bf16).")
     args = ap.parse_args()
 
+    src_prefix = f"translate {args.src_name} to {args.tgt_name}: "
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
     model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_ID)
 
-    train_ds = load_split("train")
-    dev_ds = load_split("dev")
-    test_ds = load_split("test")
+    train_ds = load_split(args.data_dir, "train", args.src_ext, args.tgt_ext)
+    dev_ds = load_split(args.data_dir, "dev", args.src_ext, args.tgt_ext)
+    test_ds = load_split(args.data_dir, "test", args.src_ext, args.tgt_ext)
     if args.max_train_samples:
         train_ds = train_ds.select(range(min(args.max_train_samples, len(train_ds))))
+    if args.max_eval_samples:
+        dev_ds = dev_ds.select(range(min(args.max_eval_samples, len(dev_ds))))
+        test_ds = test_ds.select(range(min(args.max_eval_samples, len(test_ds))))
 
     def preprocess(batch):
-        inputs = [SRC_PREFIX + s for s in batch["maya"]]
-        model_inputs = tokenizer(inputs, max_length=MAX_SRC_LEN, truncation=True)
-        labels = tokenizer(text_target=batch["spanish"], max_length=MAX_TGT_LEN, truncation=True)
+        inputs = [src_prefix + s for s in batch["src"]]
+        model_inputs = tokenizer(inputs, max_length=args.max_src_len, truncation=True)
+        labels = tokenizer(text_target=batch["tgt"], max_length=args.max_tgt_len, truncation=True)
         model_inputs["labels"] = labels["input_ids"]
         return model_inputs
 
@@ -72,14 +93,16 @@ def main():
     bleu = evaluate.load("sacrebleu")
     chrf = evaluate.load("chrf")
 
+    def decode(ids):
+        ids = np.where(ids != -100, ids, tokenizer.pad_token_id)
+        return tokenizer.batch_decode(ids, skip_special_tokens=True)
+
     def compute_metrics(eval_preds):
         preds, labels = eval_preds
         if isinstance(preds, tuple):
             preds = preds[0]
-        preds = np.where(preds != -100, preds, tokenizer.pad_token_id)
-        decoded_preds = tokenizer.batch_decode(preds, skip_special_tokens=True)
-        labels = np.where(labels != -100, labels, tokenizer.pad_token_id)
-        decoded_labels = tokenizer.batch_decode(labels, skip_special_tokens=True)
+        decoded_preds = decode(preds)
+        decoded_labels = decode(labels)
         bleu_score = bleu.compute(predictions=decoded_preds, references=[[l] for l in decoded_labels])
         chrf_score = chrf.compute(predictions=decoded_preds, references=[[l] for l in decoded_labels])
         return {"bleu": bleu_score["score"], "chrf": chrf_score["score"]}
@@ -93,8 +116,8 @@ def main():
         per_device_eval_batch_size=args.batch_size,
         num_train_epochs=args.epochs,
         predict_with_generate=True,
-        generation_max_length=MAX_TGT_LEN,
-        bf16=True,
+        generation_max_length=args.max_tgt_len,
+        bf16=not args.no_bf16,
         logging_steps=50,
         save_total_limit=1,
         load_best_model_at_end=True,
@@ -114,11 +137,32 @@ def main():
 
     trainer.train()
 
-    test_metrics = trainer.evaluate(eval_dataset=test_tok, metric_key_prefix="test")
-    os.makedirs("results", exist_ok=True)
-    with open("results/mt5_maya_es_test_metrics.json", "w", encoding="utf-8") as f:
+    # predict() computes the same metrics as evaluate() and also returns the generations.
+    test_out = trainer.predict(test_tok, metric_key_prefix="test")
+    test_metrics = dict(test_out.metrics)
+    preds = test_out.predictions[0] if isinstance(test_out.predictions, tuple) else test_out.predictions
+    hyps = decode(preds)
+
+    src_lens = [len(tokenizer(src_prefix + s)["input_ids"]) for s in test_ds["src"]]
+    n_trunc = sum(n > args.max_src_len for n in src_lens)
+    test_metrics["test_src_truncated"] = n_trunc
+    test_metrics["test_src_truncated_frac"] = n_trunc / len(src_lens)
+    test_metrics["_config"] = {k: v for k, v in vars(args).items()}
+
+    os.makedirs(os.path.dirname(args.metrics_out) or ".", exist_ok=True)
+    with open(args.metrics_out, "w", encoding="utf-8") as f:
         json.dump(test_metrics, f, indent=2)
+
+    with open(args.predictions_out, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, delimiter="\t", quoting=csv.QUOTE_MINIMAL)
+        w.writerow(["idx", "source", "reference", "hypothesis",
+                    "src_tokens", "src_words", "src_truncated", "sent_chrf"])
+        for i, (s, r, h, n) in enumerate(zip(test_ds["src"], test_ds["tgt"], hyps, src_lens)):
+            w.writerow([i, s, r, h, n, len(s.split()), int(n > args.max_src_len),
+                        round(sacrebleu.sentence_chrf(h, [r]).score, 2)])
+
     print("Test metrics:", test_metrics)
+    print(f"Wrote {args.metrics_out} and {args.predictions_out}")
 
 
 if __name__ == "__main__":

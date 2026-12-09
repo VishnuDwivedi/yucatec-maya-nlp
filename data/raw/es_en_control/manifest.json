@@ -1,0 +1,31 @@
+{
+  "seed": 576,
+  "sources": {
+    "bible-uedin": "https://object.pouta.csc.fi/OPUS-bible-uedin/v1/moses/en-es.txt.zip",
+    "JRC-Acquis": "https://object.pouta.csc.fi/OPUS-JRC-Acquis/v3.0/moses/en-es.txt.zip"
+  },
+  "splits": {
+    "train": {
+      "n_pairs": 10822,
+      "n_bible": 6394,
+      "n_legal": 4428,
+      "cplm_n_bible": 6394,
+      "mean_spanish_words": 26.31
+    },
+    "dev": {
+      "n_pairs": 1352,
+      "n_bible": 778,
+      "n_legal": 574,
+      "cplm_n_bible": 778,
+      "mean_spanish_words": 27.26
+    },
+    "test": {
+      "n_pairs": 1354,
+      "n_bible": 802,
+      "n_legal": 552,
+      "cplm_n_bible": 802,
+      "mean_spanish_words": 26.27
+    }
+  },
+  "length_bin_fallbacks": 61
+}

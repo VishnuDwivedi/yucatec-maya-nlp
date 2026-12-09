@@ -22,6 +22,7 @@ cse576/
 │   ├── cplm_maya_spanish/         # Maya <-> Spanish parallel text (train/dev/test)
 │   ├── yua_es_ccc/                # YUA-ES-CCC Maya <-> Spanish phrase pairs
 │   ├── americasnlp2024_st2/       # AmericasNLP 2024 Shared Task 2 (Maya)
+│   ├── es_en_control/             # Spanish-English control, matched to CPLM (OPUS)
 │   ├── flores200/                 # FLORES-200 devtest: English, Hindi, Spanish
 │   ├── maya_sign_catalog/         # Classic Maya glyph sign catalog
 │   └── maya_corpus_epigraphic/    # Classic Maya hieroglyphic epigraphic DB (gzipped)
@@ -30,8 +31,10 @@ cse576/
 │   ├── tokenization_benchmark.py  # computes tokens/word under mBERT, mT5, XLM-R, NLLB-200
 │   ├── make_figures.py            # generates the bar chart + sample fragmentation table
 │   ├── orthography_normalizer.py  # glottal-stop / colonial-spelling / NFC normalization
-│   ├── finetune_mt5.py            # Baseline 2: mT5-small fine-tuning, Maya->Spanish
-│   ├── submit_mt5_baseline.sbatch # Slurm batch script for ASU RC `sol`
+│   ├── finetune_mt5.py            # Baseline 2: mT5-small fine-tuning (any pair; default Maya->Spanish)
+│   ├── submit_mt5_baseline.sbatch # Slurm batch script for ASU RC `sol` (Baseline 2, job 1639176)
+│   ├── prepare_es_en_control.py   # builds the Spanish->English control corpus
+│   ├── submit_mt5_experiment.sbatch # Slurm: es->en control, Maya rerun, Maya src-len-256 ablation
 │   ├── prepare_glyph_classification.py # Phase 3 start: build glyph word_class dataset
 │   └── train_glyph_classifier.py  # Phase 3 start: ResNet18 transfer learning + 5-fold CV
 └── results/
@@ -46,8 +49,15 @@ cse576/
 ## Datasets
 
 - **CPLM Maya–Spanish corpus** (`data/raw/cplm_maya_spanish/`): 10,822 train /
-  1,352 dev / 1,354 test sentence pairs, legal-register text, sourced from the
-  `RIKEN-DKO/iikim_translator` GitHub release of the CPLM corpus.
+  1,352 dev / 1,354 test sentence pairs, sourced from the
+  `RIKEN-DKO/iikim_translator` GitHub release of the CPLM corpus. Not purely
+  legal text: ~59% of pairs are New Testament verses (verse number kept at the
+  start of both sides), ~41% Mexican legal text (constitution etc.).
+- **Spanish–English control** (`data/raw/es_en_control/`): 10,822 / 1,352 /
+  1,354 pairs from OPUS bible-uedin (NT) + JRC-Acquis, matched to CPLM per
+  split in size, Bible/legal mix and Spanish sentence length. Built by
+  `scripts/prepare_es_en_control.py`; sources, licenses and caveats in
+  `data/raw/es_en_control/README.md`.
 - **YUA-ES-CCC** (`data/raw/yua_es_ccc/`): 14,332 Maya–Spanish phrase pairs,
   everyday register, 31 communicative contexts (market, school, family,
   weather, etc.). CC-BY-4.0, from `github.com/alemol/yua-es-ccc`
@@ -129,6 +139,21 @@ sbatch scripts/submit_mt5_baseline.sbatch
 
 Check status with `squeue -u $USER`; results land in
 `results/mt5_maya_es_test_metrics.json`.
+
+**Follow-up experiments** (control + ablations, same recipe; rationale in
+`docs/NEXT_STEPS.md`, Step 2) use `scripts/submit_mt5_experiment.sbatch`, one job
+per experiment. Each writes `results/mt5_<EXP>_test_metrics.json` and a
+per-sentence `results/mt5_<EXP>_test_predictions.tsv` (source, reference,
+hypothesis, source token count, truncation flag, sentence ChrF):
+
+```bash
+# (once, locally or on sol) build the Spanish->English control corpus — already committed
+python scripts/prepare_es_en_control.py
+
+sbatch --job-name=mt5-es-en-control  --export=ALL,EXP=es_en_control  scripts/submit_mt5_experiment.sbatch
+sbatch --job-name=mt5-maya-es-rerun  --export=ALL,EXP=maya_es_rerun  scripts/submit_mt5_experiment.sbatch
+sbatch --job-name=mt5-maya-es-src256 --export=ALL,EXP=maya_es_src256 scripts/submit_mt5_experiment.sbatch
+```
 
 **This has been run end-to-end on `sol` and produced real results:**
 test loss 2.35, **BLEU 4.28**, **ChrF 21.87** (mT5-small, 3 epochs, batch
