@@ -1,0 +1,289 @@
+{
+  "n_splits": 5,
+  "n_classes": 7,
+  "classes": [
+    "adjective",
+    "intransitive verb",
+    "noun",
+    "numeral",
+    "numeral classifier",
+    "positional root",
+    "transitive verb"
+  ],
+  "n_examples": 1079,
+  "model_accuracy_mean": 0.6394573643410852,
+  "model_accuracy_std": 0.018855056534742516,
+  "model_macro_f1_mean": 0.26635950410122156,
+  "model_macro_f1_std": 0.029732332634064523,
+  "baseline_accuracy_mean": 0.6682127476313522,
+  "baseline_accuracy_std": 0.001954300159300233,
+  "baseline_macro_f1_mean": 0.11444435748512169,
+  "baseline_macro_f1_std": 0.00020050326778661982,
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 863,
+      "n_test": 216,
+      "model_accuracy": 0.6620370370370371,
+      "model_macro_f1": 0.32177370948379347,
+      "baseline_accuracy": 0.6666666666666666,
+      "baseline_macro_f1": 0.1142857142857143,
+      "per_class": {
+        "adjective": {
+          "precision": 0.25,
+          "recall": 0.125,
+          "f1": 0.16666666666666666,
+          "support": 8
+        },
+        "intransitive verb": {
+          "precision": 0.2,
+          "recall": 0.15789473684210525,
+          "f1": 0.17647058823529413,
+          "support": 19
+        },
+        "noun": {
+          "precision": 0.7592592592592593,
+          "recall": 0.8541666666666666,
+          "f1": 0.803921568627451,
+          "support": 144
+        },
+        "numeral": {
+          "precision": 0.5625,
+          "recall": 0.5625,
+          "f1": 0.5625,
+          "support": 16
+        },
+        "numeral classifier": {
+          "precision": 0.25,
+          "recall": 0.16666666666666666,
+          "f1": 0.2,
+          "support": 6
+        },
+        "positional root": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "transitive verb": {
+          "precision": 0.4,
+          "recall": 0.3,
+          "f1": 0.34285714285714286,
+          "support": 20
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "n_train": 863,
+      "n_test": 216,
+      "model_accuracy": 0.6527777777777778,
+      "model_macro_f1": 0.2708878564976126,
+      "baseline_accuracy": 0.6712962962962963,
+      "baseline_macro_f1": 0.1147605856747131,
+      "per_class": {
+        "adjective": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        },
+        "intransitive verb": {
+          "precision": 0.25,
+          "recall": 0.10526315789473684,
+          "f1": 0.14814814814814814,
+          "support": 19
+        },
+        "noun": {
+          "precision": 0.7049180327868853,
+          "recall": 0.8896551724137931,
+          "f1": 0.7865853658536586,
+          "support": 145
+        },
+        "numeral": {
+          "precision": 0.6,
+          "recall": 0.4,
+          "f1": 0.48,
+          "support": 15
+        },
+        "numeral classifier": {
+          "precision": 0.4,
+          "recall": 0.2857142857142857,
+          "f1": 0.3333333333333333,
+          "support": 7
+        },
+        "positional root": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "transitive verb": {
+          "precision": 0.2857142857142857,
+          "recall": 0.1,
+          "f1": 0.14814814814814814,
+          "support": 20
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "n_train": 863,
+      "n_test": 216,
+      "model_accuracy": 0.6203703703703703,
+      "model_macro_f1": 0.2431542566092651,
+      "baseline_accuracy": 0.6666666666666666,
+      "baseline_macro_f1": 0.1142857142857143,
+      "per_class": {
+        "adjective": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "intransitive verb": {
+          "precision": 0.3157894736842105,
+          "recall": 0.3157894736842105,
+          "f1": 0.3157894736842105,
+          "support": 19
+        },
+        "noun": {
+          "precision": 0.7108433734939759,
+          "recall": 0.8194444444444444,
+          "f1": 0.7612903225806451,
+          "support": 144
+        },
+        "numeral": {
+          "precision": 0.35294117647058826,
+          "recall": 0.4,
+          "f1": 0.375,
+          "support": 15
+        },
+        "numeral classifier": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        },
+        "positional root": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "transitive verb": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25,
+          "support": 20
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "n_train": 863,
+      "n_test": 216,
+      "model_accuracy": 0.6481481481481481,
+      "model_macro_f1": 0.2555908289241623,
+      "baseline_accuracy": 0.6666666666666666,
+      "baseline_macro_f1": 0.1142857142857143,
+      "per_class": {
+        "adjective": {
+          "precision": 0.25,
+          "recall": 0.125,
+          "f1": 0.16666666666666666,
+          "support": 8
+        },
+        "intransitive verb": {
+          "precision": 0.2,
+          "recall": 0.05263157894736842,
+          "f1": 0.08333333333333333,
+          "support": 19
+        },
+        "noun": {
+          "precision": 0.7222222222222222,
+          "recall": 0.9027777777777778,
+          "f1": 0.8024691358024691,
+          "support": 144
+        },
+        "numeral": {
+          "precision": 0.4,
+          "recall": 0.26666666666666666,
+          "f1": 0.32,
+          "support": 15
+        },
+        "numeral classifier": {
+          "precision": 1.0,
+          "recall": 0.14285714285714285,
+          "f1": 0.25,
+          "support": 7
+        },
+        "positional root": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "transitive verb": {
+          "precision": 0.1875,
+          "recall": 0.15,
+          "f1": 0.16666666666666666,
+          "support": 20
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "n_train": 864,
+      "n_test": 215,
+      "model_accuracy": 0.6139534883720931,
+      "model_macro_f1": 0.24039086899127468,
+      "baseline_accuracy": 0.6697674418604651,
+      "baseline_macro_f1": 0.11460405889375248,
+      "per_class": {
+        "adjective": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "intransitive verb": {
+          "precision": 0.13793103448275862,
+          "recall": 0.21052631578947367,
+          "f1": 0.16666666666666666,
+          "support": 19
+        },
+        "noun": {
+          "precision": 0.7283950617283951,
+          "recall": 0.8194444444444444,
+          "f1": 0.7712418300653595,
+          "support": 144
+        },
+        "numeral": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4,
+          "support": 15
+        },
+        "numeral classifier": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        },
+        "positional root": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "transitive verb": {
+          "precision": 0.5555555555555556,
+          "recall": 0.25,
+          "f1": 0.3448275862068966,
+          "support": 20
+        }
+      }
+    }
+  ]
+}

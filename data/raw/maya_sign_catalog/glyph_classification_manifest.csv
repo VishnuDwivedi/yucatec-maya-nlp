@@ -1,0 +1,1080 @@
+codeid,image_path,word_class
+1,data/raw/maya_sign_catalog/images/1.png,numeral
+2,data/raw/maya_sign_catalog/images/2.png,numeral
+3,data/raw/maya_sign_catalog/images/3.png,numeral
+6,data/raw/maya_sign_catalog/images/6.png,numeral
+7,data/raw/maya_sign_catalog/images/7.png,numeral
+8,data/raw/maya_sign_catalog/images/8.png,numeral
+10,data/raw/maya_sign_catalog/images/10.png,numeral
+11,data/raw/maya_sign_catalog/images/11.png,numeral
+12,data/raw/maya_sign_catalog/images/12.png,numeral
+14,data/raw/maya_sign_catalog/images/14.png,noun
+15,data/raw/maya_sign_catalog/images/15.png,transitive verb
+16,data/raw/maya_sign_catalog/images/16.png,numeral
+17,data/raw/maya_sign_catalog/images/17.png,numeral
+18,data/raw/maya_sign_catalog/images/18.png,numeral
+19,data/raw/maya_sign_catalog/images/19.png,numeral
+20,data/raw/maya_sign_catalog/images/20.png,numeral
+21,data/raw/maya_sign_catalog/images/21.png,numeral
+22,data/raw/maya_sign_catalog/images/22.png,numeral
+23,data/raw/maya_sign_catalog/images/23.png,numeral
+24,data/raw/maya_sign_catalog/images/24.png,numeral
+25,data/raw/maya_sign_catalog/images/25.png,numeral
+26,data/raw/maya_sign_catalog/images/26.png,numeral
+27,data/raw/maya_sign_catalog/images/27.png,numeral
+31,data/raw/maya_sign_catalog/images/31.png,numeral
+32,data/raw/maya_sign_catalog/images/32.png,numeral
+33,data/raw/maya_sign_catalog/images/33.png,numeral
+48,data/raw/maya_sign_catalog/images/48.png,noun
+49,data/raw/maya_sign_catalog/images/49.png,noun
+51,data/raw/maya_sign_catalog/images/51.png,numeral
+56,data/raw/maya_sign_catalog/images/56.png,noun
+57,data/raw/maya_sign_catalog/images/57.png,noun
+58,data/raw/maya_sign_catalog/images/58.png,adjective
+59,data/raw/maya_sign_catalog/images/59.png,adjective
+60,data/raw/maya_sign_catalog/images/60.png,adjective
+61,data/raw/maya_sign_catalog/images/61.png,adjective
+70,data/raw/maya_sign_catalog/images/70.png,adjective
+71,data/raw/maya_sign_catalog/images/71.png,adjective
+72,data/raw/maya_sign_catalog/images/72.png,adjective
+79,data/raw/maya_sign_catalog/images/79.png,noun
+80,data/raw/maya_sign_catalog/images/80.png,noun
+81,data/raw/maya_sign_catalog/images/81.png,noun
+82,data/raw/maya_sign_catalog/images/82.png,transitive verb
+85,data/raw/maya_sign_catalog/images/85.png,noun
+86,data/raw/maya_sign_catalog/images/86.png,noun
+93,data/raw/maya_sign_catalog/images/93.png,noun
+94,data/raw/maya_sign_catalog/images/94.png,noun
+95,data/raw/maya_sign_catalog/images/95.png,adjective
+96,data/raw/maya_sign_catalog/images/96.png,adjective
+97,data/raw/maya_sign_catalog/images/97.png,adjective
+121,data/raw/maya_sign_catalog/images/121.png,numeral
+122,data/raw/maya_sign_catalog/images/122.png,numeral
+147,data/raw/maya_sign_catalog/images/147.png,adjective
+148,data/raw/maya_sign_catalog/images/148.png,noun
+149,data/raw/maya_sign_catalog/images/149.png,noun
+161,data/raw/maya_sign_catalog/images/161.png,noun
+166,data/raw/maya_sign_catalog/images/166.png,noun
+167,data/raw/maya_sign_catalog/images/167.png,noun
+175,data/raw/maya_sign_catalog/images/175.png,noun
+180,data/raw/maya_sign_catalog/images/180.png,intransitive verb
+181,data/raw/maya_sign_catalog/images/181.png,intransitive verb
+197,data/raw/maya_sign_catalog/images/197.png,noun
+198,data/raw/maya_sign_catalog/images/198.png,noun
+210,data/raw/maya_sign_catalog/images/210.png,numeral classifier
+211,data/raw/maya_sign_catalog/images/211.png,numeral classifier
+212,data/raw/maya_sign_catalog/images/212.png,numeral classifier
+213,data/raw/maya_sign_catalog/images/213.png,noun
+214,data/raw/maya_sign_catalog/images/214.png,noun
+215,data/raw/maya_sign_catalog/images/215.png,noun
+222,data/raw/maya_sign_catalog/images/222.png,transitive verb
+223,data/raw/maya_sign_catalog/images/223.png,transitive verb
+224,data/raw/maya_sign_catalog/images/224.png,transitive verb
+226,data/raw/maya_sign_catalog/images/226.png,noun
+242,data/raw/maya_sign_catalog/images/242.png,intransitive verb
+243,data/raw/maya_sign_catalog/images/243.png,intransitive verb
+247,data/raw/maya_sign_catalog/images/247.png,transitive verb
+249,data/raw/maya_sign_catalog/images/249.png,transitive verb
+251,data/raw/maya_sign_catalog/images/251.png,transitive verb
+254,data/raw/maya_sign_catalog/images/254.png,noun
+255,data/raw/maya_sign_catalog/images/255.png,noun
+273,data/raw/maya_sign_catalog/images/273.png,noun
+281,data/raw/maya_sign_catalog/images/281.png,numeral
+282,data/raw/maya_sign_catalog/images/282.png,numeral
+296,data/raw/maya_sign_catalog/images/296.png,adjective
+297,data/raw/maya_sign_catalog/images/297.png,adjective
+298,data/raw/maya_sign_catalog/images/298.png,adjective
+299,data/raw/maya_sign_catalog/images/299.png,adjective
+338,data/raw/maya_sign_catalog/images/338.png,noun
+339,data/raw/maya_sign_catalog/images/339.png,noun
+347,data/raw/maya_sign_catalog/images/347.png,noun
+353,data/raw/maya_sign_catalog/images/353.png,noun
+354,data/raw/maya_sign_catalog/images/354.png,noun
+355,data/raw/maya_sign_catalog/images/355.png,noun
+356,data/raw/maya_sign_catalog/images/356.png,noun
+358,data/raw/maya_sign_catalog/images/358.png,noun
+359,data/raw/maya_sign_catalog/images/359.png,noun
+362,data/raw/maya_sign_catalog/images/362.png,noun
+363,data/raw/maya_sign_catalog/images/363.png,noun
+367,data/raw/maya_sign_catalog/images/367.png,noun
+368,data/raw/maya_sign_catalog/images/368.png,noun
+371,data/raw/maya_sign_catalog/images/371.png,intransitive verb
+372,data/raw/maya_sign_catalog/images/372.png,noun
+373,data/raw/maya_sign_catalog/images/373.png,noun
+376,data/raw/maya_sign_catalog/images/376.png,adjective
+377,data/raw/maya_sign_catalog/images/377.png,noun
+378,data/raw/maya_sign_catalog/images/378.png,noun
+379,data/raw/maya_sign_catalog/images/379.png,noun
+381,data/raw/maya_sign_catalog/images/381.png,noun
+383,data/raw/maya_sign_catalog/images/383.png,noun
+388,data/raw/maya_sign_catalog/images/388.png,intransitive verb
+389,data/raw/maya_sign_catalog/images/389.png,intransitive verb
+391,data/raw/maya_sign_catalog/images/391.png,intransitive verb
+392,data/raw/maya_sign_catalog/images/392.png,intransitive verb
+393,data/raw/maya_sign_catalog/images/393.png,intransitive verb
+396,data/raw/maya_sign_catalog/images/396.png,noun
+397,data/raw/maya_sign_catalog/images/397.png,noun
+398,data/raw/maya_sign_catalog/images/398.png,noun
+400,data/raw/maya_sign_catalog/images/400.png,noun
+401,data/raw/maya_sign_catalog/images/401.png,transitive verb
+402,data/raw/maya_sign_catalog/images/402.png,transitive verb
+403,data/raw/maya_sign_catalog/images/403.png,noun
+405,data/raw/maya_sign_catalog/images/405.png,noun
+409,data/raw/maya_sign_catalog/images/409.png,noun
+410,data/raw/maya_sign_catalog/images/410.png,noun
+411,data/raw/maya_sign_catalog/images/411.png,transitive verb
+414,data/raw/maya_sign_catalog/images/414.png,intransitive verb
+415,data/raw/maya_sign_catalog/images/415.png,intransitive verb
+416,data/raw/maya_sign_catalog/images/416.png,intransitive verb
+417,data/raw/maya_sign_catalog/images/417.png,intransitive verb
+418,data/raw/maya_sign_catalog/images/418.png,noun
+419,data/raw/maya_sign_catalog/images/419.png,noun
+421,data/raw/maya_sign_catalog/images/421.png,noun
+422,data/raw/maya_sign_catalog/images/422.png,noun
+423,data/raw/maya_sign_catalog/images/423.png,noun
+424,data/raw/maya_sign_catalog/images/424.png,noun
+425,data/raw/maya_sign_catalog/images/425.png,noun
+426,data/raw/maya_sign_catalog/images/426.png,noun
+427,data/raw/maya_sign_catalog/images/427.png,noun
+428,data/raw/maya_sign_catalog/images/428.png,noun
+429,data/raw/maya_sign_catalog/images/429.png,noun
+435,data/raw/maya_sign_catalog/images/435.png,noun
+436,data/raw/maya_sign_catalog/images/436.png,noun
+437,data/raw/maya_sign_catalog/images/437.png,noun
+446,data/raw/maya_sign_catalog/images/446.png,noun
+447,data/raw/maya_sign_catalog/images/447.png,noun
+448,data/raw/maya_sign_catalog/images/448.png,noun
+452,data/raw/maya_sign_catalog/images/452.png,transitive verb
+453,data/raw/maya_sign_catalog/images/453.png,transitive verb
+454,data/raw/maya_sign_catalog/images/454.png,noun
+455,data/raw/maya_sign_catalog/images/455.png,noun
+456,data/raw/maya_sign_catalog/images/456.png,intransitive verb
+457,data/raw/maya_sign_catalog/images/457.png,intransitive verb
+458,data/raw/maya_sign_catalog/images/458.png,intransitive verb
+461,data/raw/maya_sign_catalog/images/461.png,noun
+462,data/raw/maya_sign_catalog/images/462.png,noun
+463,data/raw/maya_sign_catalog/images/463.png,noun
+464,data/raw/maya_sign_catalog/images/464.png,noun
+465,data/raw/maya_sign_catalog/images/465.png,noun
+466,data/raw/maya_sign_catalog/images/466.png,noun
+467,data/raw/maya_sign_catalog/images/467.png,noun
+468,data/raw/maya_sign_catalog/images/468.png,noun
+469,data/raw/maya_sign_catalog/images/469.png,noun
+470,data/raw/maya_sign_catalog/images/470.png,noun
+472,data/raw/maya_sign_catalog/images/472.png,noun
+473,data/raw/maya_sign_catalog/images/473.png,noun
+474,data/raw/maya_sign_catalog/images/474.png,noun
+475,data/raw/maya_sign_catalog/images/475.png,noun
+476,data/raw/maya_sign_catalog/images/476.png,noun
+477,data/raw/maya_sign_catalog/images/477.png,noun
+478,data/raw/maya_sign_catalog/images/478.png,noun
+479,data/raw/maya_sign_catalog/images/479.png,noun
+480,data/raw/maya_sign_catalog/images/480.png,noun
+491,data/raw/maya_sign_catalog/images/491.png,noun
+494,data/raw/maya_sign_catalog/images/494.png,noun
+495,data/raw/maya_sign_catalog/images/495.png,noun
+496,data/raw/maya_sign_catalog/images/496.png,noun
+497,data/raw/maya_sign_catalog/images/497.png,noun
+498,data/raw/maya_sign_catalog/images/498.png,noun
+499,data/raw/maya_sign_catalog/images/499.png,noun
+505,data/raw/maya_sign_catalog/images/505.png,noun
+506,data/raw/maya_sign_catalog/images/506.png,noun
+507,data/raw/maya_sign_catalog/images/507.png,noun
+508,data/raw/maya_sign_catalog/images/508.png,noun
+509,data/raw/maya_sign_catalog/images/509.png,noun
+510,data/raw/maya_sign_catalog/images/510.png,noun
+511,data/raw/maya_sign_catalog/images/511.png,noun
+513,data/raw/maya_sign_catalog/images/513.png,noun
+517,data/raw/maya_sign_catalog/images/517.png,noun
+518,data/raw/maya_sign_catalog/images/518.png,noun
+519,data/raw/maya_sign_catalog/images/519.png,noun
+520,data/raw/maya_sign_catalog/images/520.png,noun
+521,data/raw/maya_sign_catalog/images/521.png,noun
+522,data/raw/maya_sign_catalog/images/522.png,noun
+523,data/raw/maya_sign_catalog/images/523.png,noun
+524,data/raw/maya_sign_catalog/images/524.png,noun
+525,data/raw/maya_sign_catalog/images/525.png,noun
+528,data/raw/maya_sign_catalog/images/528.png,noun
+535,data/raw/maya_sign_catalog/images/535.png,noun
+536,data/raw/maya_sign_catalog/images/536.png,noun
+542,data/raw/maya_sign_catalog/images/542.png,noun
+543,data/raw/maya_sign_catalog/images/543.png,noun
+544,data/raw/maya_sign_catalog/images/544.png,noun
+559,data/raw/maya_sign_catalog/images/559.png,noun
+560,data/raw/maya_sign_catalog/images/560.png,noun
+561,data/raw/maya_sign_catalog/images/561.png,noun
+571,data/raw/maya_sign_catalog/images/571.png,noun
+572,data/raw/maya_sign_catalog/images/572.png,noun
+574,data/raw/maya_sign_catalog/images/574.png,intransitive verb
+575,data/raw/maya_sign_catalog/images/575.png,intransitive verb
+576,data/raw/maya_sign_catalog/images/576.png,noun
+577,data/raw/maya_sign_catalog/images/577.png,noun
+578,data/raw/maya_sign_catalog/images/578.png,noun
+579,data/raw/maya_sign_catalog/images/579.png,noun
+580,data/raw/maya_sign_catalog/images/580.png,noun
+581,data/raw/maya_sign_catalog/images/581.png,noun
+582,data/raw/maya_sign_catalog/images/582.png,noun
+583,data/raw/maya_sign_catalog/images/583.png,noun
+585,data/raw/maya_sign_catalog/images/585.png,intransitive verb
+586,data/raw/maya_sign_catalog/images/586.png,intransitive verb
+587,data/raw/maya_sign_catalog/images/587.png,noun
+588,data/raw/maya_sign_catalog/images/588.png,noun
+589,data/raw/maya_sign_catalog/images/589.png,noun
+590,data/raw/maya_sign_catalog/images/590.png,noun
+591,data/raw/maya_sign_catalog/images/591.png,noun
+593,data/raw/maya_sign_catalog/images/593.png,noun
+595,data/raw/maya_sign_catalog/images/595.png,noun
+597,data/raw/maya_sign_catalog/images/597.png,noun
+602,data/raw/maya_sign_catalog/images/602.png,noun
+603,data/raw/maya_sign_catalog/images/603.png,noun
+605,data/raw/maya_sign_catalog/images/605.png,noun
+606,data/raw/maya_sign_catalog/images/606.png,noun
+607,data/raw/maya_sign_catalog/images/607.png,noun
+608,data/raw/maya_sign_catalog/images/608.png,noun
+609,data/raw/maya_sign_catalog/images/609.png,noun
+610,data/raw/maya_sign_catalog/images/610.png,noun
+611,data/raw/maya_sign_catalog/images/611.png,noun
+614,data/raw/maya_sign_catalog/images/614.png,noun
+615,data/raw/maya_sign_catalog/images/615.png,noun
+616,data/raw/maya_sign_catalog/images/616.png,noun
+617,data/raw/maya_sign_catalog/images/617.png,adjective
+634,data/raw/maya_sign_catalog/images/634.png,noun
+636,data/raw/maya_sign_catalog/images/636.png,noun
+638,data/raw/maya_sign_catalog/images/638.png,noun
+640,data/raw/maya_sign_catalog/images/640.png,noun
+643,data/raw/maya_sign_catalog/images/643.png,noun
+649,data/raw/maya_sign_catalog/images/649.png,noun
+650,data/raw/maya_sign_catalog/images/650.png,noun
+651,data/raw/maya_sign_catalog/images/651.png,noun
+654,data/raw/maya_sign_catalog/images/654.png,noun
+655,data/raw/maya_sign_catalog/images/655.png,noun
+657,data/raw/maya_sign_catalog/images/657.png,intransitive verb
+658,data/raw/maya_sign_catalog/images/658.png,intransitive verb
+659,data/raw/maya_sign_catalog/images/659.png,intransitive verb
+660,data/raw/maya_sign_catalog/images/660.png,noun
+661,data/raw/maya_sign_catalog/images/661.png,noun
+662,data/raw/maya_sign_catalog/images/662.png,noun
+669,data/raw/maya_sign_catalog/images/669.png,transitive verb
+676,data/raw/maya_sign_catalog/images/676.png,transitive verb
+679,data/raw/maya_sign_catalog/images/679.png,positional root
+680,data/raw/maya_sign_catalog/images/680.png,positional root
+681,data/raw/maya_sign_catalog/images/681.png,positional root
+682,data/raw/maya_sign_catalog/images/682.png,positional root
+684,data/raw/maya_sign_catalog/images/684.png,transitive verb
+702,data/raw/maya_sign_catalog/images/702.png,noun
+703,data/raw/maya_sign_catalog/images/703.png,noun
+704,data/raw/maya_sign_catalog/images/704.png,noun
+705,data/raw/maya_sign_catalog/images/705.png,noun
+707,data/raw/maya_sign_catalog/images/707.png,noun
+708,data/raw/maya_sign_catalog/images/708.png,transitive verb
+709,data/raw/maya_sign_catalog/images/709.png,noun
+711,data/raw/maya_sign_catalog/images/711.png,noun
+712,data/raw/maya_sign_catalog/images/712.png,noun
+717,data/raw/maya_sign_catalog/images/717.png,noun
+719,data/raw/maya_sign_catalog/images/719.png,noun
+724,data/raw/maya_sign_catalog/images/724.png,noun
+726,data/raw/maya_sign_catalog/images/726.png,noun
+728,data/raw/maya_sign_catalog/images/728.png,noun
+729,data/raw/maya_sign_catalog/images/729.png,noun
+731,data/raw/maya_sign_catalog/images/731.png,noun
+733,data/raw/maya_sign_catalog/images/733.png,noun
+746,data/raw/maya_sign_catalog/images/746.png,noun
+747,data/raw/maya_sign_catalog/images/747.png,noun
+748,data/raw/maya_sign_catalog/images/748.png,noun
+750,data/raw/maya_sign_catalog/images/750.png,noun
+751,data/raw/maya_sign_catalog/images/751.png,noun
+752,data/raw/maya_sign_catalog/images/752.png,noun
+753,data/raw/maya_sign_catalog/images/753.png,noun
+756,data/raw/maya_sign_catalog/images/756.png,noun
+757,data/raw/maya_sign_catalog/images/757.png,noun
+758,data/raw/maya_sign_catalog/images/758.png,noun
+764,data/raw/maya_sign_catalog/images/764.png,noun
+765,data/raw/maya_sign_catalog/images/765.png,noun
+766,data/raw/maya_sign_catalog/images/766.png,noun
+770,data/raw/maya_sign_catalog/images/770.png,transitive verb
+774,data/raw/maya_sign_catalog/images/774.png,noun
+775,data/raw/maya_sign_catalog/images/775.png,noun
+776,data/raw/maya_sign_catalog/images/776.png,noun
+780,data/raw/maya_sign_catalog/images/780.png,noun
+781,data/raw/maya_sign_catalog/images/781.png,noun
+789,data/raw/maya_sign_catalog/images/789.png,noun
+791,data/raw/maya_sign_catalog/images/791.png,noun
+795,data/raw/maya_sign_catalog/images/795.png,noun
+796,data/raw/maya_sign_catalog/images/796.png,noun
+799,data/raw/maya_sign_catalog/images/799.png,transitive verb
+800,data/raw/maya_sign_catalog/images/800.png,transitive verb
+801,data/raw/maya_sign_catalog/images/801.png,transitive verb
+805,data/raw/maya_sign_catalog/images/805.png,noun
+806,data/raw/maya_sign_catalog/images/806.png,noun
+807,data/raw/maya_sign_catalog/images/807.png,noun
+808,data/raw/maya_sign_catalog/images/808.png,noun
+817,data/raw/maya_sign_catalog/images/817.png,noun
+818,data/raw/maya_sign_catalog/images/818.png,noun
+828,data/raw/maya_sign_catalog/images/828.png,noun
+829,data/raw/maya_sign_catalog/images/829.png,noun
+831,data/raw/maya_sign_catalog/images/831.png,noun
+832,data/raw/maya_sign_catalog/images/832.png,noun
+839,data/raw/maya_sign_catalog/images/839.png,transitive verb
+840,data/raw/maya_sign_catalog/images/840.png,transitive verb
+842,data/raw/maya_sign_catalog/images/842.png,noun
+843,data/raw/maya_sign_catalog/images/843.png,noun
+845,data/raw/maya_sign_catalog/images/845.png,noun
+846,data/raw/maya_sign_catalog/images/846.png,noun
+847,data/raw/maya_sign_catalog/images/847.png,noun
+862,data/raw/maya_sign_catalog/images/862.png,noun
+863,data/raw/maya_sign_catalog/images/863.png,noun
+864,data/raw/maya_sign_catalog/images/864.png,noun
+865,data/raw/maya_sign_catalog/images/865.png,noun
+866,data/raw/maya_sign_catalog/images/866.png,noun
+867,data/raw/maya_sign_catalog/images/867.png,noun
+868,data/raw/maya_sign_catalog/images/868.png,noun
+869,data/raw/maya_sign_catalog/images/869.png,noun
+870,data/raw/maya_sign_catalog/images/870.png,noun
+871,data/raw/maya_sign_catalog/images/871.png,noun
+872,data/raw/maya_sign_catalog/images/872.png,noun
+873,data/raw/maya_sign_catalog/images/873.png,noun
+874,data/raw/maya_sign_catalog/images/874.png,noun
+875,data/raw/maya_sign_catalog/images/875.png,noun
+876,data/raw/maya_sign_catalog/images/876.png,noun
+881,data/raw/maya_sign_catalog/images/881.png,adjective
+882,data/raw/maya_sign_catalog/images/882.png,noun
+884,data/raw/maya_sign_catalog/images/884.png,noun
+886,data/raw/maya_sign_catalog/images/886.png,noun
+888,data/raw/maya_sign_catalog/images/888.png,positional root
+899,data/raw/maya_sign_catalog/images/899.png,noun
+903,data/raw/maya_sign_catalog/images/903.png,noun
+904,data/raw/maya_sign_catalog/images/904.png,noun
+905,data/raw/maya_sign_catalog/images/905.png,intransitive verb
+906,data/raw/maya_sign_catalog/images/906.png,intransitive verb
+910,data/raw/maya_sign_catalog/images/910.png,noun
+913,data/raw/maya_sign_catalog/images/913.png,intransitive verb
+914,data/raw/maya_sign_catalog/images/914.png,intransitive verb
+915,data/raw/maya_sign_catalog/images/915.png,noun
+916,data/raw/maya_sign_catalog/images/916.png,noun
+917,data/raw/maya_sign_catalog/images/917.png,noun
+918,data/raw/maya_sign_catalog/images/918.png,noun
+921,data/raw/maya_sign_catalog/images/921.png,positional root
+922,data/raw/maya_sign_catalog/images/922.png,positional root
+923,data/raw/maya_sign_catalog/images/923.png,positional root
+924,data/raw/maya_sign_catalog/images/924.png,transitive verb
+925,data/raw/maya_sign_catalog/images/925.png,positional root
+929,data/raw/maya_sign_catalog/images/929.png,transitive verb
+930,data/raw/maya_sign_catalog/images/930.png,transitive verb
+931,data/raw/maya_sign_catalog/images/931.png,transitive verb
+932,data/raw/maya_sign_catalog/images/932.png,noun
+933,data/raw/maya_sign_catalog/images/933.png,noun
+934,data/raw/maya_sign_catalog/images/934.png,noun
+935,data/raw/maya_sign_catalog/images/935.png,noun
+936,data/raw/maya_sign_catalog/images/936.png,noun
+937,data/raw/maya_sign_catalog/images/937.png,noun
+938,data/raw/maya_sign_catalog/images/938.png,transitive verb
+939,data/raw/maya_sign_catalog/images/939.png,transitive verb
+940,data/raw/maya_sign_catalog/images/940.png,transitive verb
+941,data/raw/maya_sign_catalog/images/941.png,transitive verb
+951,data/raw/maya_sign_catalog/images/951.png,intransitive verb
+952,data/raw/maya_sign_catalog/images/952.png,intransitive verb
+955,data/raw/maya_sign_catalog/images/955.png,intransitive verb
+959,data/raw/maya_sign_catalog/images/959.png,numeral
+960,data/raw/maya_sign_catalog/images/960.png,numeral
+963,data/raw/maya_sign_catalog/images/963.png,numeral
+964,data/raw/maya_sign_catalog/images/964.png,numeral
+966,data/raw/maya_sign_catalog/images/966.png,adjective
+967,data/raw/maya_sign_catalog/images/967.png,transitive verb
+968,data/raw/maya_sign_catalog/images/968.png,transitive verb
+969,data/raw/maya_sign_catalog/images/969.png,transitive verb
+970,data/raw/maya_sign_catalog/images/970.png,transitive verb
+974,data/raw/maya_sign_catalog/images/974.png,numeral classifier
+975,data/raw/maya_sign_catalog/images/975.png,noun
+978,data/raw/maya_sign_catalog/images/978.png,noun
+980,data/raw/maya_sign_catalog/images/980.png,noun
+983,data/raw/maya_sign_catalog/images/983.png,intransitive verb
+984,data/raw/maya_sign_catalog/images/984.png,intransitive verb
+985,data/raw/maya_sign_catalog/images/985.png,intransitive verb
+986,data/raw/maya_sign_catalog/images/986.png,intransitive verb
+987,data/raw/maya_sign_catalog/images/987.png,transitive verb
+988,data/raw/maya_sign_catalog/images/988.png,transitive verb
+989,data/raw/maya_sign_catalog/images/989.png,transitive verb
+990,data/raw/maya_sign_catalog/images/990.png,transitive verb
+992,data/raw/maya_sign_catalog/images/992.png,transitive verb
+993,data/raw/maya_sign_catalog/images/993.png,transitive verb
+994,data/raw/maya_sign_catalog/images/994.png,transitive verb
+997,data/raw/maya_sign_catalog/images/997.png,transitive verb
+998,data/raw/maya_sign_catalog/images/998.png,numeral classifier
+999,data/raw/maya_sign_catalog/images/999.png,numeral classifier
+1000,data/raw/maya_sign_catalog/images/1000.png,transitive verb
+1001,data/raw/maya_sign_catalog/images/1001.png,transitive verb
+1005,data/raw/maya_sign_catalog/images/1005.png,intransitive verb
+1009,data/raw/maya_sign_catalog/images/1009.png,noun
+1010,data/raw/maya_sign_catalog/images/1010.png,noun
+1011,data/raw/maya_sign_catalog/images/1011.png,noun
+1012,data/raw/maya_sign_catalog/images/1012.png,noun
+1013,data/raw/maya_sign_catalog/images/1013.png,noun
+1019,data/raw/maya_sign_catalog/images/1019.png,intransitive verb
+1020,data/raw/maya_sign_catalog/images/1020.png,intransitive verb
+1021,data/raw/maya_sign_catalog/images/1021.png,intransitive verb
+1022,data/raw/maya_sign_catalog/images/1022.png,intransitive verb
+1031,data/raw/maya_sign_catalog/images/1031.png,transitive verb
+1032,data/raw/maya_sign_catalog/images/1032.png,transitive verb
+1033,data/raw/maya_sign_catalog/images/1033.png,transitive verb
+1036,data/raw/maya_sign_catalog/images/1036.png,transitive verb
+1037,data/raw/maya_sign_catalog/images/1037.png,transitive verb
+1038,data/raw/maya_sign_catalog/images/1038.png,transitive verb
+1039,data/raw/maya_sign_catalog/images/1039.png,transitive verb
+1051,data/raw/maya_sign_catalog/images/1051.png,transitive verb
+1055,data/raw/maya_sign_catalog/images/1055.png,noun
+1056,data/raw/maya_sign_catalog/images/1056.png,noun
+1057,data/raw/maya_sign_catalog/images/1057.png,noun
+1058,data/raw/maya_sign_catalog/images/1058.png,noun
+1059,data/raw/maya_sign_catalog/images/1059.png,noun
+1060,data/raw/maya_sign_catalog/images/1060.png,noun
+1061,data/raw/maya_sign_catalog/images/1061.png,intransitive verb
+1062,data/raw/maya_sign_catalog/images/1062.png,intransitive verb
+1063,data/raw/maya_sign_catalog/images/1063.png,intransitive verb
+1065,data/raw/maya_sign_catalog/images/1065.png,numeral
+1066,data/raw/maya_sign_catalog/images/1066.png,numeral
+1067,data/raw/maya_sign_catalog/images/1067.png,noun
+1068,data/raw/maya_sign_catalog/images/1068.png,noun
+1069,data/raw/maya_sign_catalog/images/1069.png,noun
+1070,data/raw/maya_sign_catalog/images/1070.png,noun
+1077,data/raw/maya_sign_catalog/images/1077.png,noun
+1078,data/raw/maya_sign_catalog/images/1078.png,noun
+1079,data/raw/maya_sign_catalog/images/1079.png,noun
+1080,data/raw/maya_sign_catalog/images/1080.png,noun
+1081,data/raw/maya_sign_catalog/images/1081.png,noun
+1084,data/raw/maya_sign_catalog/images/1084.png,noun
+1085,data/raw/maya_sign_catalog/images/1085.png,noun
+1088,data/raw/maya_sign_catalog/images/1088.png,noun
+1091,data/raw/maya_sign_catalog/images/1091.png,intransitive verb
+1100,data/raw/maya_sign_catalog/images/1100.png,noun
+1102,data/raw/maya_sign_catalog/images/1102.png,noun
+1103,data/raw/maya_sign_catalog/images/1103.png,noun
+1104,data/raw/maya_sign_catalog/images/1104.png,noun
+1105,data/raw/maya_sign_catalog/images/1105.png,noun
+1106,data/raw/maya_sign_catalog/images/1106.png,noun
+1110,data/raw/maya_sign_catalog/images/1110.png,noun
+1111,data/raw/maya_sign_catalog/images/1111.png,noun
+1114,data/raw/maya_sign_catalog/images/1114.png,noun
+1115,data/raw/maya_sign_catalog/images/1115.png,noun
+1116,data/raw/maya_sign_catalog/images/1116.png,noun
+1117,data/raw/maya_sign_catalog/images/1117.png,noun
+1133,data/raw/maya_sign_catalog/images/1133.png,noun
+1134,data/raw/maya_sign_catalog/images/1134.png,numeral
+1135,data/raw/maya_sign_catalog/images/1135.png,numeral
+1143,data/raw/maya_sign_catalog/images/1143.png,noun
+1153,data/raw/maya_sign_catalog/images/1153.png,noun
+1154,data/raw/maya_sign_catalog/images/1154.png,noun
+1155,data/raw/maya_sign_catalog/images/1155.png,noun
+1156,data/raw/maya_sign_catalog/images/1156.png,noun
+1157,data/raw/maya_sign_catalog/images/1157.png,noun
+1158,data/raw/maya_sign_catalog/images/1158.png,noun
+1159,data/raw/maya_sign_catalog/images/1159.png,noun
+1160,data/raw/maya_sign_catalog/images/1160.png,noun
+1165,data/raw/maya_sign_catalog/images/1165.png,intransitive verb
+1169,data/raw/maya_sign_catalog/images/1169.png,noun
+1172,data/raw/maya_sign_catalog/images/1172.png,noun
+1173,data/raw/maya_sign_catalog/images/1173.png,noun
+1174,data/raw/maya_sign_catalog/images/1174.png,noun
+1175,data/raw/maya_sign_catalog/images/1175.png,noun
+1177,data/raw/maya_sign_catalog/images/1177.png,adjective
+1179,data/raw/maya_sign_catalog/images/1179.png,adjective
+1181,data/raw/maya_sign_catalog/images/1181.png,noun
+1182,data/raw/maya_sign_catalog/images/1182.png,noun
+1183,data/raw/maya_sign_catalog/images/1183.png,numeral
+1184,data/raw/maya_sign_catalog/images/1184.png,numeral
+1187,data/raw/maya_sign_catalog/images/1187.png,numeral
+1188,data/raw/maya_sign_catalog/images/1188.png,numeral
+1189,data/raw/maya_sign_catalog/images/1189.png,adjective
+1190,data/raw/maya_sign_catalog/images/1190.png,adjective
+1191,data/raw/maya_sign_catalog/images/1191.png,adjective
+1192,data/raw/maya_sign_catalog/images/1192.png,adjective
+1193,data/raw/maya_sign_catalog/images/1193.png,numeral
+1194,data/raw/maya_sign_catalog/images/1194.png,numeral
+1196,data/raw/maya_sign_catalog/images/1196.png,noun
+1197,data/raw/maya_sign_catalog/images/1197.png,noun
+1198,data/raw/maya_sign_catalog/images/1198.png,noun
+1199,data/raw/maya_sign_catalog/images/1199.png,noun
+1200,data/raw/maya_sign_catalog/images/1200.png,noun
+1201,data/raw/maya_sign_catalog/images/1201.png,noun
+1202,data/raw/maya_sign_catalog/images/1202.png,noun
+1205,data/raw/maya_sign_catalog/images/1205.png,noun
+1206,data/raw/maya_sign_catalog/images/1206.png,numeral
+1209,data/raw/maya_sign_catalog/images/1209.png,noun
+1210,data/raw/maya_sign_catalog/images/1210.png,noun
+1211,data/raw/maya_sign_catalog/images/1211.png,noun
+1214,data/raw/maya_sign_catalog/images/1214.png,numeral
+1215,data/raw/maya_sign_catalog/images/1215.png,numeral
+1216,data/raw/maya_sign_catalog/images/1216.png,numeral
+1217,data/raw/maya_sign_catalog/images/1217.png,noun
+1218,data/raw/maya_sign_catalog/images/1218.png,noun
+1219,data/raw/maya_sign_catalog/images/1219.png,transitive verb
+1225,data/raw/maya_sign_catalog/images/1225.png,intransitive verb
+1226,data/raw/maya_sign_catalog/images/1226.png,noun
+1227,data/raw/maya_sign_catalog/images/1227.png,noun
+1231,data/raw/maya_sign_catalog/images/1231.png,noun
+1232,data/raw/maya_sign_catalog/images/1232.png,noun
+1233,data/raw/maya_sign_catalog/images/1233.png,noun
+1240,data/raw/maya_sign_catalog/images/1240.png,transitive verb
+1241,data/raw/maya_sign_catalog/images/1241.png,transitive verb
+1244,data/raw/maya_sign_catalog/images/1244.png,numeral
+1246,data/raw/maya_sign_catalog/images/1246.png,noun
+1261,data/raw/maya_sign_catalog/images/1261.png,noun
+1262,data/raw/maya_sign_catalog/images/1262.png,noun
+1263,data/raw/maya_sign_catalog/images/1263.png,numeral
+1264,data/raw/maya_sign_catalog/images/1264.png,noun
+1265,data/raw/maya_sign_catalog/images/1265.png,noun
+1266,data/raw/maya_sign_catalog/images/1266.png,noun
+1277,data/raw/maya_sign_catalog/images/1277.png,intransitive verb
+1278,data/raw/maya_sign_catalog/images/1278.png,intransitive verb
+1303,data/raw/maya_sign_catalog/images/1303.png,noun
+1304,data/raw/maya_sign_catalog/images/1304.png,noun
+1305,data/raw/maya_sign_catalog/images/1305.png,noun
+1306,data/raw/maya_sign_catalog/images/1306.png,noun
+1307,data/raw/maya_sign_catalog/images/1307.png,noun
+1308,data/raw/maya_sign_catalog/images/1308.png,transitive verb
+1309,data/raw/maya_sign_catalog/images/1309.png,transitive verb
+1310,data/raw/maya_sign_catalog/images/1310.png,transitive verb
+1316,data/raw/maya_sign_catalog/images/1316.png,noun
+1317,data/raw/maya_sign_catalog/images/1317.png,noun
+1318,data/raw/maya_sign_catalog/images/1318.png,noun
+1321,data/raw/maya_sign_catalog/images/1321.png,intransitive verb
+1322,data/raw/maya_sign_catalog/images/1322.png,intransitive verb
+1323,data/raw/maya_sign_catalog/images/1323.png,intransitive verb
+1324,data/raw/maya_sign_catalog/images/1324.png,intransitive verb
+1325,data/raw/maya_sign_catalog/images/1325.png,intransitive verb
+1329,data/raw/maya_sign_catalog/images/1329.png,noun
+1330,data/raw/maya_sign_catalog/images/1330.png,noun
+1331,data/raw/maya_sign_catalog/images/1331.png,noun
+1339,data/raw/maya_sign_catalog/images/1339.png,numeral
+1340,data/raw/maya_sign_catalog/images/1340.png,numeral
+1341,data/raw/maya_sign_catalog/images/1341.png,numeral
+1342,data/raw/maya_sign_catalog/images/1342.png,adjective
+1351,data/raw/maya_sign_catalog/images/1351.png,noun
+1352,data/raw/maya_sign_catalog/images/1352.png,noun
+1353,data/raw/maya_sign_catalog/images/1353.png,noun
+1354,data/raw/maya_sign_catalog/images/1354.png,noun
+1357,data/raw/maya_sign_catalog/images/1357.png,noun
+1360,data/raw/maya_sign_catalog/images/1360.png,noun
+1361,data/raw/maya_sign_catalog/images/1361.png,noun
+1362,data/raw/maya_sign_catalog/images/1362.png,noun
+1363,data/raw/maya_sign_catalog/images/1363.png,noun
+1364,data/raw/maya_sign_catalog/images/1364.png,noun
+1365,data/raw/maya_sign_catalog/images/1365.png,noun
+1367,data/raw/maya_sign_catalog/images/1367.png,noun
+1368,data/raw/maya_sign_catalog/images/1368.png,noun
+1371,data/raw/maya_sign_catalog/images/1371.png,intransitive verb
+1372,data/raw/maya_sign_catalog/images/1372.png,intransitive verb
+1373,data/raw/maya_sign_catalog/images/1373.png,intransitive verb
+1375,data/raw/maya_sign_catalog/images/1375.png,numeral
+1376,data/raw/maya_sign_catalog/images/1376.png,numeral
+1377,data/raw/maya_sign_catalog/images/1377.png,numeral
+1378,data/raw/maya_sign_catalog/images/1378.png,numeral
+1379,data/raw/maya_sign_catalog/images/1379.png,noun
+1380,data/raw/maya_sign_catalog/images/1380.png,noun
+1381,data/raw/maya_sign_catalog/images/1381.png,noun
+1384,data/raw/maya_sign_catalog/images/1384.png,noun
+1385,data/raw/maya_sign_catalog/images/1385.png,noun
+1386,data/raw/maya_sign_catalog/images/1386.png,noun
+1387,data/raw/maya_sign_catalog/images/1387.png,noun
+1393,data/raw/maya_sign_catalog/images/1393.png,noun
+1399,data/raw/maya_sign_catalog/images/1399.png,transitive verb
+1400,data/raw/maya_sign_catalog/images/1400.png,transitive verb
+1401,data/raw/maya_sign_catalog/images/1401.png,noun
+1402,data/raw/maya_sign_catalog/images/1402.png,noun
+1403,data/raw/maya_sign_catalog/images/1403.png,noun
+1407,data/raw/maya_sign_catalog/images/1407.png,noun
+1408,data/raw/maya_sign_catalog/images/1408.png,noun
+1412,data/raw/maya_sign_catalog/images/1412.png,noun
+1415,data/raw/maya_sign_catalog/images/1415.png,adjective
+1417,data/raw/maya_sign_catalog/images/1417.png,transitive verb
+1418,data/raw/maya_sign_catalog/images/1418.png,transitive verb
+1423,data/raw/maya_sign_catalog/images/1423.png,transitive verb
+1424,data/raw/maya_sign_catalog/images/1424.png,transitive verb
+1430,data/raw/maya_sign_catalog/images/1430.png,intransitive verb
+1431,data/raw/maya_sign_catalog/images/1431.png,intransitive verb
+1432,data/raw/maya_sign_catalog/images/1432.png,intransitive verb
+1433,data/raw/maya_sign_catalog/images/1433.png,intransitive verb
+1434,data/raw/maya_sign_catalog/images/1434.png,intransitive verb
+1435,data/raw/maya_sign_catalog/images/1435.png,intransitive verb
+1436,data/raw/maya_sign_catalog/images/1436.png,intransitive verb
+1440,data/raw/maya_sign_catalog/images/1440.png,intransitive verb
+1444,data/raw/maya_sign_catalog/images/1444.png,adjective
+1446,data/raw/maya_sign_catalog/images/1446.png,intransitive verb
+1447,data/raw/maya_sign_catalog/images/1447.png,noun
+1448,data/raw/maya_sign_catalog/images/1448.png,noun
+1449,data/raw/maya_sign_catalog/images/1449.png,noun
+1450,data/raw/maya_sign_catalog/images/1450.png,noun
+1451,data/raw/maya_sign_catalog/images/1451.png,noun
+1452,data/raw/maya_sign_catalog/images/1452.png,noun
+1453,data/raw/maya_sign_catalog/images/1453.png,noun
+1454,data/raw/maya_sign_catalog/images/1454.png,noun
+1455,data/raw/maya_sign_catalog/images/1455.png,noun
+1456,data/raw/maya_sign_catalog/images/1456.png,noun
+1457,data/raw/maya_sign_catalog/images/1457.png,noun
+1464,data/raw/maya_sign_catalog/images/1464.png,noun
+1465,data/raw/maya_sign_catalog/images/1465.png,intransitive verb
+1466,data/raw/maya_sign_catalog/images/1466.png,noun
+1467,data/raw/maya_sign_catalog/images/1467.png,noun
+1468,data/raw/maya_sign_catalog/images/1468.png,noun
+1469,data/raw/maya_sign_catalog/images/1469.png,noun
+1471,data/raw/maya_sign_catalog/images/1471.png,noun
+1473,data/raw/maya_sign_catalog/images/1473.png,noun
+1474,data/raw/maya_sign_catalog/images/1474.png,noun
+1477,data/raw/maya_sign_catalog/images/1477.png,noun
+1479,data/raw/maya_sign_catalog/images/1479.png,noun
+1480,data/raw/maya_sign_catalog/images/1480.png,noun
+1481,data/raw/maya_sign_catalog/images/1481.png,intransitive verb
+1482,data/raw/maya_sign_catalog/images/1482.png,noun
+1483,data/raw/maya_sign_catalog/images/1483.png,noun
+1484,data/raw/maya_sign_catalog/images/1484.png,noun
+1491,data/raw/maya_sign_catalog/images/1491.png,noun
+1492,data/raw/maya_sign_catalog/images/1492.png,noun
+1493,data/raw/maya_sign_catalog/images/1493.png,noun
+1494,data/raw/maya_sign_catalog/images/1494.png,noun
+1495,data/raw/maya_sign_catalog/images/1495.png,noun
+1496,data/raw/maya_sign_catalog/images/1496.png,noun
+1497,data/raw/maya_sign_catalog/images/1497.png,noun
+1498,data/raw/maya_sign_catalog/images/1498.png,noun
+1499,data/raw/maya_sign_catalog/images/1499.png,noun
+1500,data/raw/maya_sign_catalog/images/1500.png,noun
+1503,data/raw/maya_sign_catalog/images/1503.png,noun
+1506,data/raw/maya_sign_catalog/images/1506.png,noun
+1507,data/raw/maya_sign_catalog/images/1507.png,noun
+1512,data/raw/maya_sign_catalog/images/1512.png,numeral
+1513,data/raw/maya_sign_catalog/images/1513.png,numeral
+1514,data/raw/maya_sign_catalog/images/1514.png,noun
+1515,data/raw/maya_sign_catalog/images/1515.png,noun
+1516,data/raw/maya_sign_catalog/images/1516.png,noun
+1534,data/raw/maya_sign_catalog/images/1534.png,noun
+1535,data/raw/maya_sign_catalog/images/1535.png,noun
+1536,data/raw/maya_sign_catalog/images/1536.png,noun
+1539,data/raw/maya_sign_catalog/images/1539.png,noun
+1540,data/raw/maya_sign_catalog/images/1540.png,noun
+1543,data/raw/maya_sign_catalog/images/1543.png,noun
+1544,data/raw/maya_sign_catalog/images/1544.png,noun
+1545,data/raw/maya_sign_catalog/images/1545.png,noun
+1546,data/raw/maya_sign_catalog/images/1546.png,noun
+1548,data/raw/maya_sign_catalog/images/1548.png,noun
+1549,data/raw/maya_sign_catalog/images/1549.png,noun
+1550,data/raw/maya_sign_catalog/images/1550.png,noun
+1552,data/raw/maya_sign_catalog/images/1552.png,noun
+1553,data/raw/maya_sign_catalog/images/1553.png,noun
+1554,data/raw/maya_sign_catalog/images/1554.png,noun
+1555,data/raw/maya_sign_catalog/images/1555.png,noun
+1556,data/raw/maya_sign_catalog/images/1556.png,noun
+1558,data/raw/maya_sign_catalog/images/1558.png,transitive verb
+1559,data/raw/maya_sign_catalog/images/1559.png,transitive verb
+1562,data/raw/maya_sign_catalog/images/1562.png,numeral
+1563,data/raw/maya_sign_catalog/images/1563.png,numeral
+1564,data/raw/maya_sign_catalog/images/1564.png,noun
+1565,data/raw/maya_sign_catalog/images/1565.png,noun
+1566,data/raw/maya_sign_catalog/images/1566.png,numeral
+1567,data/raw/maya_sign_catalog/images/1567.png,numeral
+1568,data/raw/maya_sign_catalog/images/1568.png,transitive verb
+1569,data/raw/maya_sign_catalog/images/1569.png,noun
+1570,data/raw/maya_sign_catalog/images/1570.png,noun
+1571,data/raw/maya_sign_catalog/images/1571.png,numeral
+1572,data/raw/maya_sign_catalog/images/1572.png,transitive verb
+1573,data/raw/maya_sign_catalog/images/1573.png,transitive verb
+1574,data/raw/maya_sign_catalog/images/1574.png,noun
+1575,data/raw/maya_sign_catalog/images/1575.png,transitive verb
+1579,data/raw/maya_sign_catalog/images/1579.png,noun
+1580,data/raw/maya_sign_catalog/images/1580.png,noun
+1583,data/raw/maya_sign_catalog/images/1583.png,noun
+1584,data/raw/maya_sign_catalog/images/1584.png,noun
+1594,data/raw/maya_sign_catalog/images/1594.png,noun
+1596,data/raw/maya_sign_catalog/images/1596.png,numeral classifier
+1597,data/raw/maya_sign_catalog/images/1597.png,noun
+1598,data/raw/maya_sign_catalog/images/1598.png,noun
+1599,data/raw/maya_sign_catalog/images/1599.png,noun
+1600,data/raw/maya_sign_catalog/images/1600.png,transitive verb
+1602,data/raw/maya_sign_catalog/images/1602.png,noun
+1603,data/raw/maya_sign_catalog/images/1603.png,noun
+1604,data/raw/maya_sign_catalog/images/1604.png,noun
+1605,data/raw/maya_sign_catalog/images/1605.png,noun
+1606,data/raw/maya_sign_catalog/images/1606.png,noun
+1607,data/raw/maya_sign_catalog/images/1607.png,noun
+1608,data/raw/maya_sign_catalog/images/1608.png,numeral
+1609,data/raw/maya_sign_catalog/images/1609.png,numeral
+1610,data/raw/maya_sign_catalog/images/1610.png,noun
+1611,data/raw/maya_sign_catalog/images/1611.png,noun
+1620,data/raw/maya_sign_catalog/images/1620.png,noun
+1623,data/raw/maya_sign_catalog/images/1623.png,noun
+1624,data/raw/maya_sign_catalog/images/1624.png,noun
+1631,data/raw/maya_sign_catalog/images/1631.png,noun
+1632,data/raw/maya_sign_catalog/images/1632.png,noun
+1633,data/raw/maya_sign_catalog/images/1633.png,noun
+1634,data/raw/maya_sign_catalog/images/1634.png,noun
+1635,data/raw/maya_sign_catalog/images/1635.png,noun
+1636,data/raw/maya_sign_catalog/images/1636.png,noun
+1638,data/raw/maya_sign_catalog/images/1638.png,noun
+1639,data/raw/maya_sign_catalog/images/1639.png,noun
+1651,data/raw/maya_sign_catalog/images/1651.png,noun
+1652,data/raw/maya_sign_catalog/images/1652.png,noun
+1653,data/raw/maya_sign_catalog/images/1653.png,noun
+1654,data/raw/maya_sign_catalog/images/1654.png,noun
+1655,data/raw/maya_sign_catalog/images/1655.png,noun
+1656,data/raw/maya_sign_catalog/images/1656.png,intransitive verb
+1663,data/raw/maya_sign_catalog/images/1663.png,noun
+1664,data/raw/maya_sign_catalog/images/1664.png,noun
+1665,data/raw/maya_sign_catalog/images/1665.png,noun
+1666,data/raw/maya_sign_catalog/images/1666.png,noun
+1668,data/raw/maya_sign_catalog/images/1668.png,noun
+1669,data/raw/maya_sign_catalog/images/1669.png,noun
+1670,data/raw/maya_sign_catalog/images/1670.png,noun
+1671,data/raw/maya_sign_catalog/images/1671.png,noun
+1674,data/raw/maya_sign_catalog/images/1674.png,noun
+1675,data/raw/maya_sign_catalog/images/1675.png,noun
+1683,data/raw/maya_sign_catalog/images/1683.png,noun
+1684,data/raw/maya_sign_catalog/images/1684.png,noun
+1685,data/raw/maya_sign_catalog/images/1685.png,noun
+1686,data/raw/maya_sign_catalog/images/1686.png,noun
+1687,data/raw/maya_sign_catalog/images/1687.png,noun
+1688,data/raw/maya_sign_catalog/images/1688.png,noun
+1689,data/raw/maya_sign_catalog/images/1689.png,noun
+1690,data/raw/maya_sign_catalog/images/1690.png,noun
+1693,data/raw/maya_sign_catalog/images/1693.png,noun
+1694,data/raw/maya_sign_catalog/images/1694.png,noun
+1695,data/raw/maya_sign_catalog/images/1695.png,noun
+1696,data/raw/maya_sign_catalog/images/1696.png,noun
+1697,data/raw/maya_sign_catalog/images/1697.png,numeral
+1698,data/raw/maya_sign_catalog/images/1698.png,numeral
+1701,data/raw/maya_sign_catalog/images/1701.png,noun
+1702,data/raw/maya_sign_catalog/images/1702.png,noun
+1703,data/raw/maya_sign_catalog/images/1703.png,noun
+1704,data/raw/maya_sign_catalog/images/1704.png,noun
+1705,data/raw/maya_sign_catalog/images/1705.png,noun
+1706,data/raw/maya_sign_catalog/images/1706.png,noun
+1707,data/raw/maya_sign_catalog/images/1707.png,noun
+1709,data/raw/maya_sign_catalog/images/1709.png,noun
+1711,data/raw/maya_sign_catalog/images/1711.png,noun
+1714,data/raw/maya_sign_catalog/images/1714.png,noun
+1715,data/raw/maya_sign_catalog/images/1715.png,noun
+1716,data/raw/maya_sign_catalog/images/1716.png,noun
+1720,data/raw/maya_sign_catalog/images/1720.png,transitive verb
+1723,data/raw/maya_sign_catalog/images/1723.png,noun
+1724,data/raw/maya_sign_catalog/images/1724.png,noun
+1725,data/raw/maya_sign_catalog/images/1725.png,noun
+1726,data/raw/maya_sign_catalog/images/1726.png,noun
+1730,data/raw/maya_sign_catalog/images/1730.png,noun
+1731,data/raw/maya_sign_catalog/images/1731.png,noun
+1732,data/raw/maya_sign_catalog/images/1732.png,noun
+1734,data/raw/maya_sign_catalog/images/1734.png,noun
+1735,data/raw/maya_sign_catalog/images/1735.png,noun
+1736,data/raw/maya_sign_catalog/images/1736.png,noun
+1737,data/raw/maya_sign_catalog/images/1737.png,noun
+1738,data/raw/maya_sign_catalog/images/1738.png,noun
+1739,data/raw/maya_sign_catalog/images/1739.png,noun
+1742,data/raw/maya_sign_catalog/images/1742.png,adjective
+1743,data/raw/maya_sign_catalog/images/1743.png,adjective
+1744,data/raw/maya_sign_catalog/images/1744.png,adjective
+1757,data/raw/maya_sign_catalog/images/1757.png,intransitive verb
+1758,data/raw/maya_sign_catalog/images/1758.png,intransitive verb
+1759,data/raw/maya_sign_catalog/images/1759.png,intransitive verb
+1760,data/raw/maya_sign_catalog/images/1760.png,adjective
+1761,data/raw/maya_sign_catalog/images/1761.png,adjective
+1762,data/raw/maya_sign_catalog/images/1762.png,adjective
+1763,data/raw/maya_sign_catalog/images/1763.png,noun
+1764,data/raw/maya_sign_catalog/images/1764.png,noun
+1766,data/raw/maya_sign_catalog/images/1766.png,noun
+1767,data/raw/maya_sign_catalog/images/1767.png,noun
+1768,data/raw/maya_sign_catalog/images/1768.png,noun
+1770,data/raw/maya_sign_catalog/images/1770.png,noun
+1771,data/raw/maya_sign_catalog/images/1771.png,noun
+1773,data/raw/maya_sign_catalog/images/1773.png,noun
+1775,data/raw/maya_sign_catalog/images/1775.png,noun
+1777,data/raw/maya_sign_catalog/images/1777.png,noun
+1778,data/raw/maya_sign_catalog/images/1778.png,noun
+1779,data/raw/maya_sign_catalog/images/1779.png,noun
+1780,data/raw/maya_sign_catalog/images/1780.png,noun
+1781,data/raw/maya_sign_catalog/images/1781.png,noun
+1790,data/raw/maya_sign_catalog/images/1790.png,noun
+1791,data/raw/maya_sign_catalog/images/1791.png,noun
+1792,data/raw/maya_sign_catalog/images/1792.png,noun
+1794,data/raw/maya_sign_catalog/images/1794.png,noun
+1797,data/raw/maya_sign_catalog/images/1797.png,noun
+1798,data/raw/maya_sign_catalog/images/1798.png,noun
+1800,data/raw/maya_sign_catalog/images/1800.png,noun
+1801,data/raw/maya_sign_catalog/images/1801.png,noun
+1802,data/raw/maya_sign_catalog/images/1802.png,noun
+1818,data/raw/maya_sign_catalog/images/1818.png,noun
+1819,data/raw/maya_sign_catalog/images/1819.png,noun
+1820,data/raw/maya_sign_catalog/images/1820.png,noun
+1821,data/raw/maya_sign_catalog/images/1821.png,noun
+1825,data/raw/maya_sign_catalog/images/1825.png,transitive verb
+1826,data/raw/maya_sign_catalog/images/1826.png,transitive verb
+1844,data/raw/maya_sign_catalog/images/1844.png,noun
+1845,data/raw/maya_sign_catalog/images/1845.png,noun
+1846,data/raw/maya_sign_catalog/images/1846.png,noun
+1847,data/raw/maya_sign_catalog/images/1847.png,noun
+1851,data/raw/maya_sign_catalog/images/1851.png,numeral classifier
+1852,data/raw/maya_sign_catalog/images/1852.png,numeral classifier
+1853,data/raw/maya_sign_catalog/images/1853.png,numeral classifier
+1854,data/raw/maya_sign_catalog/images/1854.png,numeral classifier
+1855,data/raw/maya_sign_catalog/images/1855.png,numeral classifier
+1856,data/raw/maya_sign_catalog/images/1856.png,numeral classifier
+1857,data/raw/maya_sign_catalog/images/1857.png,numeral classifier
+1858,data/raw/maya_sign_catalog/images/1858.png,numeral classifier
+1859,data/raw/maya_sign_catalog/images/1859.png,numeral classifier
+1860,data/raw/maya_sign_catalog/images/1860.png,numeral classifier
+1863,data/raw/maya_sign_catalog/images/1863.png,noun
+1864,data/raw/maya_sign_catalog/images/1864.png,noun
+1865,data/raw/maya_sign_catalog/images/1865.png,noun
+1866,data/raw/maya_sign_catalog/images/1866.png,noun
+1867,data/raw/maya_sign_catalog/images/1867.png,noun
+1868,data/raw/maya_sign_catalog/images/1868.png,noun
+1874,data/raw/maya_sign_catalog/images/1874.png,noun
+1875,data/raw/maya_sign_catalog/images/1875.png,noun
+1878,data/raw/maya_sign_catalog/images/1878.png,noun
+1879,data/raw/maya_sign_catalog/images/1879.png,noun
+1880,data/raw/maya_sign_catalog/images/1880.png,noun
+1881,data/raw/maya_sign_catalog/images/1881.png,noun
+1882,data/raw/maya_sign_catalog/images/1882.png,noun
+1886,data/raw/maya_sign_catalog/images/1886.png,noun
+1887,data/raw/maya_sign_catalog/images/1887.png,noun
+1888,data/raw/maya_sign_catalog/images/1888.png,noun
+1889,data/raw/maya_sign_catalog/images/1889.png,noun
+1894,data/raw/maya_sign_catalog/images/1894.png,noun
+1895,data/raw/maya_sign_catalog/images/1895.png,noun
+1896,data/raw/maya_sign_catalog/images/1896.png,noun
+1897,data/raw/maya_sign_catalog/images/1897.png,noun
+1898,data/raw/maya_sign_catalog/images/1898.png,noun
+1899,data/raw/maya_sign_catalog/images/1899.png,noun
+1900,data/raw/maya_sign_catalog/images/1900.png,noun
+1901,data/raw/maya_sign_catalog/images/1901.png,noun
+1902,data/raw/maya_sign_catalog/images/1902.png,noun
+1903,data/raw/maya_sign_catalog/images/1903.png,noun
+1909,data/raw/maya_sign_catalog/images/1909.png,noun
+1912,data/raw/maya_sign_catalog/images/1912.png,intransitive verb
+1913,data/raw/maya_sign_catalog/images/1913.png,transitive verb
+1914,data/raw/maya_sign_catalog/images/1914.png,noun
+1915,data/raw/maya_sign_catalog/images/1915.png,noun
+1916,data/raw/maya_sign_catalog/images/1916.png,noun
+1917,data/raw/maya_sign_catalog/images/1917.png,noun
+1919,data/raw/maya_sign_catalog/images/1919.png,noun
+1920,data/raw/maya_sign_catalog/images/1920.png,noun
+1925,data/raw/maya_sign_catalog/images/1925.png,noun
+1932,data/raw/maya_sign_catalog/images/1932.png,noun
+1933,data/raw/maya_sign_catalog/images/1933.png,noun
+1934,data/raw/maya_sign_catalog/images/1934.png,noun
+1935,data/raw/maya_sign_catalog/images/1935.png,noun
+1936,data/raw/maya_sign_catalog/images/1936.png,noun
+1937,data/raw/maya_sign_catalog/images/1937.png,noun
+1942,data/raw/maya_sign_catalog/images/1942.png,noun
+1943,data/raw/maya_sign_catalog/images/1943.png,noun
+1944,data/raw/maya_sign_catalog/images/1944.png,noun
+1945,data/raw/maya_sign_catalog/images/1945.png,noun
+1946,data/raw/maya_sign_catalog/images/1946.png,noun
+1947,data/raw/maya_sign_catalog/images/1947.png,noun
+1948,data/raw/maya_sign_catalog/images/1948.png,noun
+1959,data/raw/maya_sign_catalog/images/1959.png,noun
+1960,data/raw/maya_sign_catalog/images/1960.png,noun
+1966,data/raw/maya_sign_catalog/images/1966.png,noun
+1967,data/raw/maya_sign_catalog/images/1967.png,noun
+1968,data/raw/maya_sign_catalog/images/1968.png,noun
+1972,data/raw/maya_sign_catalog/images/1972.png,noun
+1973,data/raw/maya_sign_catalog/images/1973.png,noun
+1982,data/raw/maya_sign_catalog/images/1982.png,transitive verb
+1983,data/raw/maya_sign_catalog/images/1983.png,transitive verb
+1999,data/raw/maya_sign_catalog/images/1999.png,noun
+2004,data/raw/maya_sign_catalog/images/2004.png,noun
+2005,data/raw/maya_sign_catalog/images/2005.png,noun
+2006,data/raw/maya_sign_catalog/images/2006.png,noun
+2007,data/raw/maya_sign_catalog/images/2007.png,noun
+2008,data/raw/maya_sign_catalog/images/2008.png,noun
+2009,data/raw/maya_sign_catalog/images/2009.png,noun
+2013,data/raw/maya_sign_catalog/images/2013.png,noun
+2015,data/raw/maya_sign_catalog/images/2015.png,noun
+2022,data/raw/maya_sign_catalog/images/2022.png,noun
+2023,data/raw/maya_sign_catalog/images/2023.png,noun
+2024,data/raw/maya_sign_catalog/images/2024.png,noun
+2025,data/raw/maya_sign_catalog/images/2025.png,noun
+2026,data/raw/maya_sign_catalog/images/2026.png,noun
+2027,data/raw/maya_sign_catalog/images/2027.png,noun
+2028,data/raw/maya_sign_catalog/images/2028.png,numeral
+2029,data/raw/maya_sign_catalog/images/2029.png,noun
+2030,data/raw/maya_sign_catalog/images/2030.png,noun
+2031,data/raw/maya_sign_catalog/images/2031.png,noun
+2036,data/raw/maya_sign_catalog/images/2036.png,noun
+2037,data/raw/maya_sign_catalog/images/2037.png,noun
+2038,data/raw/maya_sign_catalog/images/2038.png,noun
+2039,data/raw/maya_sign_catalog/images/2039.png,noun
+2040,data/raw/maya_sign_catalog/images/2040.png,noun
+2041,data/raw/maya_sign_catalog/images/2041.png,noun
+2042,data/raw/maya_sign_catalog/images/2042.png,noun
+2043,data/raw/maya_sign_catalog/images/2043.png,noun
+2044,data/raw/maya_sign_catalog/images/2044.png,noun
+2045,data/raw/maya_sign_catalog/images/2045.png,noun
+2046,data/raw/maya_sign_catalog/images/2046.png,numeral
+2047,data/raw/maya_sign_catalog/images/2047.png,noun
+2049,data/raw/maya_sign_catalog/images/2049.png,noun
+2051,data/raw/maya_sign_catalog/images/2051.png,numeral classifier
+2052,data/raw/maya_sign_catalog/images/2052.png,numeral classifier
+2053,data/raw/maya_sign_catalog/images/2053.png,noun
+2054,data/raw/maya_sign_catalog/images/2054.png,noun
+2055,data/raw/maya_sign_catalog/images/2055.png,noun
+2056,data/raw/maya_sign_catalog/images/2056.png,noun
+2060,data/raw/maya_sign_catalog/images/2060.png,noun
+2061,data/raw/maya_sign_catalog/images/2061.png,noun
+2077,data/raw/maya_sign_catalog/images/2077.png,adjective
+2080,data/raw/maya_sign_catalog/images/2080.png,noun
+2081,data/raw/maya_sign_catalog/images/2081.png,noun
+2082,data/raw/maya_sign_catalog/images/2082.png,noun
+2083,data/raw/maya_sign_catalog/images/2083.png,noun
+2084,data/raw/maya_sign_catalog/images/2084.png,noun
+2086,data/raw/maya_sign_catalog/images/2086.png,noun
+2091,data/raw/maya_sign_catalog/images/2091.png,noun
+2092,data/raw/maya_sign_catalog/images/2092.png,noun
+2093,data/raw/maya_sign_catalog/images/2093.png,noun
+2094,data/raw/maya_sign_catalog/images/2094.png,noun
+2095,data/raw/maya_sign_catalog/images/2095.png,noun
+2096,data/raw/maya_sign_catalog/images/2096.png,noun
+2097,data/raw/maya_sign_catalog/images/2097.png,transitive verb
+2098,data/raw/maya_sign_catalog/images/2098.png,transitive verb
+2100,data/raw/maya_sign_catalog/images/2100.png,transitive verb
+2101,data/raw/maya_sign_catalog/images/2101.png,transitive verb
+2107,data/raw/maya_sign_catalog/images/2107.png,noun
+2108,data/raw/maya_sign_catalog/images/2108.png,noun
+2109,data/raw/maya_sign_catalog/images/2109.png,noun
+2110,data/raw/maya_sign_catalog/images/2110.png,noun
+2111,data/raw/maya_sign_catalog/images/2111.png,noun
+2112,data/raw/maya_sign_catalog/images/2112.png,noun
+2113,data/raw/maya_sign_catalog/images/2113.png,noun
+2114,data/raw/maya_sign_catalog/images/2114.png,noun
+2122,data/raw/maya_sign_catalog/images/2122.png,noun
+2123,data/raw/maya_sign_catalog/images/2123.png,noun
+2124,data/raw/maya_sign_catalog/images/2124.png,noun
+2125,data/raw/maya_sign_catalog/images/2125.png,noun
+2126,data/raw/maya_sign_catalog/images/2126.png,noun
+2127,data/raw/maya_sign_catalog/images/2127.png,noun
+2128,data/raw/maya_sign_catalog/images/2128.png,noun
+2129,data/raw/maya_sign_catalog/images/2129.png,noun
+2130,data/raw/maya_sign_catalog/images/2130.png,noun
+2132,data/raw/maya_sign_catalog/images/2132.png,intransitive verb
+2133,data/raw/maya_sign_catalog/images/2133.png,intransitive verb
+2134,data/raw/maya_sign_catalog/images/2134.png,intransitive verb
+2135,data/raw/maya_sign_catalog/images/2135.png,noun
+2140,data/raw/maya_sign_catalog/images/2140.png,intransitive verb
+2141,data/raw/maya_sign_catalog/images/2141.png,intransitive verb
+2150,data/raw/maya_sign_catalog/images/2150.png,transitive verb
+2163,data/raw/maya_sign_catalog/images/2163.png,numeral
+2170,data/raw/maya_sign_catalog/images/2170.png,numeral classifier
+2171,data/raw/maya_sign_catalog/images/2171.png,transitive verb
+2172,data/raw/maya_sign_catalog/images/2172.png,numeral classifier
+2173,data/raw/maya_sign_catalog/images/2173.png,numeral classifier
+2174,data/raw/maya_sign_catalog/images/2174.png,numeral classifier
+2175,data/raw/maya_sign_catalog/images/2175.png,numeral classifier
+2176,data/raw/maya_sign_catalog/images/2176.png,numeral classifier
+2177,data/raw/maya_sign_catalog/images/2177.png,numeral classifier
+2178,data/raw/maya_sign_catalog/images/2178.png,numeral classifier
+2179,data/raw/maya_sign_catalog/images/2179.png,numeral classifier
+2180,data/raw/maya_sign_catalog/images/2180.png,numeral classifier
+2181,data/raw/maya_sign_catalog/images/2181.png,numeral classifier
+2182,data/raw/maya_sign_catalog/images/2182.png,numeral classifier
+2183,data/raw/maya_sign_catalog/images/2183.png,numeral classifier
+2184,data/raw/maya_sign_catalog/images/2184.png,numeral classifier
+2185,data/raw/maya_sign_catalog/images/2185.png,numeral classifier
+2193,data/raw/maya_sign_catalog/images/2193.png,intransitive verb
+2194,data/raw/maya_sign_catalog/images/2194.png,intransitive verb
+2195,data/raw/maya_sign_catalog/images/2195.png,noun
+2196,data/raw/maya_sign_catalog/images/2196.png,noun
+2197,data/raw/maya_sign_catalog/images/2197.png,noun
+2202,data/raw/maya_sign_catalog/images/2202.png,transitive verb
+2203,data/raw/maya_sign_catalog/images/2203.png,transitive verb
+2204,data/raw/maya_sign_catalog/images/2204.png,transitive verb
+2205,data/raw/maya_sign_catalog/images/2205.png,transitive verb
+2206,data/raw/maya_sign_catalog/images/2206.png,transitive verb
+2207,data/raw/maya_sign_catalog/images/2207.png,transitive verb
+2209,data/raw/maya_sign_catalog/images/2209.png,noun
+2210,data/raw/maya_sign_catalog/images/2210.png,noun
+2212,data/raw/maya_sign_catalog/images/2212.png,noun
+2213,data/raw/maya_sign_catalog/images/2213.png,noun
+2214,data/raw/maya_sign_catalog/images/2214.png,noun
+2215,data/raw/maya_sign_catalog/images/2215.png,noun
+2216,data/raw/maya_sign_catalog/images/2216.png,noun
+2217,data/raw/maya_sign_catalog/images/2217.png,transitive verb
+2218,data/raw/maya_sign_catalog/images/2218.png,transitive verb
+2232,data/raw/maya_sign_catalog/images/2232.png,noun
+2233,data/raw/maya_sign_catalog/images/2233.png,noun
+2245,data/raw/maya_sign_catalog/images/2245.png,adjective
+2246,data/raw/maya_sign_catalog/images/2246.png,adjective
+2247,data/raw/maya_sign_catalog/images/2247.png,adjective
+2248,data/raw/maya_sign_catalog/images/2248.png,noun
+2250,data/raw/maya_sign_catalog/images/2250.png,noun
+2251,data/raw/maya_sign_catalog/images/2251.png,noun
+2256,data/raw/maya_sign_catalog/images/2256.png,noun
+2262,data/raw/maya_sign_catalog/images/2262.png,noun
+2263,data/raw/maya_sign_catalog/images/2263.png,transitive verb
+2264,data/raw/maya_sign_catalog/images/2264.png,transitive verb
+2274,data/raw/maya_sign_catalog/images/2274.png,intransitive verb
+2275,data/raw/maya_sign_catalog/images/2275.png,intransitive verb
+2276,data/raw/maya_sign_catalog/images/2276.png,noun
+2277,data/raw/maya_sign_catalog/images/2277.png,noun
+2278,data/raw/maya_sign_catalog/images/2278.png,noun
+2285,data/raw/maya_sign_catalog/images/2285.png,intransitive verb
+2286,data/raw/maya_sign_catalog/images/2286.png,intransitive verb
+2287,data/raw/maya_sign_catalog/images/2287.png,intransitive verb
+2290,data/raw/maya_sign_catalog/images/2290.png,adjective
+2291,data/raw/maya_sign_catalog/images/2291.png,noun
+2292,data/raw/maya_sign_catalog/images/2292.png,noun
+2296,data/raw/maya_sign_catalog/images/2296.png,noun
+2297,data/raw/maya_sign_catalog/images/2297.png,noun
+2298,data/raw/maya_sign_catalog/images/2298.png,noun
+2303,data/raw/maya_sign_catalog/images/2303.png,numeral
+2304,data/raw/maya_sign_catalog/images/2304.png,numeral
+2305,data/raw/maya_sign_catalog/images/2305.png,numeral
+2306,data/raw/maya_sign_catalog/images/2306.png,numeral
+2307,data/raw/maya_sign_catalog/images/2307.png,numeral
+2308,data/raw/maya_sign_catalog/images/2308.png,intransitive verb
+2314,data/raw/maya_sign_catalog/images/2314.png,intransitive verb
+2316,data/raw/maya_sign_catalog/images/2316.png,noun
+2317,data/raw/maya_sign_catalog/images/2317.png,noun
+2318,data/raw/maya_sign_catalog/images/2318.png,noun
+2319,data/raw/maya_sign_catalog/images/2319.png,noun
+2320,data/raw/maya_sign_catalog/images/2320.png,noun
+2321,data/raw/maya_sign_catalog/images/2321.png,noun
+2332,data/raw/maya_sign_catalog/images/2332.png,noun
+2344,data/raw/maya_sign_catalog/images/2344.png,noun
+2345,data/raw/maya_sign_catalog/images/2345.png,noun
+2346,data/raw/maya_sign_catalog/images/2346.png,intransitive verb
+2347,data/raw/maya_sign_catalog/images/2347.png,intransitive verb
+2348,data/raw/maya_sign_catalog/images/2348.png,noun
+2349,data/raw/maya_sign_catalog/images/2349.png,intransitive verb
+2350,data/raw/maya_sign_catalog/images/2350.png,intransitive verb
+2351,data/raw/maya_sign_catalog/images/2351.png,intransitive verb
+2356,data/raw/maya_sign_catalog/images/2356.png,noun
+2359,data/raw/maya_sign_catalog/images/2359.png,noun
+2360,data/raw/maya_sign_catalog/images/2360.png,noun
+2365,data/raw/maya_sign_catalog/images/2365.png,intransitive verb
+2366,data/raw/maya_sign_catalog/images/2366.png,intransitive verb
+2370,data/raw/maya_sign_catalog/images/2370.png,noun
+2380,data/raw/maya_sign_catalog/images/2380.png,intransitive verb
+2381,data/raw/maya_sign_catalog/images/2381.png,intransitive verb
+2382,data/raw/maya_sign_catalog/images/2382.png,noun
+2383,data/raw/maya_sign_catalog/images/2383.png,noun
+2384,data/raw/maya_sign_catalog/images/2384.png,noun
+2386,data/raw/maya_sign_catalog/images/2386.png,noun
+2387,data/raw/maya_sign_catalog/images/2387.png,noun
+2388,data/raw/maya_sign_catalog/images/2388.png,noun
+2390,data/raw/maya_sign_catalog/images/2390.png,positional root
+2391,data/raw/maya_sign_catalog/images/2391.png,positional root
+2392,data/raw/maya_sign_catalog/images/2392.png,positional root
+2393,data/raw/maya_sign_catalog/images/2393.png,positional root
+2394,data/raw/maya_sign_catalog/images/2394.png,positional root
+2407,data/raw/maya_sign_catalog/images/2407.png,transitive verb
+2408,data/raw/maya_sign_catalog/images/2408.png,transitive verb
+2409,data/raw/maya_sign_catalog/images/2409.png,transitive verb
+2410,data/raw/maya_sign_catalog/images/2410.png,transitive verb
+2411,data/raw/maya_sign_catalog/images/2411.png,transitive verb
+2412,data/raw/maya_sign_catalog/images/2412.png,transitive verb
+2419,data/raw/maya_sign_catalog/images/2419.png,noun
+2420,data/raw/maya_sign_catalog/images/2420.png,noun
+2421,data/raw/maya_sign_catalog/images/2421.png,numeral
+2424,data/raw/maya_sign_catalog/images/2424.png,noun
+2425,data/raw/maya_sign_catalog/images/2425.png,noun
+2426,data/raw/maya_sign_catalog/images/2426.png,noun
+2427,data/raw/maya_sign_catalog/images/2427.png,noun
+2428,data/raw/maya_sign_catalog/images/2428.png,noun
+2728,data/raw/maya_sign_catalog/images/2728.png,noun
+2757,data/raw/maya_sign_catalog/images/2757.png,noun
+2767,data/raw/maya_sign_catalog/images/2767.png,noun
+2771,data/raw/maya_sign_catalog/images/2771.png,noun

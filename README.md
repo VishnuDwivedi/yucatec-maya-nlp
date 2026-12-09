@@ -31,11 +31,14 @@ cse576/
 │   ├── make_figures.py            # generates the bar chart + sample fragmentation table
 │   ├── orthography_normalizer.py  # glottal-stop / colonial-spelling / NFC normalization
 │   ├── finetune_mt5.py            # Baseline 2: mT5-small fine-tuning, Maya->Spanish
-│   └── submit_mt5_baseline.sbatch # Slurm batch script for ASU RC `sol`
+│   ├── submit_mt5_baseline.sbatch # Slurm batch script for ASU RC `sol`
+│   ├── prepare_glyph_classification.py # Phase 3 start: build glyph word_class dataset
+│   └── train_glyph_classifier.py  # Phase 3 start: ResNet18 transfer learning + 5-fold CV
 └── results/
     ├── tokenization_benchmark.json
     ├── sample_tokenizations.json
     ├── mt5_maya_es_test_metrics.json  # real Baseline 2 test-set BLEU/ChrF
+    ├── glyph_classification_cv_metrics.json  # Phase 3 start: glyph classifier CV results
     ├── logs/                          # raw Slurm .out logs (provenance trail)
     └── figures/tokens_per_word.png
 ```
@@ -85,6 +88,7 @@ cse576/
 ## How to run
 
 Requires Python 3.10+ and `pip install transformers matplotlib sentencepiece datasets evaluate sacrebleu accelerate`.
+The glyph classifier (below) additionally needs `pip install torch torchvision scikit-learn Pillow requests`.
 
 ```bash
 # 1. (Already done) Re-download FLORES-200 devtest sets if missing:
@@ -140,6 +144,57 @@ each of the 5 submitted jobs (including the 3 failed attempts) are kept
 under `results/logs/` as the provenance trail behind the reported numbers;
 see `results/logs/README.md` for which job ID is which.
 
+### Glyph word-class classification (Phase 3 start)
+
+The glyph sign catalog (`data/raw/maya_sign_catalog/maya_sign_catalog.csv`)
+already carries real linguistic annotation per sign: a `word_class` field
+(noun, transitive verb, numeral, etc.) alongside each sign's image. This is
+usable right now as a small labeled image-classification dataset, ahead of
+recruiting a human annotator for the rest of Phase 3.
+
+```bash
+# 1. Filter the catalog to a clean single-label subset, download glyph
+#    images, and write a training manifest:
+python scripts/prepare_glyph_classification.py
+# -> downloads data/raw/maya_sign_catalog/images/*.png
+# -> writes data/raw/maya_sign_catalog/glyph_classification_manifest.csv
+
+# 2. Fine-tune an ImageNet-pretrained ResNet18 on the manifest, evaluated
+#    with stratified 5-fold cross-validation against a majority-class
+#    baseline (needs torch, torchvision, scikit-learn, Pillow, requests):
+python scripts/train_glyph_classifier.py
+# -> writes results/glyph_classification_cv_metrics.json
+```
+
+Of the 2,449 cataloged signs, 1,213 have no `word_class` label and are
+excluded; of the labeled rows, compound/uncertain labels (e.g. `"noun;
+transitive verb"`, `"transitive verb?"`) are also excluded for being
+ambiguous. The task is further scoped to the 7 classes with >=14 examples
+(**noun, transitive verb, intransitive verb, numeral, adjective, numeral
+classifier, positional root** — 1,079 rows), since classes with fewer
+examples can't support stratified 5-fold CV; this is a scoping decision, not
+a silent drop.
+
+**Real result (5-fold stratified CV, ResNet18 transfer learning vs.
+majority-class baseline):**
+
+| | Accuracy | Macro-F1 |
+|---|---|---|
+| Model | 0.640 ± 0.019 | **0.266 ± 0.030** |
+| Majority-class baseline | **0.668 ± 0.002** | 0.114 ± 0.000 |
+
+This is a genuinely mixed, reportable result rather than a clean win: the
+model's raw accuracy is slightly *below* the majority-class baseline
+(noun is 66.8% of the data, so always guessing "noun" scores well on
+accuracy alone), but its macro-F1 is more than 2x the baseline's, because it
+actually recovers some signal on minority classes (numeral recall 0.39,
+intransitive verb recall 0.17, transitive verb recall 0.20) that a
+majority-class guess gets zero credit for by construction. `positional root`
+(14 examples total, ~3/fold) was never correctly predicted — too few
+examples per fold to learn. This is the expected shape of transfer learning
+on a small, long-tailed dataset, and is reported as-is rather than tuned
+until accuracy alone looks better.
+
 ## Status
 
 See `report_tex/main.pdf` (ACL-format mid-progress report) or
@@ -154,5 +209,7 @@ error analysis, and next steps. Short version:
   glottal-stop unification, colonial `c`/`qu`→`k` mapping, Unicode NFC.
 - **Baseline 2 (mT5 fine-tuning):** done, real results above. Low BLEU is
   expected for this corpus size and is analyzed, not hidden, in the report.
-- **SEETOK-Maya / glyph annotation (Phase 3):** not started; data source
-  (mayacorpus.org epigraphic DB) is secured,  In conversation to get annotated data.
+- **SEETOK-Maya / glyph annotation (Phase 3):** started. The glyph sign
+  catalog's existing `word_class` field was used to train a transfer-learning
+  classifier (ResNet18, 5-fold CV); results above. Full glyph/semantic
+  annotation by a human linguist is still pending.
