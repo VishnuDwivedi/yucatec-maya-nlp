@@ -314,9 +314,9 @@ when using them.
 
 ## Status
 
-See `report_tex/main.pdf` (ACL-format mid-progress report) or
-`Mid_Progress_Report.docx` for the full writeup: phase breakdown, results,
-error analysis, and next steps. Short version:
+The final paper is [`report_tex/final.pdf`](report_tex/final.pdf). Earlier milestones:
+`report_tex/main.pdf` (ACL-format mid-progress report) and `Mid_Progress_Report.docx`.
+Short version of the status as the project progressed:
 
 - **Tokenization-fertility audit:** done, now across four tokenizers
   (mBERT, mT5, XLM-R, NLLB-200) and two Maya corpora (CPLM, legal register;
