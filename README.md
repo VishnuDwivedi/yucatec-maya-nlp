@@ -7,6 +7,58 @@ English.
 
 **Author:** Vishnu Dwivedi (vdwived2@asu.edu)
 
+© 2026 Vishnu Dwivedi
+Developed as a course project for CSE 576: Topics in NLP, Fall 2026, at Arizona State University.
+Course instructor: Dr. Vivek Gupta.
+
+**Final report:** [`report_tex/final.pdf`](report_tex/final.pdf) (LaTeX source `report_tex/final.tex`).
+
+**Main results** (Maya→Spanish, ChrF, mean ± s.d. over 3 seeds, all trained on CPLM + YUA-ES-CCC):
+NLLB-200-600M **46.7 ± 0.1** (CPLM) / **40.7 ± 0.3** (CCC held-out topics);
+mT5-small 22.7 ± 0.9 / 27.2 ± 1.4; mT5-small + continued Maya pretraining 24.9 ± 0.4 / 29.4 ± 0.2;
+mT5-base 35.1 / 37.3 (1 seed). Allowing subword pieces to span the glottal stop cuts
+Maya fertility from 3.21 to 1.39 tokens/word but lowers ChrF unless the new tokens are pretrained.
+
+## Dependencies
+
+- Python 3.10+.
+- Tokenization benchmark and figures (CPU is fine): `transformers`, `sentencepiece`,
+  `protobuf`, `tiktoken`, `matplotlib`, `numpy`.
+- Translation experiments (GPU, tested on 1× A100 80 GB): exact versions used for every
+  reported run are pinned in `scripts/setup_sol_env.sh`:
+  `torch==2.15.0 transformers==4.53.2 datasets==4.8.4 evaluate==0.4.6 sacrebleu sentencepiece accelerate protobuf tiktoken`.
+  Each run's log in `results/logs/` also prints the versions and GPU it ran on.
+- Glyph classification: `torch`, `torchvision`, `scikit-learn`, `Pillow`, `requests`.
+
+## Obtaining the data
+
+All processed text data used in the paper is committed under `data/raw/` (see
+**Datasets** below for sources). The derived splits can be rebuilt from the raw
+corpora with `scripts/prepare_ccc_split.py` (YUA-ES-CCC context-held-out split and the
+CPLM+CCC combined set) and `scripts/prepare_es_en_control.py` (Spanish→English control;
+downloads OPUS bible-uedin and JRC-Acquis). The 141 MB epigraphic database is committed
+gzipped (`gunzip data/raw/maya_corpus_epigraphic/maya_corpus.db.gz`). Pretrained models
+are downloaded from the Hugging Face Hub on first use.
+
+## Reproducing the main results
+
+```bash
+python3 scripts/tokenization_benchmark.py          # Table 1 -> results/tokenization_benchmark.json
+python3 scripts/make_figures.py                     # fertility figures
+# On a Slurm GPU cluster (one-time venv, then one job per experiment):
+bash scripts/setup_sol_env.sh
+for e in s3_combined s4_cpt s4_tokext s4_tokext_std s4_tokext_cpt s4_nllb s5_mt5_base es_en_control; do
+  sbatch --job-name=mt5-$e --export=ALL,EXP=$e scripts/submit_mt5_experiment.sbatch
+done
+# extra seeds: add SEED=7 or SEED=13 to --export
+python3 scripts/analyze_mt5_predictions.py          # -> results/mt5_prediction_analysis.json (Tables 2-4)
+python3 scripts/make_final_figures.py               # -> report_tex/fig_chrf_by_model.pdf (Figure 1)
+```
+Every experiment name, what it changes and why is documented at the top of
+`scripts/submit_mt5_experiment.sbatch` and in `docs/NEXT_STEPS.md`. Per-sentence
+predictions and metrics for every reported run are already in `results/`, so the
+tables can be regenerated without a GPU by running only the analysis script.
+
 ## What's here
 
 ```
@@ -228,6 +280,28 @@ majority-class guess gets zero credit for by construction. `positional root`
 examples per fold to learn. This is the expected shape of transfer learning
 on a small, long-tailed dataset, and is reported as-is rather than tuned
 until accuracy alone looks better.
+
+## License and third-party notices
+
+This repository's own code, documentation, figures and result files are released under
+the **MIT License** (see [`LICENSE`](LICENSE)). The MIT license does **not** cover
+third-party data or models, which keep their own terms:
+
+| Resource | Use here | License / terms |
+|---|---|---|
+| CPLM Maya–Spanish corpus (Rangel & Kobayashi, 2024; via `RIKEN-DKO/iikim_translator`) | MT training/eval | Terms of the original release; redistributed unchanged for research |
+| YUA-ES-CCC (Molina-Villegas et al.; CentroGeo + SEDECULTA) | MT training/eval | CC BY 4.0 |
+| AmericasNLP 2024 Shared Task 2 (Maya) | tokenization samples | Shared-task data terms |
+| FLORES-200 (Meta) | tokenization samples | CC BY-SA 4.0 |
+| OPUS bible-uedin (Christodouloupoulos & Steedman, 2015) | es→en control | CC0 1.0 |
+| JRC-Acquis (Steinberger et al., 2006) | es→en control | European Commission reuse terms, with acknowledgement |
+| Maya sign catalog / epigraphic database (mayacorpus.org) | glyph classification | Terms of mayacorpus.org; research use, attribution retained |
+| mT5-small / mT5-base (Google) | models | Apache 2.0 |
+| NLLB-200-distilled-600M (Meta) | model | CC BY-NC 4.0 (non-commercial) |
+| mBERT (Apache 2.0), XLM-R (MIT) | tokenizers | as listed |
+
+Please cite the original dataset and model papers (listed in `report_tex/custom.bib`)
+when using them.
 
 ## Status
 
