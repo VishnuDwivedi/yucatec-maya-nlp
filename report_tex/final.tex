@@ -101,7 +101,10 @@ pairs), and the obtained CPLM release has 13,528 Maya pairs rather than
 28,135, a figure that likely also counts Chol. Several experiments were added
 in response to intermediate results: the Spanish$\to$English control, the
 context-held-out CCC split, vocabulary extension, continued pretraining, and
-the mT5-base and NLLB comparisons. Appendix~\ref{app:scope} maps every
+the mT5-base and NLLB comparisons. Of the plans in our mid-term report, the
+combined-corpus retrain, the XLM-R and NLLB tokenizer comparison and the
+Spanish$\to$English control were completed; annotator outreach and the search
+for mixed-orthography text were not. Appendix~\ref{app:scope} maps every
 proposal item to its outcome.
 
 % ---------------------------------------------------------------
@@ -192,7 +195,8 @@ tokenizers of mBERT \citep{devlin2019bert}, mT5 \citep{xue2021mt5}, XLM-R
 \paragraph{Fine-tuning recipe.} All translation models are fine-tuned with
 Hugging Face \texttt{Seq2SeqTrainer} for 3 epochs, batch size 16, learning rate
 $3\times10^{-4}$ (mT5) or $10^{-4}$ (NLLB), bf16, maximum 128 source and target
-tokens, on one NVIDIA A100 (ASU Sol cluster). Nothing is tuned per condition,
+tokens, task prefix \texttt{translate Maya to Spanish:} for mT5, checkpoint
+selected by dev ChrF after each epoch, on one NVIDIA A100 (ASU Sol cluster). Nothing is tuned per condition,
 so differences come from the manipulated factor only.
 
 \paragraph{Metrics.} We report ChrF \citep{popovic2015chrf} as the primary
@@ -281,7 +285,14 @@ what it does not share is how that alphabet is used.
 Fine-tuned mT5-small on CPLM reaches only BLEU 4.46 / ChrF 21.20 for
 Maya$\to$Spanish, while the matched Spanish$\to$English control reaches
 27.33 / 48.47 with the same model, recipe, data size and domain mix. The gap is
-therefore not explained by the amount or genre of data.
+therefore not explained by the amount or genre of data. (Our mid-term report
+gave 4.28 / 21.87 for this baseline: that was the trainer's internal score
+against references truncated to 128 tokens. All scores in this paper use
+sacreBLEU against full references; rerunning the same recipe reproduces the
+mid-term trainer score to within 0.1.) Our mid-term report also read the wide
+BLEU--ChrF gap as a sign of fragmentation, predicting a narrower gap for a less
+fragmented language; the control does not bear this out (gap 21 points for
+Spanish$\to$English vs 17 for Maya).
 
 \paragraph{Truncation.} At the 128-token limit, 22.0\% of Maya test sources are
 truncated versus 4.2\% of the control's Spanish sources, a direct consequence
@@ -317,7 +328,9 @@ ChrF on CPLM test sentences whose source is not in training.}
 \subsubsection{RQ3a: The glottal stop and vocabulary extension}
 \label{sec:tokext}
 
-SentencePiece by default splits at changes of Unicode script class, and the
+Our mid-term error analysis found glottal-stop splits to be the most frequent
+fragmentation error; this experiment quantifies them. SentencePiece by default
+splits at changes of Unicode script class, and the
 apostrophe is classified as punctuation. In Maya, however, it is a letter (the
 glottal stop), so no learned piece can span it: \textit{ba'atelo'obo'}
 ``the wars'' is forced into at least \texttt{ba~'~atelo~'~obo~'}.
@@ -489,7 +502,11 @@ version of the control corpus contained duplicate Bible alignments that leaked
 40\% of its test set (rebuilt from one English translation); and CCC's paradigm
 structure made a random split meaningless (split by held-out context).
 Single-seed differences turned out to be within seed noise, so we added
-replicates and corrected our earlier claims.
+replicates and corrected our earlier claims. Engineering problems were solved
+along the way: fp16 training of mT5 produced NaN losses (fixed with bf16),
+library version drift broke jobs (fixed by pinning versions in one shared
+environment), and saved checkpoints filled the cluster quota (jobs now delete
+them after writing predictions).
 
 \subsection{Limitations}
 \label{sec:limitations}
