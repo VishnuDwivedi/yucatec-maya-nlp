@@ -161,8 +161,8 @@ needs. This project follows that view.
 They are split into 10,822 for training, 1,352 for development and 1,354 for
 testing. The test set has 802 New Testament verses and 552 legal sentences. We
 found that 66.5\% (367/552) of the legal test sentences also appear in the
-training set. We therefore also report scores on the 987 test sentences that do
-not appear in training.
+training set. So do 19 of the Bible verses. We therefore also report scores on
+the 968 test sentences that do not appear in training.
 
 \paragraph{YUA-ES-CCC} \citep{alemol2026} has 14,332 short phrase pairs about
 everyday topics such as farming, family, food and weather. The corpus lists verb
@@ -191,7 +191,7 @@ FLORES-200.
 
 \paragraph{Evaluation setup.} Each translation model is tested on two test
 sets. The CPLM test set has formal Bible and legal text. We also report its
-987 sentences that are not in training. The CCC test set has everyday phrases
+968 sentences that are not in training. The CCC test set has everyday phrases
 from topics never seen in training. Preprocessing is light. We strip extra
 whitespace and remove exact duplicates. We keep the original spelling, because
 our orthography normaliser changed token counts by at most 0.7\%.
@@ -250,6 +250,11 @@ prefix \texttt{translate Maya to Spanish:}. We keep the checkpoint with the best
 development ChrF. Each run uses one NVIDIA A100 GPU on the ASU Sol cluster. We
 use the same settings for every condition. Any difference therefore comes from
 the one factor we changed.
+
+\paragraph{Compute.} Training is cheap at this scale. In the seed-42 logs,
+fine-tuning takes about 23 minutes for mT5-small, 29 minutes for mT5-base and
+34 minutes for NLLB on one A100. Continued pretraining adds about 13 minutes.
+Every run fits in one short GPU job.
 
 \paragraph{Metrics.} Our main metric is ChrF \citep{popovic2015chrf}. It compares
 sequences of characters. This suits languages with many word forms and short
@@ -349,13 +354,75 @@ The mid-term report also read the wide gap between BLEU and ChrF as a sign of
 fragmentation. It predicted a smaller gap for a less fragmented language. The
 control does not support this. Its gap is 21 points, against 17 for Maya.
 
+\paragraph{Where the gap is.} Table~\ref{tab:domain} splits the CPLM test set
+by domain. Maya is harder on Bible text (19.6 ChrF) than on legal text (22.5).
+The control shows the same order (45.2 and 51.5). So the Bible is the harder
+domain for both language pairs. The Maya gap to the control is large in both
+domains, about 26 points on the Bible and 29 on legal text. Overlap with training
+helps Maya only a little. Sentences seen in training score 22.8 ChrF and unseen
+sentences 20.3.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Test subset & Maya (128) & Maya (256) & es$\to$en \\
+\midrule
+Bible            & 19.61 & 20.61 & 45.22 \\
+Legal            & 22.46 & 25.94 & 51.49 \\
+\midrule
+Seen in training & 22.79 & 26.26 & -- \\
+Unseen           & 20.30 & 22.08 & 48.47 \\
+\bottomrule
+\end{tabular}
+\caption{ChrF of mT5-small trained on CPLM only (the rerun), by test subset. ``128'' and
+``256'' are the input length limits. Bible: 802 Maya sentences (818 for the
+control). Legal: 552 (536). Seen: 386 Maya sentences. Unseen: 968. No control
+test sentence appears in its training data.}
+\label{tab:domain}
+\end{table}
+
 \paragraph{Truncation.} With a 128-token limit, 22.0\% of Maya test sentences are
 cut short. Only 4.2\% of the control's Spanish sentences are cut. This is a
 direct effect of fragmentation. Raising the limit to 256 tokens lowers Maya
 truncation to 6\% and raises ChrF to 23.58, a gain of 2.4. That closes about 9\%
-of the gap to the control. Within Maya, sentences with more tokens per word do
-not get lower ChrF (Spearman $\rho = +0.17$). This correlation is mixed up with
-differences between domains.
+of the gap to the control. The gain comes almost entirely from the 298 sentences
+that were cut short. Their average sentence ChrF rises from 21.2 to 24.9. The
+other 1,056 sentences barely change (25.8 to 26.0). The longer limit is mostly
+useful on legal text (Table~\ref{tab:domain}).
+
+\paragraph{Tokens per word and sentence quality.} If fragmentation drove
+quality, sentences with more tokens per word should score lower.
+Table~\ref{tab:quintiles} splits the Maya test sentences into five equal groups
+by their tokens per word. ChrF does not fall from the first group to the
+fourth. The most fragmented group scores highest (32.0). The Spearman
+correlation between tokens per word and sentence ChrF is $+0.17$, and $+0.18$
+on sentences that were not cut short. The sign is the opposite of what
+fragmentation alone predicts. Domain may explain this, so we do not read the
+positive sign as a benefit of fragmentation.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccc}
+\toprule
+Group & Tokens/word & Sent.\ ChrF & Truncated \\
+\midrule
+1 & 1.67--2.72 & 23.4 & \phantom{0}3\% \\
+2 & 2.72--2.96 & 21.2 & \phantom{0}7\% \\
+3 & 2.96--3.25 & 23.2 & 15\% \\
+4 & 3.25--3.57 & 24.0 & 43\% \\
+5 & 3.57--9.00 & 32.0 & 41\% \\
+\bottomrule
+\end{tabular}
+\caption{Maya CPLM test sentences in five groups of about 270, by tokens per
+word under mT5. Sentence ChrF is the mean per-sentence score of mT5-small
+trained on CPLM (the rerun, 128-token limit).}
+\label{tab:quintiles}
+\end{table}
 
 \paragraph{More data.} Adding 11.5k CCC pairs to CPLM barely changes CPLM quality
 (Table~\ref{tab:data}). The gain is 0.4 ChrF, which is within seed noise
@@ -536,6 +603,10 @@ by only 0.1 to 0.3. We therefore read differences below about 2 ChrF in
 single-seed results as no clear effect. This applies to the default vocabulary in
 Table~\ref{tab:main} and to adding CCC data in Table~\ref{tab:data}. The effects
 of NLLB, mT5-base, CPT and the glottal-aware vocabulary are much larger.
+Appendix~\ref{app:seeds} lists the score of every seed. Seed 42 happens to be
+the weakest of the three mT5-small seeds on CPLM (21.65, against 23.13 and
+23.32). The single-seed vocabulary runs also use seed 42, so comparing them with
+the three-seed mean slightly favours the baseline.
 
 \subsubsection{Preliminary: glyph word-class classification}
 \label{sec:glyph}
@@ -546,7 +617,9 @@ sign catalog\footnote{\url{https://mayacorpus.org/}}. We used stratified 5-fold
 cross-validation. The model reaches 63.9\% $\pm$ 1.9 accuracy. This is
 \emph{below} the majority-class baseline of 66.8\%, which always predicts
 ``noun''. Its macro-F1 is 26.6, against 11.4 for the baseline. So it does learn
-something about the rarer classes. Sign shape alone says little about word class.
+something about the rarer classes. Appendix~\ref{app:glyph} gives the F1 for
+each class. Nouns reach 78.5 and numerals 42.8. Positional roots, with only 14
+examples, are never predicted correctly. Sign shape alone says little about word class.
 This track needs expert annotation and remains future work.
 
 % ---------------------------------------------------------------
@@ -598,6 +671,17 @@ sentences overlap with training. CCC phrases are short and follow fixed
 patterns. \textbf{Automatic metrics only.} No Maya speaker evaluated the
 outputs. We did not build the proposal's native-script interface or run the
 community annotation (Phase~3).
+
+\subsection{Ethical Considerations}
+All corpora we use are public. YUA-ES-CCC is released under CC-BY-4.0, and we
+use the CPLM split as released by \citet{rangel2024cplm}. We did not collect
+new data or work with human participants. Our models are research prototypes.
+Their outputs often change the meaning of a sentence
+(Table~\ref{tab:examples}), so they should not be used for legal, medical or
+official translation without review by Maya speakers. The proposal's community
+components were not carried out, so Maya speakers did not shape this work. That
+is the most important gap to close before any tool is offered to Maya
+communities.
 
 \subsection{Future Work}
 Our results suggest several next steps. We would continue pretraining NLLB on
@@ -670,5 +754,57 @@ Native-script interface, community feedback & Not done; future work \\
 \section{Experiment log}
 Slurm job IDs for every run are listed in \texttt{results/logs/README.md};
 each run's metrics JSON records its configuration, package versions and GPU.
+
+\section{Results for every seed}
+\label{app:seeds}
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcc}
+\toprule
+Model & Seed & CPLM BLEU / ChrF & CCC BLEU / ChrF \\
+\midrule
+mT5-small & 42 & \phantom{0}4.91 / 21.65 & \phantom{0}9.97 / 25.67 \\
+          & 7  & \phantom{0}6.12 / 23.13 & 11.46 / 27.98 \\
+          & 13 & \phantom{0}6.03 / 23.32 & 12.35 / 28.04 \\
+\midrule
++ CPT     & 42 & \phantom{0}6.59 / 24.49 & 12.91 / 29.17 \\
+          & 7  & \phantom{0}6.89 / 25.30 & 12.42 / 29.43 \\
+          & 13 & \phantom{0}6.62 / 24.79 & 12.73 / 29.53 \\
+\midrule
+mT5-base  & 42 & 14.58 / 35.10 & 20.79 / 37.28 \\
+          & 7  & 11.52 / 31.18 & 20.55 / 36.89 \\
+          & 13 & 14.01 / 34.32 & 22.14 / 37.89 \\
+\midrule
+NLLB      & 42 & 25.55 / 46.58 & 24.50 / 40.63 \\
+          & 7  & 25.46 / 46.77 & 24.92 / 41.10 \\
+          & 13 & 25.59 / 46.80 & 22.44 / 40.49 \\
+\bottomrule
+\end{tabular}
+\caption{Scores of each seed for the four models in Table~\ref{tab:main}.}
+\end{table}
+
+\section{Glyph classifier: results by class}
+\label{app:glyph}
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Word class & Signs & F1 (mean $\pm$ s.d.) \\
+\midrule
+Noun               & 721 & 78.5 $\pm$ \phantom{0}1.9 \\
+Transitive verb    & 100 & 25.0 $\pm$ \phantom{0}9.3 \\
+Intransitive verb  & \phantom{0}95 & 17.8 $\pm$ \phantom{0}8.5 \\
+Numeral            & \phantom{0}76 & 42.8 $\pm$ \phantom{0}9.5 \\
+Adjective          & \phantom{0}39 & \phantom{0}6.7 $\pm$ \phantom{0}9.1 \\
+Numeral classifier & \phantom{0}34 & 15.7 $\pm$ 15.1 \\
+Positional root    & \phantom{0}14 & \phantom{0}0.0 $\pm$ \phantom{0}0.0 \\
+\bottomrule
+\end{tabular}
+\caption{Per-class F1 of the ResNet18 glyph classifier over five folds.}
+\end{table}
 
 \end{document}
