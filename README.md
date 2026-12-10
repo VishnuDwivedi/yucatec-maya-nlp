@@ -19,6 +19,15 @@ mT5-small 22.7 ± 0.9 / 27.2 ± 1.4; mT5-small + continued Maya pretraining 24.9
 mT5-base 35.1 / 37.3 (1 seed). Allowing subword pieces to span the glottal stop cuts
 Maya fertility from 3.21 to 1.39 tokens/word but lowers ChrF unless the new tokens are pretrained.
 
+## Quick demo (CPU, ~15 s)
+
+```bash
+python3 scripts/demo.py                          # default CCC test sentence
+python3 scripts/demo.py --index 200 --test cplm  # any test row
+```
+Shows a Maya sentence's tokenization (original mT5 vs Maya pieces vs glottal-aware pieces)
+and the reference next to each trained model's translation (from the committed predictions).
+
 ## Dependencies
 
 - Python 3.10+.
