@@ -7,8 +7,8 @@ English.
 
 **Author:** Vishnu Dwivedi (vdwived2@asu.edu)
 
-© 2026 Vishnu Dwivedi
-Developed as a course project for CSE 576: Topics in NLP, Fall 2026, at Arizona State University.
+© 2026 Vishnu Dwivedi<br>
+Developed as a course project for CSE 576: Topics in NLP, Fall 2026, at Arizona State University.<br>
 Course instructor: Dr. Vivek Gupta.
 
 **Final report:** [`report_tex/final.pdf`](report_tex/final.pdf) (LaTeX source `report_tex/final.tex`).
