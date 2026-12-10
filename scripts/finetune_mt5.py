@@ -1,7 +1,7 @@
 """
 Phase 2 Baseline 2: fine-tune mT5-small on a parallel corpus and report BLEU/ChrF on the
 held-out test split. Defaults reproduce the original Maya -> Spanish run on CPLM
-(job 1639176); the same script runs the Spanish -> English control (docs/NEXT_STEPS.md,
+(job 1639176); the same script runs the Spanish -> English control (docs/EXPERIMENT_LOG.md,
 Step 2) by pointing it at data/raw/es_en_control with different extensions/names.
 
 Besides aggregate test metrics, it writes one row per test sentence (source, reference,

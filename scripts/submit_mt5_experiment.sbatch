@@ -1,5 +1,5 @@
 #!/bin/bash
-# Follow-up mT5-small experiments (docs/NEXT_STEPS.md, Step 2). Same recipe as
+# Follow-up mT5-small experiments (docs/EXPERIMENT_LOG.md, Step 2). Same recipe as
 # Baseline 2 (submit_mt5_baseline.sbatch, job 1639176): 3 epochs, batch 16, lr 3e-4,
 # bf16, mT5-small, 1 GPU. Pick the experiment with EXP:
 #

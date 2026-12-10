@@ -1,4 +1,10 @@
-# Next steps: plan and rationale (post mid-progress report)
+# Experiment log (working notes, post mid-progress report)
+
+> **Note.** This is the working log written while the project was in progress: the plan for each
+> experiment, why it was run, and results as each Slurm job finished. Early single-seed numbers
+> here are superseded by the three-seed results. The final paper
+> ([`report_tex/final.pdf`](../report_tex/final.pdf)) is the authoritative source for all reported numbers.
+
 
 This file records *what* comes next and *why*, in the order it is being
 done. The ordering principle: first do the cheap experiments that make the

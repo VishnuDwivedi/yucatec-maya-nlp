@@ -1,5 +1,5 @@
 """
-Step 4a (docs/NEXT_STEPS.md): continued pretraining of mT5 on Maya text before fine-tuning.
+Step 4a (docs/EXPERIMENT_LOG.md): continued pretraining of mT5 on Maya text before fine-tuning.
 
 Objective: T5 span corruption (the objective mT5 was pretrained with). 15% of tokens in each
 sentence are masked in spans of mean length 3; each span is replaced by a sentinel token in the

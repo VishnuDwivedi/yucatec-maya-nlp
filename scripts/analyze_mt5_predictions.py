@@ -1,5 +1,5 @@
 """
-Sentence-level analysis of the Baseline 2 follow-up runs (docs/NEXT_STEPS.md, Step 2).
+Sentence-level analysis of the Baseline 2 follow-up runs (docs/EXPERIMENT_LOG.md, Step 2).
 
 Reads the per-sentence prediction files written by finetune_mt5.py and answers:
   1. Control: corpus BLEU/ChrF for Maya->Spanish vs the matched Spanish->English run.

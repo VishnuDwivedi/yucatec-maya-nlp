@@ -1,5 +1,5 @@
 """
-Step 4b (docs/NEXT_STEPS.md): extend mT5's SentencePiece vocabulary with Maya subwords.
+Step 4b (docs/EXPERIMENT_LOG.md): extend mT5's SentencePiece vocabulary with Maya subwords.
 
 1. Train a unigram SentencePiece model on the Maya side of the TRAINING data only
    (CPLM train + YUA-ES-CCC context-split train; no dev/test text).

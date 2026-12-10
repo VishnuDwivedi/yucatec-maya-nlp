@@ -4,7 +4,7 @@ Built by `scripts/prepare_es_en_control.py` (seed 576) to match the CPLM
 Maya–Spanish splits in size (10,822 / 1,352 / 1,354), domain mix (CPLM pairs
 starting with a verse number on both sides are counted as Bible: 6,394 / 778 / 802),
 and Spanish sentence-length distribution. `manifest.json` records the exact counts.
-Rationale: `docs/NEXT_STEPS.md`, Step 2.
+Rationale: `docs/EXPERIMENT_LOG.md`, Step 2.
 
 Sources (via OPUS, https://opus.nlpl.eu):
 - **bible-uedin v1** (New Testament only), CC0 1.0. Cite: Christodouloupoulos &

@@ -1,5 +1,5 @@
 """
-Builds the Spanish->English control corpus for Baseline 2 (see docs/NEXT_STEPS.md, Step 2).
+Builds the Spanish->English control corpus for Baseline 2 (see docs/EXPERIMENT_LOG.md, Step 2).
 
 Goal: a Spanish->English parallel set that matches CPLM Maya->Spanish in everything
 except the source language, so mT5-small trained with the identical recipe isolates

@@ -1,5 +1,5 @@
 """
-Step 3 data (docs/NEXT_STEPS.md): a leakage-safe train/dev/test split of YUA-ES-CCC, and the
+Step 3 data (docs/EXPERIMENT_LOG.md): a leakage-safe train/dev/test split of YUA-ES-CCC, and the
 combined CPLM + CCC training set.
 
 Why split by communicative context and not by phrase: YUA-ES-CCC is built from conjugation

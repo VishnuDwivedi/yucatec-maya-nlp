@@ -64,7 +64,7 @@ python3 scripts/analyze_mt5_predictions.py          # -> results/mt5_prediction_
 python3 scripts/make_final_figures.py               # -> report_tex/fig_chrf_by_model.pdf (Figure 1)
 ```
 Every experiment name, what it changes and why is documented at the top of
-`scripts/submit_mt5_experiment.sbatch` and in `docs/NEXT_STEPS.md`. Per-sentence
+`scripts/submit_mt5_experiment.sbatch` and in `docs/EXPERIMENT_LOG.md`. Per-sentence
 predictions and metrics for every reported run are already in `results/`, so the
 tables can be regenerated without a GPU by running only the analysis script.
 
@@ -209,7 +209,7 @@ Check status with `squeue -u $USER`; results land in
 `results/mt5_maya_es_test_metrics.json`.
 
 **Follow-up experiments** (control + ablations, same recipe; rationale in
-`docs/NEXT_STEPS.md`, Step 2) use `scripts/submit_mt5_experiment.sbatch`, one job
+`docs/EXPERIMENT_LOG.md`, Step 2) use `scripts/submit_mt5_experiment.sbatch`, one job
 per experiment. Each writes `results/mt5_<EXP>_test_metrics.json` and a
 per-sentence `results/mt5_<EXP>_test_predictions.tsv` (source, reference,
 hypothesis, source token count, truncation flag, sentence ChrF):
@@ -340,7 +340,7 @@ Short version of the status as the project progressed:
   gap. Within Maya, sentence-level fertility does not predict lower quality.
   CPLM's legal test half overlaps heavily with train (66.5% of sources); on
   unseen sentences Maya→es is BLEU 3.44 / ChrF 20.3. Details in
-  `docs/NEXT_STEPS.md` (Step 2 results) and `results/mt5_prediction_analysis.json`.
+  `docs/EXPERIMENT_LOG.md` (Step 2 results) and `results/mt5_prediction_analysis.json`.
 
 - **Combined CPLM + YUA-ES-CCC retrain (Step 3):** done. YUA-ES-CCC is split by
   held-out communicative context (it's built from conjugation paradigms, so a
@@ -348,7 +348,7 @@ Short version of the status as the project progressed:
   +0.4–0.5 ChrF on either test set. The registers don't transfer: a CPLM-only
   model gets ChrF 12.5 on everyday phrases, a CCC-only model 7.9 on Bible/legal
   text. Best everyday score on unseen topics: ChrF 25.7 (combined). Details in
-  `docs/NEXT_STEPS.md` (Step 3 results).
+  `docs/EXPERIMENT_LOG.md` (Step 3 results).
 
 - **Model-side interventions (Step 3b, runs `s4_*`):** done. **NLLB-200 (600M)**
   fine-tuned on the same data reaches ChrF 46.6 (CPLM) / 40.6 (CCC held-out topics),
@@ -356,7 +356,7 @@ Short version of the status as the project progressed:
   Continued pretraining on Maya text gives mT5 +3 ChrF. **Tokenizer finding:** letting
   subword pieces span the glottal-stop apostrophe cuts Maya fertility from 3.2 to 1.4
   tokens/word, but that vocabulary *hurts* translation unless the new tokens are
-  pretrained (too little data to learn them). Details in `docs/NEXT_STEPS.md`.
+  pretrained (too little data to learn them). Details in `docs/EXPERIMENT_LOG.md`.
 
 - **Size control + seed replicates (Step 3c):** mT5-base (580M) reaches ChrF 35.1 /
   37.3, recovering about half (CPLM) to three-quarters (CCC) of NLLB's lead over
@@ -366,4 +366,4 @@ Short version of the status as the project progressed:
   and default-vocabulary gains are within noise.
 
 **Next steps and the reasoning behind their order:** see
-[`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md).
+[`docs/EXPERIMENT_LOG.md`](docs/EXPERIMENT_LOG.md).
