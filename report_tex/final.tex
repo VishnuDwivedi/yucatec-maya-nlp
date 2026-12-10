@@ -444,7 +444,19 @@ condition; capacity and MT pretraining give the largest gains.}
 
 Table~\ref{tab:main} and Figure~\ref{fig:main} give the main results.
 
-\paragraph{Lower fragmentation alone hurts.} The glottal-aware vocabulary,
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_fertility_vs_chrf.pdf}
+\caption{Fragmentation versus translation quality (CPLM test). Each point is
+one model variant; x is the number of Maya tokens per word its tokenizer
+actually produced. Cutting fragmentation (moving left) does not raise ChrF;
+moving to a larger or MT-pretrained model (moving up at similar
+fragmentation) does. Error bars: $\pm$1 s.d.\ over three seeds.}
+\label{fig:fert_chrf}
+\end{figure}
+
+\paragraph{Lower fragmentation alone hurts.} Figure~\ref{fig:fert_chrf}
+summarises the central result: quality does not track fragmentation. The glottal-aware vocabulary,
 which nearly removes the tokenization tax and truncation (3.8\%), is the
 \emph{worst} condition: $-2.8$ ChrF on CPLM and $-6.7$ on CCC relative to the
 three-seed mT5-small mean. Frequent Maya words become single new tokens whose
@@ -530,7 +542,7 @@ future work.
 The tokenization tax on Yucatec Maya is real (RQ1), and part of it is an
 artifact of a specific, fixable design choice: treating a letter of the
 language as punctuation. However, at this data scale (RQ2--RQ3), fragmentation
-is not what limits translation quality. Neither more Maya data, a longer
+is not what limits translation quality (Figure~\ref{fig:fert_chrf}). Neither more Maya data, a longer
 context, nor a vocabulary that halves fragmentation closes much of the gap,
 while switching to a larger model or one pretrained for translation closes
 most of it. A smaller vocabulary unit is only useful if the model has the data
@@ -582,7 +594,7 @@ communities on native-script and glyph-level representations
 
 \section{Individual Team Contributions}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{p{0.27\columnwidth}p{0.63\columnwidth}}
