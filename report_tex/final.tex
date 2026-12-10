@@ -9,6 +9,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
+\usepackage{float}
 \usepackage{hyperref}
 
 \title{Semantic Sovereignty in NLP: Measuring and Reducing the Tokenization Tax on Yucatec Maya, and What Actually Moves Translation Quality}
@@ -34,6 +35,7 @@ Spanish$\to$English control.
 \end{abstract}
 
 % ---------------------------------------------------------------
+\setcounter{section}{1}% rubric numbering: 1 = Abstract
 \section{Introduction and Problem Statement}
 \label{sec:intro}
 
@@ -41,7 +43,7 @@ Subword tokenizers are trained mostly on high-resource text, so speakers of
 other languages pay more tokens for the same content: higher cost, shorter
 effective context windows, and plausibly worse models
 \citep{rust2021tokenizer,petrov2023unfairness,ahia2023cost,haase2026}.
-Yucatec Maya (\textit{maaya t'aan}), spoken by roughly 800,000 people in Mexico
+Yucatec Maya (\textit{maaya t'aan}), spoken by nearly 800,000 people in Mexico (2020 national census, INEGI)
 and Belize, is a hard case: it is agglutinative, writes the glottal stop as an
 apostrophe inside words (\textit{ba'ax} ``what''), has long and tonal vowels
 marked with accents, and is not covered by NLLB-200's 200 languages
@@ -282,8 +284,9 @@ what it does not share is how that alphabet is used.
 
 \subsubsection{RQ2: Data, truncation and the Spanish$\to$English control}
 
-Fine-tuned mT5-small on CPLM reaches only BLEU 4.46 / ChrF 21.20 for
-Maya$\to$Spanish, while the matched Spanish$\to$English control reaches
+Fine-tuned mT5-small on CPLM reaches only BLEU 4.41 / ChrF 21.28 for
+Maya$\to$Spanish (Table~\ref{tab:data}; an identical rerun used for the
+comparisons below gives 4.46 / 21.20), while the matched Spanish$\to$English control reaches
 27.33 / 48.47 with the same model, recipe, data size and domain mix. The gap is
 therefore not explained by the amount or genre of data. (Our mid-term report
 gave 4.28 / 21.87 for this baseline: that was the trainer's internal score
@@ -378,13 +381,14 @@ mT5-small                              & 3 & 5.69 / 22.70 $\pm$ 0.92 & 22.10 $\p
 mT5-base                               & 3 & 13.37 / 33.53 $\pm$ 2.08 & 32.47 $\pm$ 1.96 & 21.16 / 37.35 $\pm$ 0.50 & 22.0\% \\
 NLLB-200-distilled-600M                & 3 & \textbf{25.53} / \textbf{46.72} $\pm$ 0.12 & \textbf{47.04} $\pm$ 0.16 & \textbf{23.95} / \textbf{40.74} $\pm$ 0.32 & 16.8\% \\
 \midrule
-\textit{Spanish$\to$English control (mT5-small)} & 1 & \textit{27.33 / 48.47} & -- & -- & \phantom{0}\textit{4.2\%} \\
+\textit{es$\to$en control (mT5-small)} & 1 & \textit{27.33 / 48.47} & -- & -- & \phantom{0}\textit{4.2\%} \\
 \bottomrule
 \end{tabular}
 \caption{Maya$\to$Spanish results, all models fine-tuned on CPLM + CCC with
 the same recipe. Mean (and sample standard deviation of ChrF) over seeds where
 three were run. CPT = continued span-corruption pretraining on the Maya
-training text. CCC test = held-out communicative contexts.}
+training text. CCC test = held-out communicative contexts. The control row is scored on the
+Spanish$\to$English control test set, matched to CPLM.}
 \label{tab:main}
 \end{table*}
 
@@ -469,7 +473,7 @@ glottal-aware-vocabulary effects exceed this by a wide margin.
 \label{sec:glyph}
 As a first step toward the proposal's native-script track, we fine-tuned an
 ImageNet-pretrained ResNet18 to predict the word class of 1,079 Classic Maya
-hieroglyph sign images (7 classes, from a public sign catalog), with stratified
+hieroglyph sign images (7 classes, from the mayacorpus.org sign catalog\footnote{\url{https://mayacorpus.org/}}), with stratified
 5-fold cross-validation. It reaches 63.9\% $\pm$ 1.9 accuracy, \emph{below}
 the majority-class baseline (66.8\%, nouns), but 26.6 macro-F1 versus 11.4, so
 it learns some minority-class signal from shape alone. Sign shape is a weak
@@ -566,18 +570,9 @@ every run reported here.
 \bibliography{custom}
 
 \appendix
-\section{Fertility across tokenizers}
-\label{app:fertility}
-\begin{figure}[h]
-\centering
-\includegraphics[width=\columnwidth]{tokens_per_word_all_tokenizers.png}
-\caption{Tokens per word by language and tokenizer (data of
-Table~\ref{tab:fertility}).}
-\end{figure}
-
 \section{Proposal items and outcomes}
 \label{app:scope}
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
