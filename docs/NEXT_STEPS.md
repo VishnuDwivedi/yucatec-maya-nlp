@@ -384,6 +384,71 @@ system, with the size/objective caveat until the mT5-base control is run.
 
 ---
 
+## Step 3c — Size control (mT5-base) and seed replicates ✅ done
+
+### mT5-base: is NLLB's lead just size?
+
+`s5_mt5_base` (job 3530930): mT5-base (580M, about NLLB-600M's size), unchanged mT5
+recipe and the same combined data and test sets. Full-reference ChrF, seed 42:
+
+| Model | CPLM | CPLM unseen | CCC (held-out topics) |
+|---|---|---|---|
+| mT5-small (300M), `s3_combined` | 21.65 | 20.94 | 25.67 |
+| **mT5-base (580M)** | **35.10** | **33.87** | **37.28** |
+| NLLB-200-distilled-600M | 46.58 | 46.87 | 40.63 |
+
+**Model size matters a lot.** Going from mT5-small to mT5-base, with nothing else
+changed, gains +13.5 ChrF on CPLM and +11.6 on CCC. That's ~54% of NLLB's lead over
+mT5-small on CPLM and ~77% on CCC. At matched size, NLLB still leads by **+11.5 ChrF on
+Bible/legal text** and **+3.3 on everyday phrases**; that remainder is what its MT
+pretraining (many-to-many, including Indigenous languages of the Americas), its
+tokenizer and any incidental Maya exposure buy. It also means **the Step 2–3b
+conclusions were drawn with mT5-small**, the model that was too small for this task.
+Effects that looked small there (more data, vocabulary changes) may behave
+differently at larger sizes; that's untested.
+
+### Seed replicates: which differences are real?
+
+Seeds 7 and 13 added to seed 42 for the three key models (jobs 3560774–3560780; the
+first submission, 3532272–3532277, failed because kept checkpoints filled the 100 GB sol
+home directory, and jobs now delete their checkpoints after writing results).
+Full-reference ChrF, mean ± sample std over 3 seeds:
+
+| Model | CPLM | CPLM unseen | CCC |
+|---|---|---|---|
+| mT5-small combined | 22.70 ± 0.92 | 22.10 ± 1.01 | 27.23 ± 1.35 |
+| mT5-small + continued pretraining | 24.86 ± 0.41 | 23.92 ± 0.57 | 29.38 ± 0.19 |
+| NLLB-200 600M | 46.72 ± 0.12 | 47.04 ± 0.16 | 40.74 ± 0.32 |
+
+**Correction to earlier sections.** Steps 3 and 3b cited "≤0.15 ChrF run-to-run
+noise"; that came from re-running the *same* seed (jobs 1639176, 3490512, 3494672).
+Across *different* seeds, mT5-small varies by ~±1 ChrF, and the seed-42 runs used as the
+reference were the lowest of the three. Revised readings:
+- **NLLB vs mT5-small (+24 CPLM, +13.5 CCC): robust.** NLLB is also very stable (±0.1–0.3).
+- **Continued pretraining (+2.2 CPLM, +2.2 CCC over the 3-seed means): real but
+  modest**, about 2 standard deviations of the baseline; it also makes mT5-small much
+  more stable across seeds.
+- **Combining CPLM + CCC (Step 3, +0.4 ChrF) and the default vocabulary extension
+  (Step 3b, +1.9 vs seed 42 but only +0.9 vs the 3-seed mean): within seed noise.**
+  Treat both as "no clear effect", single-seed.
+- **Glottal-aware vocabulary without pretraining: still clearly worse** (19.9 CPLM /
+  20.5 CCC vs 22.7 / 27.2 mean), well outside the noise.
+- **Glottal-aware vocabulary + pretraining (24.6 / 27.2) ≈ pretraining alone.**
+
+**Bottom line for the final report.** Over-fragmentation of Maya is real and partly
+caused by a fixable design flaw (the glottal stop treated as punctuation: 3.2 → 1.4
+tokens/word when fixed). But in these experiments translation quality was driven mainly
+by **model capacity** and by **MT-specific multilingual pretraining** (NLLB). Exposure
+to Maya text helps modestly. Reducing fragmentation alone doesn't help without the
+data to learn the new tokens. Best system: **NLLB-200-distilled-600M fine-tuned on CPLM
++ CCC: ChrF 46.7 ± 0.1 (Bible/legal), 40.7 ± 0.3 (unseen everyday topics).**
+
+**Possible follow-ups** (not run): NLLB with continued pretraining on Maya; the
+glottal-aware vocabulary on NLLB or mT5-base; NLLB-1.3B; seeds for the remaining
+single-seed runs.
+
+---
+
 ## Step 4 — Provenance housekeeping ✅ done (all five Baseline 2 logs now in `results/logs/`)
 
 **What.** Pull the remaining Slurm `.out` log off `sol` into `results/logs/`

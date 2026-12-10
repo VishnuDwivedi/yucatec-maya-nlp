@@ -146,7 +146,9 @@ def main():
         cplm_train = {l.strip() for l in f}
     step3 = {}
     for model in ("s3_cplm_only", "s3_ccc_only", "s3_combined",
-                  "s4_cpt", "s4_tokext_std", "s4_tokext", "s4_tokext_cpt", "s4_nllb"):
+                  "s4_cpt", "s4_tokext_std", "s4_tokext", "s4_tokext_cpt", "s4_nllb", "s5_mt5_base",
+                  "s3_combined_seed7", "s3_combined_seed13", "s4_cpt_seed7", "s4_cpt_seed13",
+                  "s4_nllb_seed7", "s4_nllb_seed13"):
         for test in ("cplm", "ccc"):
             p = Path(f"results/mt5_{model}_{test}_test_predictions.tsv")
             if not p.exists():

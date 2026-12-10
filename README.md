@@ -275,5 +275,12 @@ error analysis, and next steps. Short version:
   tokens/word, but that vocabulary *hurts* translation unless the new tokens are
   pretrained (too little data to learn them). Details in `docs/NEXT_STEPS.md`.
 
+- **Size control + seed replicates (Step 3c):** mT5-base (580M) reaches ChrF 35.1 /
+  37.3, recovering about half (CPLM) to three-quarters (CCC) of NLLB's lead over
+  mT5-small, so capacity matters a lot. Over 3 seeds: NLLB 46.7 ± 0.1 / 40.7 ± 0.3;
+  mT5-small + continued pretraining 24.9 ± 0.4 / 29.4 ± 0.2; mT5-small 22.7 ± 0.9 /
+  27.2 ± 1.4. Seed noise for mT5-small is ~±1 ChrF, so the Step 3 data-combination
+  and default-vocabulary gains are within noise.
+
 **Next steps and the reasoning behind their order:** see
 [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md).

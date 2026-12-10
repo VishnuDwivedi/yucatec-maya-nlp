@@ -39,3 +39,8 @@ into this directory under the name above, then commit it.
 | 3510250 | s4_tokext_std  | COMPLETED (valid): default Maya vocabulary extension |
 | 3510252 | s4_tokext_cpt  | COMPLETED (valid): glottal-aware extension + continued pretraining |
 | 3510258 | s4_nllb        | COMPLETED (valid): NLLB-200-distilled-600M fine-tune |
+| 3530930 | s5_mt5_base    | COMPLETED (valid): mT5-base size control |
+| 3532272-3532277 | seed replicates | FAILED: sol home dir full (kept checkpoints); resubmitted |
+| 3560774, 3560776 | s3_combined SEED=7/13 | COMPLETED (valid) |
+| 3560777, 3560778 | s4_cpt SEED=7/13 | COMPLETED (valid) |
+| 3560779, 3560780 | s4_nllb SEED=7/13 | COMPLETED (valid) |
