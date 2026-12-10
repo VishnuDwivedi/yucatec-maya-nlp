@@ -11,8 +11,7 @@
 \usepackage{multirow}
 \usepackage{hyperref}
 
-\title{Semantic Sovereignty in NLP: Measuring and Reducing the Tokenization Tax\\
-on Yucatec Maya, and What Actually Moves Translation Quality}
+\title{Semantic Sovereignty in NLP: Measuring and Reducing the Tokenization Tax on Yucatec Maya, and What Actually Moves Translation Quality}
 
 \author{Vishnu Dwivedi \\
   Arizona State University \\
@@ -25,17 +24,17 @@ on Yucatec Maya, and What Actually Moves Translation Quality}
 \begin{abstract}
 Multilingual subword tokenizers split Yucatec Maya into 1.8--2.3$\times$ more
 tokens per word than English. We measure this tax across four tokenizers, show
-that roughly half of it comes from treating the glottal-stop apostrophe as
-punctuation (fixing it cuts mT5 fertility from 3.21 to 1.39), and test whether
-reducing fragmentation improves Maya$\to$Spanish translation. It does not on
-its own: the low-fragmentation vocabulary lowers ChrF unless its new tokens are
-pretrained. Over three seeds, model capacity and translation-specific
-pretraining dominate: NLLB-200 reaches ChrF 46.7 versus 22.7 for mT5-small,
-within 2 points of a matched Spanish$\to$English control.
+that half of it comes from treating the glottal-stop apostrophe as punctuation
+(fixing it cuts mT5 fertility from 3.21 to 1.39), and test in 18 fine-tuning
+runs whether less fragmentation improves Maya$\to$Spanish translation. Alone,
+it does not: the new tokens must be pretrained. Model capacity and
+translation-specific pretraining dominate: over three seeds, NLLB-200 reaches
+ChrF 46.7 versus 22.7 for mT5-small, within 2 points of a matched
+Spanish$\to$English control.
 \end{abstract}
 
 % ---------------------------------------------------------------
-\section{Introduction}
+\section{Introduction and Problem Statement}
 \label{sec:intro}
 
 Subword tokenizers are trained mostly on high-resource text, so speakers of
@@ -62,6 +61,12 @@ vocabulary, continued pretraining on Maya, a larger model, or a model
 pretrained for translation?
 \end{description}
 
+\paragraph{Why it matters.} If a language is split into twice as many tokens,
+its speakers pay twice as much per word for commercial models, fit half as much
+text into a context window, and may get worse output. Knowing whether fixing
+the tokenizer or something else is the better investment matters for every
+community building language technology with little data.
+
 \paragraph{Contributions.} (1) A fertility benchmark of Maya under mBERT, mT5,
 XLM-R and NLLB-200 (\S\ref{sec:fertility}). (2) A leakage-audited evaluation
 setup: a context-held-out split of YUA-ES-CCC, a measured train/test overlap in
@@ -74,8 +79,25 @@ fragmentation, drive quality at this data scale (\S\ref{sec:results}). Code,
 data-preparation scripts, logs and per-sentence predictions are public at
 \url{https://github.com/VishnuDwivedi/yucatec-maya-nlp}.
 
+\paragraph{Scope changes since the proposal.} The proposal also planned a
+native-script (glyph-based) tokenizer and community annotation of glyph
+semantics. These depend on expert and community collaboration that could not be
+arranged in the semester, so the finished project concentrates on measuring the
+tokenization tax and testing model-side remedies on alphabetic Maya; the glyph
+track was reduced to a preliminary classifier (\S\ref{sec:glyph}). Three data
+sources also changed: FLORES-200 turned out not to contain Yucatec Maya and is
+used only for English, Spanish and Hindi; the proposal's ``14,438-sentence''
+dataset was identified as YUA-ES-CCC (14,332 pairs); and the obtained CPLM
+release has 13,528 Maya pairs rather than the 28,135 cited (which likely also
+counted Chol). The Spanish$\to$English control, the context-held-out CCC split,
+vocabulary extension, continued pretraining, and the mT5-base and NLLB
+comparisons were added during the project in response to intermediate results.
+
 % ---------------------------------------------------------------
-\section{Related Work}
+\section{Completed Work and Evaluation}
+\label{sec:work}
+
+\subsection{Related Work and Background}
 \label{sec:related}
 
 \paragraph{Tokenization inequity.}
@@ -94,7 +116,10 @@ Extending a pretrained model's vocabulary with target-language pieces and
 continuing pretraining are standard adaptation tools
 \citep{chau2020parsing,gururangan2020dapt}. We test both in a setting where the
 only available Maya text is the training data itself, which separates the
-effect of the objective from the effect of additional text.
+effect of the objective from the effect of additional text. These papers
+shaped our design: fertility (tokens per word) as the measure of the tax
+\citep{rust2021tokenizer}, and vocabulary extension and continued pretraining
+as the two standard remedies to test.
 
 \paragraph{NLP for Indigenous languages of the Americas.}
 The AmericasNLP shared tasks established machine translation benchmarks for
@@ -107,8 +132,7 @@ contexts. \citet{joshi2020} place Mayan languages in the lowest resource tier,
 and \citet{bird2022} cautions that ``low-resource'' locates the problem in the
 language rather than in the infrastructure, a framing this project follows.
 
-% ---------------------------------------------------------------
-\section{Data}
+\subsection{Data and Benchmarking}
 \label{sec:data}
 
 \paragraph{CPLM} \citep{rangel2024cplm}: 13,528 Maya--Spanish sentence pairs,
@@ -139,8 +163,15 @@ duplicate alignments) and JRC-Acquis \citep{steinberger2006jrc}.
 CPLM Maya and Spanish, CCC Maya and Spanish, and FLORES-200 English, Spanish
 and Hindi.
 
-% ---------------------------------------------------------------
-\section{Methods}
+\paragraph{Evaluation setup.} Every translation model is evaluated on two
+test sets with different purposes: the CPLM test set (formal Bible and legal
+text, plus its 987-sentence unseen-in-training subset) and the CCC test set
+(everyday phrases from topics never seen in training). Preprocessing is
+minimal: whitespace stripping and exact-match deduplication. We keep the
+original orthography, because an orthography normaliser we built changed
+fertility by at most 0.7\%.
+
+\subsection{Methodology and Implementation}
 \label{sec:methods}
 
 \paragraph{Fertility.} Tokens per whitespace-separated word under the
@@ -180,11 +211,29 @@ the target is \texttt{spa\_Latn}.
 The three central models (mT5-small, mT5-small+CPT, NLLB) are each run with
 three seeds (42, 7, 13); the other conditions were run with one seed.
 
+\paragraph{How the components fit together.} The repository is a pipeline in
+which each stage writes files the next stage reads.
+(1) \texttt{prepare\_ccc\_split.py} and \texttt{prepare\_es\_en\_control.py}
+build the splits in \texttt{data/raw/}.
+(2) \texttt{tokenization\_benchmark.py} computes fertility (Table~\ref{tab:fertility}).
+(3) Optionally, \texttt{extend\_mt5\_vocab.py} adds Maya pieces and
+\texttt{pretrain\_mt5\_maya.py} runs continued pretraining, each saving an
+intermediate model.
+(4) \texttt{finetune\_mt5.py} fine-tunes any of these (or NLLB) and writes a
+metrics JSON and a per-sentence prediction file for each test set.
+(5) \texttt{analyze\_mt5\_predictions.py} re-scores all prediction files
+(domains, unseen subsets, truncation, seeds) into one JSON from which every
+table here is built.
+One Slurm script, \texttt{submit\_mt5\_experiment.sbatch}, chains steps
+(3)--(4) for each named experiment, so every run in this paper corresponds to
+one job ID and log in \texttt{results/logs/}. A CPU-only
+\texttt{demo.py} shows a sentence's tokenization and every model's output.
+
 % ---------------------------------------------------------------
-\section{Results}
+\subsection{Final Results and Analysis}
 \label{sec:results}
 
-\subsection{RQ1: The tokenization tax}
+\subsubsection{RQ1: The tokenization tax}
 \label{sec:fertility}
 
 \begin{table}[t]
@@ -210,13 +259,13 @@ does not cover it.}
 \label{tab:fertility}
 \end{table}
 
-Table~\ref{tab:fertility} shows that Maya needs 2.5--3.2 tokens per word, 2.0--2.3$\times$
+Table~\ref{tab:fertility} shows that Maya needs 2.5--3.2 tokens per word, 1.8--2.3$\times$
 English and more than Hindi under every tokenizer. The tax is smaller than the
 3--5$\times$ reported for some non-Latin scripts \citep{churchill2026}, because
 Maya shares the Latin alphabet with the tokenizers' high-resource languages;
 what it does not share is how that alphabet is used.
 
-\subsection{RQ2: Data, truncation and the Spanish$\to$English control}
+\subsubsection{RQ2: Data, truncation and the Spanish$\to$English control}
 
 Fine-tuned mT5-small on CPLM reaches only BLEU 4.46 / ChrF 21.20 for
 Maya$\to$Spanish, while the matched Spanish$\to$English control reaches
@@ -254,7 +303,7 @@ ChrF on CPLM test sentences whose source is not in training.}
 \label{tab:data}
 \end{table}
 
-\subsection{RQ3a: The glottal stop and vocabulary extension}
+\subsubsection{RQ3a: The glottal stop and vocabulary extension}
 \label{sec:tokext}
 
 SentencePiece by default splits at changes of Unicode script class, and the
@@ -287,7 +336,7 @@ pieces learned from Maya training text.}
 \label{tab:tokext}
 \end{table}
 
-\subsection{RQ3b: What moves translation quality}
+\subsubsection{RQ3b: What moves translation quality}
 
 \begin{table*}[t]
 \centering
@@ -382,7 +431,7 @@ Underlined: substituted frequent training words.}
 \label{tab:examples}
 \end{table}
 
-\subsection{Seed variance}
+\subsubsection{Seed variance}
 \label{sec:seeds}
 Repeated runs with the \emph{same} seed differ by at most 0.15 ChrF, but
 different seeds move mT5-small by about $\pm$1 ChrF. Differences below
@@ -391,7 +440,7 @@ vocabulary extension, and adding CCC data in Table~\ref{tab:data}) should
 therefore be read as ``no clear effect''. The NLLB, mT5-base, CPT and
 glottal-aware-vocabulary effects exceed this by a wide margin.
 
-\subsection{Preliminary: glyph word-class classification}
+\subsubsection{Preliminary: glyph word-class classification}
 \label{sec:glyph}
 As a first step toward the proposal's native-script track, we fine-tuned an
 ImageNet-pretrained ResNet18 to predict the word class of 1,079 Classic Maya
@@ -403,8 +452,10 @@ cue for grammatical class; this track needs expert annotation and remains
 future work.
 
 % ---------------------------------------------------------------
-\section{Discussion}
+\section{Conclusion, Limitations, and Future Work}
 \label{sec:discussion}
+
+\subsection{Conclusion}
 
 The tokenization tax on Yucatec Maya is real (RQ1), and part of it is an
 artifact of a specific, fixable design choice: treating a letter of the
@@ -420,8 +471,16 @@ start from the strongest available MT-pretrained model, then adapt it to the
 language, and fix the tokenizer when there is enough text to pretrain the
 new pieces.
 
-% ---------------------------------------------------------------
-\section*{Limitations}
+\paragraph{Challenges and how we addressed them.} Three problems would have
+invalidated results had they gone unnoticed, and each was fixed: the CPLM
+legal test half overlaps with training (we report an unseen subset); the first
+version of the control corpus contained duplicate Bible alignments that leaked
+40\% of its test set (rebuilt from one English translation); and CCC's paradigm
+structure made a random split meaningless (split by held-out context).
+Single-seed differences turned out to be within seed noise, so we added
+replicates and corrected our earlier claims.
+
+\subsection{Limitations}
 \label{sec:limitations}
 
 \textbf{Confounds in the NLLB comparison.} NLLB differs from mT5 in
@@ -439,7 +498,7 @@ only}; no native-speaker evaluation was performed, and the original proposal's
 native-script glyph interface and community annotation (Phase~3) were not
 carried out.
 
-\section*{Future Work}
+\subsection{Future Work}
 Combining the strongest findings: continued pretraining of NLLB on Maya, and
 glottal-aware vocabulary extension on NLLB or larger mT5 models with enough
 pretraining for the new tokens; registering a proper Maya language code; human
@@ -447,14 +506,14 @@ evaluation with Maya speakers; and, as originally proposed, working with Maya
 communities on native-script and glyph-level representations
 \citep{bird2022}.
 
-\section*{Team Contributions}
+\section{Individual Team Contributions}
 
 \begin{table}[h]
 \centering
 \small
-\begin{tabular}{p{0.22\columnwidth}p{0.68\columnwidth}}
+\begin{tabular}{p{0.27\columnwidth}p{0.63\columnwidth}}
 \toprule
-Member & Contributions \\
+Team Member & Completed Contributions \\
 \midrule
 Vishnu Dwivedi & Sole team member: proposal and research questions;
 data collection and auditing (CPLM, YUA-ES-CCC, control corpus); fertility
