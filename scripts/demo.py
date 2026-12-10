@@ -17,9 +17,16 @@ import csv
 import os
 import sys
 import tempfile
+import warnings
+
+warnings.filterwarnings("ignore")              # keep the demo screen readable
+os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
 
 import sentencepiece as spm
 from transformers import AutoTokenizer
+from transformers.utils import logging as hf_logging
+
+hf_logging.set_verbosity_error()
 
 TRAIN_MAYA = "data/raw/combined_cplm_ccc/train.maya"
 MODELS = [
@@ -56,10 +63,12 @@ def main():
     n_words = len(src.split())
 
     print("=" * 78)
-    print(f"Maya input: {src}")
+    print(f"INPUT  Maya sentence ({args.test.upper()} test set, row {idx}, never seen in training):")
+    print(f"       {src}")
     print("=" * 78)
-    print("\nPart 1 - how many pieces does the model see?\n")
-    mt5 = AutoTokenizer.from_pretrained("google/mt5-small")
+    print("\nSTEP 1  Tokenization: how many pieces does the model see?  (RQ1, RQ3a)")
+    print("        Runs live here. Same as scripts/tokenization_benchmark.py and extend_mt5_vocab.py.\n")
+    mt5 = AutoTokenizer.from_pretrained("google/mt5-small", legacy=True)
     show("original mT5 tokenizer", mt5.tokenize(src), n_words)
     with tempfile.TemporaryDirectory() as d:
         for label, glottal in [("Maya pieces, default settings", False),
@@ -71,13 +80,17 @@ def main():
             sp = spm.SentencePieceProcessor(model_file=prefix + ".model")
             show(label, sp.encode(src, out_type=str), n_words)
 
-    print("\nPart 2 - what did each trained model output?\n")
+    print("\nSTEP 2  Translation by each fine-tuned model  (RQ3b)")
+    print("        Models were trained on the ASU Sol cluster (scripts/finetune_mt5.py); their outputs")
+    print(f"        are read from results/mt5_<run>_{args.test}_test_predictions.tsv.\n")
     if idx is None:
-        print("  (sentence not in the test set; Part 2 needs a test sentence, e.g. run without arguments)")
+        print("  (sentence not in the test set; Step 2 needs a test sentence, e.g. run without arguments)")
         return
+    print("OUTPUT  Spanish translation                                  sentence ChrF")
     print(f"  {'reference':30s} {first[idx]['reference']}")
     for label, run in MODELS:
-        print(f"  {label:30s} {rows[run][idx]['hypothesis']}")
+        r = rows[run][idx]
+        print(f"  {label:30s} {r['hypothesis']:38s} {float(r['sent_chrf']):6.1f}")
     print()
 
 
