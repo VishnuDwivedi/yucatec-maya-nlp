@@ -10,6 +10,8 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
 \usepackage{hyperref}
 
 \title{Semantic Sovereignty in NLP: Measuring and Reducing the Tokenization Tax on Yucatec Maya, and What Actually Moves Translation Quality}
@@ -190,6 +192,44 @@ fertility by at most 0.7\%.
 \subsection{Methodology and Implementation}
 \label{sec:methods}
 
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, node distance=0.32cm and 0.32cm,
+  box/.style={draw=black!70, rounded corners=2pt, align=center, text width=2.15cm,
+              minimum height=1.05cm, inner sep=2.5pt, fill=white},
+  data/.style={box, fill=blue!6},
+  opt/.style={box, dashed, fill=orange!8},
+  res/.style={box, fill=green!7},
+  arr/.style={-{Stealth[length=2mm]}, black!75, line width=0.6pt}]
+% row 1: data
+\node[data] (raw) {\textbf{Corpora}\\CPLM, YUA-ES-CCC,\\OPUS Bible, JRC-Acquis};
+\node[box, right=of raw] (prep) {\textbf{Data preparation}\\dedup, context-held-out\\CCC split, matched control};
+\node[data, right=of prep] (splits) {\textbf{Splits}\\CPLM, CCC, CPLM+CCC,\\es$\to$en control};
+\node[box, right=of splits] (fert) {\textbf{Fertility benchmark}\\mBERT, mT5,\\XLM-R, NLLB tokenizers};
+\node[res, right=of fert] (t1) {\textbf{RQ1}\\tokens/word\\(Table~\ref{tab:fertility})};
+% row 2: models
+\node[box, below=0.75cm of raw] (base) {\textbf{Base model}\\mT5-small, mT5-base\\or NLLB-200-600M};
+\node[opt, right=of base] (vocab) {\textbf{Vocabulary extension}\\Maya SentencePiece\\(default / glottal-aware)};
+\node[opt, right=of vocab] (cpt) {\textbf{Continued pretraining}\\span corruption on\\Maya training text};
+\node[box, right=of cpt] (ft) {\textbf{Fine-tuning}\\Maya$\to$Spanish, 3 epochs,\\seeds 42 / 7 / 13};
+\node[res, right=of ft] (pred) {\textbf{Predictions}\\per sentence + metrics,\\CPLM \& CCC test};
+\node[res, right=of pred] (ana) {\textbf{Analysis}\\sacreBLEU, unseen subset,\\truncation, seeds $\to$\\Tables~\ref{tab:data}--\ref{tab:main}, Fig.~\ref{fig:main}};
+\draw[arr] (raw) -- (prep); \draw[arr] (prep) -- (splits); \draw[arr] (splits) -- (fert); \draw[arr] (fert) -- (t1);
+\draw[arr] (base) -- (vocab); \draw[arr] (vocab) -- (cpt); \draw[arr] (cpt) -- (ft); \draw[arr] (ft) -- (pred); \draw[arr] (pred) -- (ana);
+\draw[arr] (splits.south) |- ++(0,-0.3) -| (ft.north);
+\begin{scope}[on background layer]
+\node[draw=black!40, dotted, rounded corners=3pt, fit=(vocab)(cpt)(ft), inner sep=4pt, label={[font=\scriptsize\itshape, black!60]below:one Slurm job per experiment (\texttt{submit\_mt5\_experiment.sbatch})}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{System pipeline. Top: data preparation and the tokenization benchmark
+(RQ1). Bottom: translation experiments (RQ2--RQ3). Dashed orange steps are
+optional: skipping both gives the plain fine-tuning baseline, and each
+combination defines one intervention. Every box maps to one script in the repository.}
+\label{fig:pipeline}
+\end{figure*}
+
+
 \paragraph{Fertility.} Tokens per whitespace-separated word under the
 tokenizers of mBERT \citep{devlin2019bert}, mT5 \citep{xue2021mt5}, XLM-R
 \citep{conneau2020xlmr} and NLLB-200 \citep{nllb2022}.
@@ -228,8 +268,9 @@ the target is \texttt{spa\_Latn}.
 Four models (mT5-small, mT5-small+CPT, mT5-base, NLLB) are each run with
 three seeds (42, 7, 13); the three vocabulary conditions were run with one seed.
 
-\paragraph{How the components fit together.} The repository is a pipeline in
-which each stage writes files the next stage reads.
+\paragraph{How the components fit together.} Figure~\ref{fig:pipeline} shows the
+system. The repository is a pipeline in which each stage writes files the next
+stage reads.
 (1) \texttt{prepare\_ccc\_split.py} and \texttt{prepare\_es\_en\_control.py}
 build the splits in \texttt{data/raw/}.
 (2) \texttt{tokenization\_benchmark.py} computes fertility (Table~\ref{tab:fertility}).
