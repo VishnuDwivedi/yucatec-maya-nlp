@@ -226,7 +226,7 @@ our orthography normaliser changed token counts by at most 0.7\%.
 \draw[arr] (base) -- (vocab); \draw[arr] (vocab) -- (cpt); \draw[arr] (cpt) -- (ft); \draw[arr] (ft) -- (pred); \draw[arr] (pred) -- (ana);
 \draw[arr] (splits.south) |- ++(0,-0.3) -| (ft.north);
 \begin{scope}[on background layer]
-\node[draw=black!40, dotted, rounded corners=3pt, fit=(vocab)(cpt)(ft), inner sep=4pt, label={[font=\scriptsize\itshape, black!60]below:one Slurm job per experiment (\texttt{submit\_mt5\_experiment.sbatch})}] {};
+\node[draw=black!40, dotted, rounded corners=3pt, fit=(vocab)(cpt)(ft), inner sep=4pt, label={[font=\scriptsize\itshape, black!60]below:one Slurm job per experiment (\textup{\texttt{submit\_mt5\_experiment.sbatch}})}] {};
 \end{scope}
 \end{tikzpicture}
 \caption{System pipeline. The top row prepares the data and measures token
