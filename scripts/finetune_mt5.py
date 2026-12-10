@@ -16,6 +16,7 @@ import argparse
 import csv
 import json
 import os
+import shutil
 
 import evaluate
 import numpy as np
@@ -73,6 +74,9 @@ def main():
                          "'{test}', which is replaced by NAME.")
     ap.add_argument("--seed", type=int, default=42,
                     help="Training seed (42 = the Trainer default used by all earlier runs).")
+    ap.add_argument("--keep_checkpoints", action="store_true",
+                    help="Keep output_dir checkpoints (3-14 GB per run). By default they are deleted once "
+                         "metrics and predictions are written; 18 kept runs filled a 100 GB sol home dir.")
     ap.add_argument("--no_bf16", action="store_true",
                     help="Disable bf16 (local CPU smoke tests only; GPU runs use bf16).")
     args = ap.parse_args()
@@ -194,6 +198,9 @@ def main():
 
         print(f"Test metrics ({name or 'test'}):", test_metrics)
         print(f"Wrote {metrics_out} and {predictions_out}")
+
+    if not args.keep_checkpoints:
+        shutil.rmtree(args.output_dir, ignore_errors=True)
 
 
 if __name__ == "__main__":

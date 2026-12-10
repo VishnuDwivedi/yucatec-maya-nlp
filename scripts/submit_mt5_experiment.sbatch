@@ -131,3 +131,6 @@ python3 scripts/finetune_mt5.py "${COMMON[@]}" ${SEED_ARGS[@]+"${SEED_ARGS[@]}"}
   --output_dir "results/mt5_${EXP}${TAG_SUFFIX}" \
   --metrics_out "results/mt5_${OUT_TAG}_test_metrics.json" \
   --predictions_out "results/mt5_${OUT_TAG}_test_predictions.tsv"
+
+# Intermediate models (continued-pretrained / vocabulary-extended) are only needed by this job.
+rm -rf "$MODELS"
