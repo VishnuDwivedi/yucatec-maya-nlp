@@ -298,7 +298,7 @@ third-party data or models, which keep their own terms:
 
 | Resource | Use here | License / terms |
 |---|---|---|
-| CPLM Maya–Spanish corpus (Rangel & Kobayashi, 2024; via `RIKEN-DKO/iikim_translator`) | MT training/eval | Terms of the original release; redistributed unchanged for research |
+| CPLM Maya–Spanish corpus (created by Sierra Martínez et al., LREC 2020; split released by Rangel & Kobayashi, AmericasNLP 2024, via `RIKEN-DKO/iikim_translator`) | MT training/eval | Terms of the original release; redistributed unchanged for research |
 | YUA-ES-CCC (Molina-Villegas et al.; CentroGeo + SEDECULTA) | MT training/eval | CC BY 4.0 |
 | AmericasNLP 2024 Shared Task 2 (Maya) | tokenization samples | Shared-task data terms |
 | FLORES-200 (Meta) | tokenization samples | CC BY-SA 4.0 |
