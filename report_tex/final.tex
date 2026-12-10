@@ -14,7 +14,7 @@
 \usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
 \usepackage{hyperref}
 
-\title{Semantic Sovereignty in NLP: Measuring and Reducing the Tokenization Tax on Yucatec Maya, and What Actually Moves Translation Quality}
+\title{Semantic Sovereignty in NLP: Measuring the Tokenization Tax on Yucatec Maya and Testing What Improves Translation}
 
 \author{Vishnu Dwivedi \\
   Arizona State University \\
@@ -33,75 +33,83 @@ Language models split text into pieces called tokens. Many languages need more t
 \section{Introduction and Problem Statement}
 \label{sec:intro}
 
-Subword tokenizers are trained mostly on high-resource text, so speakers of
-other languages pay more tokens for the same content: higher cost, shorter
-effective context windows, and plausibly worse models
+Subword tokenizers learn their vocabulary mostly from high-resource text.
+Speakers of other languages therefore need more tokens to say the same thing.
+This raises the cost of using commercial models. It shrinks how much text fits
+in a model's context window. It may also lower output quality
 \citep{rust2021tokenizer,petrov2023unfairness,ahia2023cost,haase2026}.
-Yucatec Maya (\textit{maaya t'aan}), spoken by nearly 800,000 people in Mexico (2020 national census, INEGI)
-and Belize, is a hard case: it is agglutinative, writes the glottal stop as an
-apostrophe inside words (\textit{ba'ax} ``what''), has long and tonal vowels
-marked with accents, and is not covered by NLLB-200's 200 languages
-\citep{nllb2022}. Recent work on tokenization premiums does not benchmark it
-directly \citep{churchill2026}.
 
-This project asks three research questions:
+Yucatec Maya (\textit{maaya t'aan}) has nearly 800,000 speakers in Mexico (2020
+national census, INEGI) and Belize. It is a hard case for tokenizers. Its words
+are built from many small parts. The glottal stop is written as an apostrophe
+inside words, as in \textit{ba'ax} ``what''. Long and tonal vowels carry accent
+marks. NLLB-200 does not include Maya among its 200 languages \citep{nllb2022},
+and recent studies of tokenization costs do not measure it
+\citep{churchill2026}.
+
+We ask three research questions.
 \begin{description}
 \setlength\itemsep{0pt}
-\item[RQ1] How large is the tokenization tax on Yucatec Maya across widely used
-multilingual tokenizers?
-\item[RQ2] How much of the Maya$\to$Spanish translation gap is explained by
-fragmentation and its side effects (e.g.\ truncation), as opposed to data
-scarcity?
-\item[RQ3] Which interventions close the gap: more data, a Maya-aware
-vocabulary, continued pretraining on Maya, a larger model, or a model
-pretrained for translation?
+\item[RQ1] How many more tokens does Yucatec Maya need than other languages
+under common multilingual tokenizers?
+\item[RQ2] Does fragmentation explain the gap in Maya$\to$Spanish translation
+quality, or is the small amount of data the cause?
+\item[RQ3] Which change helps translation most? We test more data, a Maya
+vocabulary, extra pretraining on Maya, a larger model, and a model pretrained
+for translation.
 \end{description}
 
-\paragraph{Why it matters.} If a language is split into twice as many tokens,
-its speakers pay twice as much per word for commercial models, fit half as much
-text into a context window, and may get worse output. Knowing whether fixing
-the tokenizer or something else is the better investment matters for every
-community building language technology with little data.
+\paragraph{Why it matters.} A language that needs twice as many tokens costs
+twice as much per word on commercial models. Only half as much of it fits in a
+context window. Communities with little data need to know where to spend their
+effort. Fixing the tokenizer is one option. Changing the model is another.
 
-\paragraph{Contributions.} (1) A fertility benchmark of Maya under mBERT, mT5,
-XLM-R and NLLB-200 (\S\ref{sec:fertility}). (2) A leakage-audited evaluation
-setup: a context-held-out split of YUA-ES-CCC, a measured train/test overlap in
-CPLM, and a Spanish$\to$English control matched to the Maya data in size,
-domain mix and length (\S\ref{sec:data}). (3) The finding that about half of
-Maya's over-fragmentation comes from one design mismatch, the glottal stop
-(\S\ref{sec:tokext}). (4) Controlled fine-tuning experiments with three-seed
-replicates showing that capacity and translation-specific pretraining, not
-fragmentation, drive quality at this data scale (\S\ref{sec:results}). Code,
-data-preparation scripts, logs and per-sentence predictions are public at
+\paragraph{Contributions.} We make four contributions.
+(1) We measure Maya's token counts under mBERT, mT5, XLM-R and NLLB-200
+(\S\ref{sec:fertility}).
+(2) We build a careful evaluation setup. Our CCC split holds out whole topics.
+We check how much the CPLM test set overlaps with training. A
+Spanish$\to$English control matches the Maya data in size, domain and length
+(\S\ref{sec:data}).
+(3) We show that about half of Maya's extra tokens come from one cause, the
+handling of the glottal stop (\S\ref{sec:tokext}).
+(4) We run controlled translation experiments with three random seeds. They
+show that model size and translation pretraining matter most at this data scale
+(\S\ref{sec:results}).
+All code, logs and per-sentence outputs are public at
 \url{https://github.com/VishnuDwivedi/yucatec-maya-nlp}.
 
-\paragraph{Scope changes since the proposal.} The proposal had three parts:
-(i) a tokenization benchmark comparing Latin subword, image-based glyph
-(SEETOK-Maya) and native-script strategies; (ii) an expert- and
-community-annotated Concept$\leftrightarrow$Glyph$\leftrightarrow$Token
-dataset; and (iii) a native-script interface co-designed with Maya speakers.
-Part (i) was completed for subword tokenizers and extended into the
-translation experiments reported here. Parts (ii) and (iii), and the image
-tokenizer, depended on recruiting Maya linguists and community annotators,
-which did not happen within the semester; rather than build them without the
-community, as \citet{bird2022} warns against, we reduced the glyph track to a
-preliminary classifier (\S\ref{sec:glyph}). As a result, this paper answers
-the proposal's second question (the limitations of current models on Maya) in
-depth, through RQ1--RQ3 below, and leaves the image-tokenization and Nushu
-questions open. Back-translation augmentation and the INALI-versus-Academia
-orthography tests were also dropped: the orthography normaliser changed
-fertility by at most 0.7\%, and the corpora do not label which convention each
-sentence uses. On the data side, FLORES-200 turned out not to include Yucatec
-Maya, the proposal's ``14,438-sentence AmericasNLP'' set is YUA-ES-CCC (14,332
-pairs), and the obtained CPLM release has 13,528 Maya pairs rather than
-28,135, a figure that likely also counts Chol. Several experiments were added
-in response to intermediate results: the Spanish$\to$English control, the
-context-held-out CCC split, vocabulary extension, continued pretraining, and
-the mT5-base and NLLB comparisons. Of the plans in our mid-term report, the
-combined-corpus retrain, the XLM-R and NLLB tokenizer comparison and the
-Spanish$\to$English control were completed; annotator outreach and the search
-for mixed-orthography text were not. Appendix~\ref{app:scope} maps every
-proposal item to its outcome.
+\paragraph{Scope changes since the proposal.} The proposal had three parts. The
+first was a tokenization benchmark comparing subword, image-based glyph
+(SEETOK-Maya) and native-script methods. The second was a
+Concept$\leftrightarrow$Glyph$\leftrightarrow$Token dataset annotated by experts
+and community members. The third was a native-script interface designed with
+Maya speakers.
+
+We completed the first part for subword tokenizers and extended it into
+translation experiments. The second and third parts, and the image tokenizer,
+needed Maya linguists and community annotators. We could not recruit them this
+semester. \citet{bird2022} warns against building such tools without the
+community, so we did not build them. We kept only a small glyph classifier
+(\S\ref{sec:glyph}). This paper therefore answers the proposal's second
+question, about the limits of current models on Maya. The questions on image
+tokenization and Nushu remain open.
+
+We also dropped back-translation and the tests across the INALI and Academia
+spelling systems. Our orthography normaliser changed token counts by at most
+0.7\%, and the corpora do not mark which spelling each sentence uses. Some data
+sources changed too. FLORES-200 does not include Yucatec Maya. The proposal's
+``14,438-sentence AmericasNLP'' set is YUA-ES-CCC, which has 14,332 pairs. The
+CPLM release we obtained has 13,528 Maya pairs instead of 28,135. The larger
+figure probably also counts Chol.
+
+We added several experiments based on early results. These are the
+Spanish$\to$English control, the topic-held-out CCC split, vocabulary
+extension, continued pretraining, and the mT5-base and NLLB runs. From our
+mid-term plan, we completed the combined-data retrain, the XLM-R and NLLB
+tokenizer comparison, and the Spanish$\to$English control. We did not complete
+annotator outreach or the search for text in mixed spellings.
+Appendix~\ref{app:scope} lists every proposal item and its outcome.
 
 % ---------------------------------------------------------------
 \section{Completed Work and Evaluation}
@@ -111,75 +119,76 @@ proposal item to its outcome.
 \label{sec:related}
 
 \paragraph{Tokenization inequity.}
-\citet{rust2021tokenizer} show that a multilingual tokenizer's fertility on a
-language predicts downstream monolingual performance, and that a dedicated
-tokenizer helps. \citet{petrov2023unfairness} and \citet{ahia2023cost} document
-premiums of up to an order of magnitude in token counts across languages, with
-direct cost consequences under per-token pricing. \citet{haase2026} frame
-tokenization as a design decision with distributional consequences, and
-\citet{churchill2026} measure premiums on FLORES-200 and propose ways to reduce
-them. None of these benchmarks Yucatec Maya, and most compare scripts rather
-than orthographic conventions within the Latin script.
+\citet{rust2021tokenizer} show that a tokenizer's number of tokens per word in a
+language predicts how well a multilingual model performs on it. A tokenizer
+built for the language helps. \citet{petrov2023unfairness} and
+\citet{ahia2023cost} find that some languages need up to ten times as many
+tokens as others. This makes them more expensive under per-token pricing.
+\citet{haase2026} argue that tokenization is a design choice that decides who
+pays these costs. \citet{churchill2026} measure the extra cost on FLORES-200 and
+propose ways to reduce it. None of these studies covers Yucatec Maya. Most of
+them compare writing systems. Maya uses the Latin alphabet, but in its own way.
 
 \paragraph{Vocabulary adaptation and continued pretraining.}
-Extending a pretrained model's vocabulary with target-language pieces and
-continuing pretraining are standard adaptation tools
-\citep{chau2020parsing,gururangan2020dapt}. We test both in a setting where the
-only available Maya text is the training data itself, which separates the
-effect of the objective from the effect of additional text. These papers
-shaped our design: fertility (tokens per word) as the measure of the tax
-\citep{rust2021tokenizer}, and vocabulary extension and continued pretraining
-as the two standard remedies to test.
+Two common ways to adapt a model to a new language are adding vocabulary pieces
+and continuing pretraining \citep{chau2020parsing,gururangan2020dapt}. We test
+both. In our case the only Maya text available is the training data. This lets
+us measure the effect of the training task apart from the effect of extra text.
+These papers shaped our design. We use tokens per word, called fertility, to
+measure the tax \citep{rust2021tokenizer}. We test the two standard remedies.
 
 \paragraph{NLP for Indigenous languages of the Americas.}
-The AmericasNLP shared tasks established machine translation benchmarks for
-several Indigenous languages \citep{mager2021americasnlp,americasnlp2024st2},
-and AmericasNLI showed that pretrained multilingual models transfer poorly to
-these languages zero-shot \citep{ebrahimi2022americasnli}.
-\citet{rangel2024cplm} released the CPLM Yucatec Maya--Spanish corpus we use,
-and \citet{alemol2026} the YUA-ES-CCC corpus of everyday communicative
-contexts. \citet{joshi2020} place Mayan languages in the lowest resource tier,
-and \citet{bird2022} cautions that ``low-resource'' locates the problem in the
-language rather than in the infrastructure, a framing this project follows.
+The AmericasNLP shared tasks created translation benchmarks for several
+Indigenous languages \citep{mager2021americasnlp,americasnlp2024st2}.
+AmericasNLI showed that multilingual models transfer poorly to these languages
+without training data \citep{ebrahimi2022americasnli}. \citet{rangel2024cplm}
+released the CPLM Maya--Spanish corpus we use. \citet{alemol2026} released the
+YUA-ES-CCC corpus of everyday phrases. \citet{joshi2020} place Mayan languages in
+the lowest resource tier. \citet{bird2022} notes that the label
+``low-resource'' puts the problem in the language instead of in the technology.
+This project follows that view.
 
 \subsection{Data and Benchmarking}
 \label{sec:data}
 
-\paragraph{CPLM} \citep{rangel2024cplm}: 13,528 Maya--Spanish sentence pairs,
-split 10,822 / 1,352 / 1,354 (train/dev/test). The test set is 802 New
-Testament verses and 552 legal sentences. We found that 66.5\% (367/552) of the
-legal test sources also occur verbatim in train, so we additionally report
-scores on the 987 test sentences whose source is unseen in training.
+\paragraph{CPLM} \citep{rangel2024cplm} has 13,528 Maya--Spanish sentence pairs.
+They are split into 10,822 for training, 1,352 for development and 1,354 for
+testing. The test set has 802 New Testament verses and 552 legal sentences. We
+found that 66.5\% (367/552) of the legal test sentences also appear in the
+training set. We therefore also report scores on the 987 test sentences that do
+not appear in training.
 
-\paragraph{YUA-ES-CCC} \citep{alemol2026}: 14,332 short phrase pairs from
-everyday communicative contexts (farming, family, food, weather). Because the
-corpus is built from conjugation paradigms, a random split would place
-near-duplicates in train and test. We therefore hold out whole communicative
-contexts: five for test and three for dev, giving 11,496 / 1,248 / 1,588 pairs,
-with exact-match deduplication against both CCC and CPLM training data.
+\paragraph{YUA-ES-CCC} \citep{alemol2026} has 14,332 short phrase pairs about
+everyday topics such as farming, family, food and weather. The corpus lists verb
+forms in full, so many phrases are near copies of each other. A random split
+would put near copies in both training and test. We hold out whole topics
+instead. Five topics form the test set and three form the development set. This
+gives 11,496 / 1,248 / 1,588 pairs. We also remove exact copies of CCC and CPLM
+training sentences.
 
-\paragraph{Combined.} CPLM + CCC training data (22,318 pairs; dev 2,600) is
-used for all model-side experiments, and every model is evaluated on both the
-CPLM and the CCC test sets.
+\paragraph{Combined data.} All model experiments train on CPLM and CCC together
+(22,318 pairs, with 2,600 for development). Every model is tested on both test
+sets.
 
-\paragraph{Spanish$\to$English control.} To separate ``Maya is hard for this
-model'' from ``this amount and kind of data is hard'', we built a control
-corpus matched to CPLM in size per split, Bible/legal mix and sentence length,
-from the OPUS \citep{tiedemann2012opus} Bible corpus
-\citep{christodouloupoulos2015bible} (one English translation only, to avoid
-duplicate alignments) and JRC-Acquis \citep{steinberger2006jrc}.
+\paragraph{Spanish$\to$English control.} This control separates two possible
+causes. Maya may be hard for the model, or this amount of data may be hard for
+any language pair. We built a Spanish$\to$English corpus that matches CPLM in
+size, in its mix of Bible and legal text, and in sentence length. It comes from
+the OPUS \citep{tiedemann2012opus} Bible corpus
+\citep{christodouloupoulos2015bible} and from JRC-Acquis
+\citep{steinberger2006jrc}. We use only one English Bible translation to avoid
+duplicate alignments.
 
-\paragraph{Fertility samples.} Tokenization is measured on 500 sentences each of
-CPLM Maya and Spanish, CCC Maya and Spanish, and FLORES-200 English, Spanish
-and Hindi.
+\paragraph{Fertility samples.} We measure tokenization on 500 sentences each of
+Maya and Spanish from CPLM and CCC, and of English, Spanish and Hindi from
+FLORES-200.
 
-\paragraph{Evaluation setup.} Every translation model is evaluated on two
-test sets with different purposes: the CPLM test set (formal Bible and legal
-text, plus its 987-sentence unseen-in-training subset) and the CCC test set
-(everyday phrases from topics never seen in training). Preprocessing is
-minimal: whitespace stripping and exact-match deduplication. We keep the
-original orthography, because an orthography normaliser we built changed
-fertility by at most 0.7\%.
+\paragraph{Evaluation setup.} Each translation model is tested on two test
+sets. The CPLM test set has formal Bible and legal text. We also report its
+987 sentences that are not in training. The CCC test set has everyday phrases
+from topics never seen in training. Preprocessing is light. We strip extra
+whitespace and remove exact duplicates. We keep the original spelling, because
+our orthography normaliser changed token counts by at most 0.7\%.
 
 \subsection{Methodology and Implementation}
 \label{sec:methods}
@@ -214,70 +223,73 @@ fertility by at most 0.7\%.
 \node[draw=black!40, dotted, rounded corners=3pt, fit=(vocab)(cpt)(ft), inner sep=4pt, label={[font=\scriptsize\itshape, black!60]below:one Slurm job per experiment (\texttt{submit\_mt5\_experiment.sbatch})}] {};
 \end{scope}
 \end{tikzpicture}
-\caption{System pipeline. Top: data preparation and the tokenization benchmark
-(RQ1). Bottom: translation experiments (RQ2--RQ3). Dashed orange steps are
-optional: skipping both gives the plain fine-tuning baseline, and each
-combination defines one intervention. Every box maps to one script in the repository.}
+\caption{System pipeline. The top row prepares the data and measures token
+counts (RQ1). The bottom row runs the translation experiments (RQ2 and RQ3). The
+dashed orange steps are optional. Skipping both gives the baseline, and each
+combination is one intervention. Each box is one script in the repository.}
 \label{fig:pipeline}
 \end{figure*}
 
 
-\paragraph{Fertility.} Tokens per whitespace-separated word under the
-tokenizers of mBERT \citep{devlin2019bert}, mT5 \citep{xue2021mt5}, XLM-R
-\citep{conneau2020xlmr} and NLLB-200 \citep{nllb2022}.
+\paragraph{Fertility.} Fertility is the number of tokens per word, with words
+split at spaces. We measure it with the tokenizers of mBERT
+\citep{devlin2019bert}, mT5 \citep{xue2021mt5}, XLM-R \citep{conneau2020xlmr}
+and NLLB-200 \citep{nllb2022}.
 
-\paragraph{Fine-tuning recipe.} All translation models are fine-tuned with
-Hugging Face \texttt{Seq2SeqTrainer} for 3 epochs, batch size 16, learning rate
-$3\times10^{-4}$ (mT5) or $10^{-4}$ (NLLB), bf16, maximum 128 source and target
-tokens, task prefix \texttt{translate Maya to Spanish:} for mT5, checkpoint
-selected by dev ChrF after each epoch, on one NVIDIA A100 (ASU Sol cluster). Nothing is tuned per condition,
-so differences come from the manipulated factor only.
+\paragraph{Fine-tuning recipe.} We fine-tune every translation model with the
+Hugging Face \texttt{Seq2SeqTrainer}. We train for 3 epochs with batch size 16
+in bf16 precision. The learning rate is $3\times10^{-4}$ for mT5 and $10^{-4}$
+for NLLB. Inputs and outputs are cut at 128 tokens. Inputs to mT5 start with the
+prefix \texttt{translate Maya to Spanish:}. We keep the checkpoint with the best
+development ChrF. Each run uses one NVIDIA A100 GPU on the ASU Sol cluster. We
+use the same settings for every condition. Any difference therefore comes from
+the one factor we changed.
 
-\paragraph{Metrics.} We report ChrF \citep{popovic2015chrf} as the primary
-metric, since it is more informative than BLEU \citep{papineni2002bleu} for
-morphologically rich languages and short segments, and BLEU alongside it, both
-computed with sacreBLEU \citep{post2018sacrebleu} over the full test sets.
+\paragraph{Metrics.} Our main metric is ChrF \citep{popovic2015chrf}. It compares
+sequences of characters. This suits languages with many word forms and short
+sentences better than BLEU \citep{papineni2002bleu}, which compares whole words.
+We report both. We compute them with sacreBLEU \citep{post2018sacrebleu} on the
+full test sets.
 
-\paragraph{Interventions (RQ3).} Starting from the combined data:
+\paragraph{Interventions (RQ3).} All interventions use the combined data.
 \begin{itemize}
 \setlength\itemsep{0pt}
-\item \textbf{CPT:} continued pretraining of mT5-small with its own
-span-corruption objective \citep{raffel2020t5} (15\% noise, mean span 3, 10
-epochs) on the Maya side of the training data, then fine-tuning.
-\item \textbf{Vocabulary extension:} a Maya unigram SentencePiece model
-\citep{kudo2018sentencepiece,kudo2018unigram} (8,000 pieces) is trained on
-Maya training text only and its new pieces are appended to mT5's vocabulary.
-Each new embedding row (input and output) is initialised as the mean of the
-embeddings of the original pieces it replaces. We compare default
-SentencePiece settings with a \textbf{glottal-aware} variant that disables
-script-based splitting so that pieces may span the apostrophe.
-\item \textbf{Glottal-aware vocabulary + CPT.}
-\item \textbf{Capacity:} mT5-base (580M parameters vs 300M for mT5-small).
-\item \textbf{MT-pretrained model:} NLLB-200-distilled-600M. Yucatec Maya has no
-NLLB language code, so \texttt{quy\_Latn} is used as a placeholder source tag;
-the target is \texttt{spa\_Latn}.
+\item \textbf{CPT.} We continue pretraining mT5-small on the Maya training text
+with its original span-corruption task \citep{raffel2020t5}. We mask 15\% of the
+tokens in spans of average length 3 and train for 10 epochs. Then we fine-tune.
+\item \textbf{Vocabulary extension.} We train a Maya SentencePiece model with
+8,000 pieces \citep{kudo2018sentencepiece,kudo2018unigram} on the Maya training
+text. We add its new pieces to mT5's vocabulary. Each new piece starts with the
+average embedding of the old pieces it replaces. We test two versions. The
+default version uses standard SentencePiece settings. The \textbf{glottal-aware}
+version lets pieces include the apostrophe.
+\item \textbf{Glottal-aware vocabulary + CPT.} Both steps together.
+\item \textbf{Larger model.} mT5-base, with 580M parameters. mT5-small has 300M.
+\item \textbf{Translation-pretrained model.} NLLB-200-distilled-600M. NLLB has no
+code for Yucatec Maya. We use \texttt{quy\_Latn} as a stand-in source tag. The
+target tag is \texttt{spa\_Latn}.
 \end{itemize}
-Four models (mT5-small, mT5-small+CPT, mT5-base, NLLB) are each run with
-three seeds (42, 7, 13); the three vocabulary conditions were run with one seed.
+Four models run with three seeds each (42, 7 and 13). They are mT5-small,
+mT5-small with CPT, mT5-base and NLLB. The three vocabulary conditions use one
+seed.
 
 \paragraph{How the components fit together.} Figure~\ref{fig:pipeline} shows the
-system. The repository is a pipeline in which each stage writes files the next
-stage reads.
+system. Each stage writes files that the next stage reads.
 (1) \texttt{prepare\_ccc\_split.py} and \texttt{prepare\_es\_en\_control.py}
-build the splits in \texttt{data/raw/}.
-(2) \texttt{tokenization\_benchmark.py} computes fertility (Table~\ref{tab:fertility}).
-(3) Optionally, \texttt{extend\_mt5\_vocab.py} adds Maya pieces and
-\texttt{pretrain\_mt5\_maya.py} runs continued pretraining, each saving an
-intermediate model.
-(4) \texttt{finetune\_mt5.py} fine-tunes any of these (or NLLB) and writes a
-metrics JSON and a per-sentence prediction file for each test set.
-(5) \texttt{analyze\_mt5\_predictions.py} re-scores all prediction files
-(domains, unseen subsets, truncation, seeds) into one JSON from which every
-table here is built.
-One Slurm script, \texttt{submit\_mt5\_experiment.sbatch}, chains steps
-(3)--(4) for each named experiment, so every run in this paper corresponds to
-one job ID and log in \texttt{results/logs/}. A CPU-only
-\texttt{demo.py} shows a sentence's tokenization and every model's output.
+build the data splits.
+(2) \texttt{tokenization\_benchmark.py} measures fertility
+(Table~\ref{tab:fertility}).
+(3) \texttt{extend\_mt5\_vocab.py} adds Maya pieces, and
+\texttt{pretrain\_mt5\_maya.py} runs continued pretraining. Both steps are
+optional. Each one saves a model.
+(4) \texttt{finetune\_mt5.py} fine-tunes a model. It saves the scores and the
+output for every test sentence.
+(5) \texttt{analyze\_mt5\_predictions.py} rescores all outputs and builds every
+table in this paper.
+One Slurm script, \texttt{submit\_mt5\_experiment.sbatch}, runs steps 3 and 4
+for each experiment. Each run in this paper therefore has one job ID and one log
+in \texttt{results/logs/}. A small script, \texttt{demo.py}, runs on a laptop
+CPU. It shows how a sentence is tokenized and what each model output for it.
 
 % ---------------------------------------------------------------
 \subsection{Final Results and Analysis}
@@ -303,45 +315,47 @@ Hindi (FLORES)  & 2.01 & 2.08 & 1.50 & 1.47 \\
 Maya (CPLM)/English & 2.3$\times$ & 2.0$\times$ & 2.1$\times$ & 2.0$\times$ \\
 \bottomrule
 \end{tabular}
-\caption{Tokens per word (500 sentences per sample). Maya is the most
-fragmented language under all four tokenizers, including NLLB-200, which
-does not cover it.}
+\caption{Tokens per word (500 sentences per sample). Maya needs the most tokens
+under all four tokenizers. This includes NLLB-200, which does not cover Maya.}
 \label{tab:fertility}
 \end{table}
 
-Table~\ref{tab:fertility} shows that Maya needs 2.5--3.2 tokens per word, 1.8--2.3$\times$
-English and more than Hindi under every tokenizer. The tax is smaller than the
-3--5$\times$ reported for some non-Latin scripts \citep{churchill2026}, because
-Maya shares the Latin alphabet with the tokenizers' high-resource languages;
-what it does not share is how that alphabet is used.
+Table~\ref{tab:fertility} shows that Maya needs 2.5 to 3.2 tokens per word. That
+is 1.8 to 2.3 times the English figure. Maya also needs more tokens than Hindi
+under every tokenizer. The gap is smaller than the 3 to 5 times reported for
+some non-Latin scripts \citep{churchill2026}. Maya uses the same alphabet as the
+high-resource languages these tokenizers learned from. The difference lies in
+how Maya uses that alphabet.
 
 \subsubsection{RQ2: Data, truncation and the Spanish$\to$English control}
 
-Fine-tuned mT5-small on CPLM reaches only BLEU 4.41 / ChrF 21.28 for
-Maya$\to$Spanish (Table~\ref{tab:data}; an identical rerun used for the
-comparisons below gives 4.46 / 21.20), while the matched Spanish$\to$English control reaches
-27.33 / 48.47 with the same model, recipe, data size and domain mix. The gap is
-therefore not explained by the amount or genre of data. (Our mid-term report
-gave 4.28 / 21.87 for this baseline: that was the trainer's internal score
-against references truncated to 128 tokens. All scores in this paper use
-sacreBLEU against full references; rerunning the same recipe reproduces the
-mid-term trainer score to within 0.1.) Our mid-term report also read the wide
-BLEU--ChrF gap as a sign of fragmentation, predicting a narrower gap for a less
-fragmented language; the control does not bear this out (gap 21 points for
-Spanish$\to$English vs 17 for Maya).
+mT5-small fine-tuned on CPLM reaches only BLEU 4.41 and ChrF 21.28 for
+Maya$\to$Spanish (Table~\ref{tab:data}). An identical rerun, used for the
+comparisons below, gives 4.46 and 21.20. The matched Spanish$\to$English control
+reaches 27.33 and 48.47. It uses the same model, settings, data size and domain
+mix. The amount and type of data therefore do not explain the gap.
 
-\paragraph{Truncation.} At the 128-token limit, 22.0\% of Maya test sources are
-truncated versus 4.2\% of the control's Spanish sources, a direct consequence
-of fragmentation. Raising the limit to 256 tokens lowers Maya truncation to
-6\% and raises ChrF to 23.58 (+2.4), recovering about 9\% of the gap to the
-control. Within Maya, per-sentence fertility does not predict lower ChrF
-(Spearman $\rho = +0.17$, confounded with domain).
+Our mid-term report gave 4.28 and 21.87 for this baseline. That number was the
+trainer's internal score. It compares outputs against references cut at 128
+tokens. This paper scores every model with sacreBLEU against the full
+references. Rerunning the same setup reproduces the mid-term score within 0.1.
+The mid-term report also read the wide gap between BLEU and ChrF as a sign of
+fragmentation. It predicted a smaller gap for a less fragmented language. The
+control does not support this. Its gap is 21 points, against 17 for Maya.
 
-\paragraph{More data.} Table~\ref{tab:data} shows that adding 11.5k CCC
-pairs to CPLM barely changes CPLM quality (+0.4 ChrF, within seed noise; see
-\S\ref{sec:seeds}) and causes no interference. The two registers do not
-transfer to each other: a CPLM-only model scores 12.5 ChrF on the held-out
-everyday topics, and a CCC-only model 7.9 on CPLM.
+\paragraph{Truncation.} With a 128-token limit, 22.0\% of Maya test sentences are
+cut short. Only 4.2\% of the control's Spanish sentences are cut. This is a
+direct effect of fragmentation. Raising the limit to 256 tokens lowers Maya
+truncation to 6\% and raises ChrF to 23.58, a gain of 2.4. That closes about 9\%
+of the gap to the control. Within Maya, sentences with more tokens per word do
+not get lower ChrF (Spearman $\rho = +0.17$). This correlation is mixed up with
+differences between domains.
+
+\paragraph{More data.} Adding 11.5k CCC pairs to CPLM barely changes CPLM quality
+(Table~\ref{tab:data}). The gain is 0.4 ChrF, which is within seed noise
+(\S\ref{sec:seeds}). The two kinds of text do not help each other. A model
+trained only on CPLM scores 12.5 ChrF on the everyday topics. A model trained
+only on CCC scores 7.9 on CPLM.
 
 \begin{table}[t]
 \centering
@@ -356,26 +370,26 @@ CCC only        & 0.02 / \phantom{0}7.89 & \phantom{0}8.72 & 8.81 / 25.66 \\
 CPLM + CCC      & 4.91 / 21.65 & 20.94 & 9.97 / 25.67 \\
 \bottomrule
 \end{tabular}
-\caption{mT5-small, BLEU / ChrF by training data (seed 42). ``CPLM unseen'':
-ChrF on CPLM test sentences whose source is not in training.}
+\caption{mT5-small BLEU / ChrF by training data (seed 42). ``CPLM unseen'' is
+ChrF on CPLM test sentences that do not appear in training.}
 \label{tab:data}
 \end{table}
 
 \subsubsection{RQ3a: The glottal stop and vocabulary extension}
 \label{sec:tokext}
 
-Our mid-term error analysis found glottal-stop splits to be the most frequent
-fragmentation error; this experiment quantifies them. SentencePiece by default
-splits at changes of Unicode script class, and the
-apostrophe is classified as punctuation. In Maya, however, it is a letter (the
-glottal stop), so no learned piece can span it: \textit{ba'atelo'obo'}
-``the wars'' is forced into at least \texttt{ba~'~atelo~'~obo~'}.
-Table~\ref{tab:tokext} shows that a Maya vocabulary learned with default
-settings reduces mT5 fertility by 21--28\%, and allowing pieces to span the
-glottal stop by 41--57\%, to 1.39 tokens per word on CPLM, \emph{below}
-English under the original tokenizer (1.56). Spanish is essentially
-unaffected. \textbf{About half of Maya's over-fragmentation is thus caused by
-one orthographic mismatch.}
+Our mid-term error analysis found that split glottal stops were the most common
+tokenization error. This experiment measures their effect. By default,
+SentencePiece splits text wherever the Unicode character type changes. It treats
+the apostrophe as punctuation. In Maya, the apostrophe is a letter that marks the
+glottal stop. No learned piece can cross it. The word \textit{ba'atelo'obo'}
+``the wars'' must be split at least into \texttt{ba~'~atelo~'~obo~'}.
+
+Table~\ref{tab:tokext} shows the effect. A Maya vocabulary with default settings
+lowers mT5's tokens per word by 21 to 28\%. Letting pieces cross the glottal stop
+lowers it by 41 to 57\%. Maya then needs 1.39 tokens per word on CPLM. English
+needs 1.56 under the original tokenizer. Spanish barely changes. \textbf{About
+half of Maya's extra tokens come from this single spelling mismatch.}
 
 \begin{table}[t]
 \centering
@@ -391,12 +405,12 @@ original            & 0     & 3.21 & 2.90 & 1.75 \\
 + Maya (glottal)    & 7,027 & \textbf{1.39} & \textbf{1.72} & 1.71 \\
 \bottomrule
 \end{tabular}
-\caption{Tokens per word on the dev sets after extending mT5's vocabulary with
-pieces learned from Maya training text.}
+\caption{Tokens per word on the development sets after adding pieces learned
+from Maya training text to mT5's vocabulary.}
 \label{tab:tokext}
 \end{table}
 
-\subsubsection{RQ3b: What moves translation quality}
+\subsubsection{RQ3b: What improves translation}
 
 \begin{table*}[t]
 \centering
@@ -417,20 +431,20 @@ NLLB-200-distilled-600M                & 3 & \textbf{25.53} / \textbf{46.72} $\p
 \textit{es$\to$en control (mT5-small)} & 1 & \textit{27.33 / 48.47} & -- & -- & \phantom{0}\textit{4.2\%} \\
 \bottomrule
 \end{tabular}
-\caption{Maya$\to$Spanish results, all models fine-tuned on CPLM + CCC with
-the same recipe. Mean (and sample standard deviation of ChrF) over seeds where
-three were run. CPT = continued span-corruption pretraining on the Maya
-training text. CCC test = held-out communicative contexts. The control row is scored on the
-Spanish$\to$English control test set, matched to CPLM.}
+\caption{Maya$\to$Spanish results. All models are fine-tuned on CPLM + CCC with
+the same settings. Values are means over three seeds where run, with the
+standard deviation of ChrF. CPT is continued span-corruption pretraining on the
+Maya training text. The CCC test set holds out whole topics. The control row is
+scored on the Spanish$\to$English control test set, which matches CPLM.}
 \label{tab:main}
 \end{table*}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_chrf_by_model.pdf}
-\caption{ChrF by model and test set (error bars: $\pm$1 s.d.\ over three
-seeds where run). Reducing fragmentation (``glottal pieces'') is the worst
-condition; capacity and MT pretraining give the largest gains.}
+\caption{ChrF by model and test set. Error bars show $\pm$1 s.d.\ over three
+seeds where run. The glottal-aware vocabulary (``glottal pieces'') scores
+lowest. Larger models and translation pretraining give the largest gains.}
 \label{fig:main}
 \end{figure}
 
@@ -439,43 +453,47 @@ Table~\ref{tab:main} and Figure~\ref{fig:main} give the main results.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_fertility_vs_chrf.pdf}
-\caption{Fragmentation versus translation quality (CPLM test). Each point is
-one model variant; x is the number of Maya tokens per word its tokenizer
-actually produced. Cutting fragmentation (moving left) does not raise ChrF;
-moving to a larger or MT-pretrained model (moving up at similar
-fragmentation) does. Error bars: $\pm$1 s.d.\ over three seeds.}
+\caption{Token counts versus translation quality on the CPLM test set. Each
+point is one model. The x-axis shows how many Maya tokens per word its tokenizer
+produced. Moving left, to fewer tokens, does not raise ChrF. A larger or
+translation-pretrained model raises it at similar token counts. Error bars show
+$\pm$1 s.d.\ over three seeds.}
 \label{fig:fert_chrf}
 \end{figure}
 
-\paragraph{Lower fragmentation alone hurts.} Figure~\ref{fig:fert_chrf}
-summarises the central result: quality does not track fragmentation. The glottal-aware vocabulary,
-which nearly removes the tokenization tax and truncation (3.8\%), is the
-\emph{worst} condition: $-2.8$ ChrF on CPLM and $-6.7$ on CCC relative to the
-three-seed mT5-small mean. Frequent Maya words become single new tokens whose
-averaged initial embeddings 22k sentence pairs cannot train; the model loses
-sharing across related word forms and falls back on stock training phrases
-(\textit{``Ellas no siembran plátano en su solar''} for a sentence about dawn),
-producing fewer distinct outputs (965 vs 1,105 of 1,588 CCC items). Pretraining
-the new tokens first (glottal + CPT) recovers to the level of CPT alone. The
-default extension is within one standard deviation of the baseline.
+\paragraph{Fewer tokens alone hurt.} Figure~\ref{fig:fert_chrf} shows the main
+result. Translation quality does not follow token counts. The glottal-aware
+vocabulary nearly removes the extra tokens and cuts truncation to 3.8\%. It still
+gives the \emph{worst} scores. ChrF drops by 2.8 on CPLM and by 6.7 on CCC,
+compared with the three-seed mT5-small mean. Many common Maya words become single
+new tokens. Their starting embeddings are averages, and 22k sentence pairs are
+too few to train them. The model can no longer share pieces across related word
+forms. It falls back on stock phrases from training. For a sentence about dawn,
+it outputs \textit{``Ellas no siembran plátano en su solar''} (``They do not plant
+bananas in their yard''). Its outputs are also less varied. It gives 965
+different outputs for 1,588 CCC items, against 1,105 for the baseline.
+Pretraining the new tokens first (glottal + CPT) brings the score back to the
+level of CPT alone. The default vocabulary stays within one standard deviation
+of the baseline.
 
-\paragraph{Exposure helps modestly.} Continued pretraining on the Maya
-training text alone improves mT5-small by +2.2 ChrF on both test sets and makes
-it markedly more stable across seeds.
+\paragraph{Extra Maya pretraining helps a little.} Continued pretraining on the
+Maya training text raises mT5-small by 2.2 ChrF on both test sets. It also makes
+the results much more stable across seeds.
 
-\paragraph{Capacity and MT pretraining dominate.} mT5-base, with nothing else
-changed, gains +10.8 ChrF on CPLM and +10.1 on CCC over the mT5-small mean
-(three seeds each). NLLB-200, of similar size but pretrained for many-to-many
-translation, adds a further +13.2 on CPLM and +3.4 on CCC and comes within 1.8 ChrF of the
-Spanish$\to$English control. Its advantage holds on CPLM sentences unseen in
-training (47.0) and on held-out everyday topics, and is stable across seeds
-($\pm$0.1--0.3).
+\paragraph{Model size and translation pretraining matter most.} mT5-base gains
+10.8 ChrF on CPLM and 10.1 on CCC over mT5-small, with nothing else changed. Both
+use three seeds. NLLB-200 is about the same size as mT5-base. It was pretrained
+for translation between many languages. It adds another 13.2 on CPLM and 3.4 on
+CCC. It comes within 1.8 ChrF of the Spanish$\to$English control. NLLB keeps this
+lead on CPLM sentences unseen in training (47.0) and on the held-out everyday
+topics. Its scores vary by only 0.1 to 0.3 across seeds.
 
-\paragraph{Examples.} Table~\ref{tab:examples} shows a typical pattern on the
-held-out CCC topics: mT5 knows the sentence frame but substitutes frequent
-training words (\textit{escuela} ``school'', \textit{solar} ``yard'') for the
-rarer \textit{kool} ``milpa'' (28 training lines) and \textit{nal} ``corn'';
-NLLB gets them right.
+\paragraph{Examples.} Table~\ref{tab:examples} shows a common pattern on the
+held-out topics. mT5 gets the sentence structure right. It swaps rare words for
+frequent training words, though. It writes \textit{escuela} ``school'' and
+\textit{solar} ``yard'' in place of \textit{kool} ``milpa'' and \textit{nal}
+``corn''. The word \textit{kool} appears in only 28 training lines. NLLB
+translates these words correctly.
 
 \begin{table}[t]
 \centering
@@ -506,24 +524,24 @@ Underlined: substituted frequent training words.}
 
 \subsubsection{Seed variance}
 \label{sec:seeds}
-Repeated runs with the \emph{same} seed differ by at most 0.15 ChrF, but
-different seeds move mT5-small by about $\pm$1 ChrF and mT5-base by up to
-$\pm$2 on CPLM, while NLLB varies by only $\pm$0.1--0.3. Differences below
-$\sim$2 ChrF in the single-seed rows of Table~\ref{tab:main} (the default
-vocabulary extension, and adding CCC data in Table~\ref{tab:data}) should
-therefore be read as ``no clear effect''. The NLLB, mT5-base, CPT and
-glottal-aware-vocabulary effects exceed this by a wide margin.
+Repeated runs with the \emph{same} seed differ by at most 0.15 ChrF. Different
+seeds move mT5-small by about 1 ChrF and mT5-base by up to 2 on CPLM. NLLB moves
+by only 0.1 to 0.3. We therefore read differences below about 2 ChrF in
+single-seed results as no clear effect. This applies to the default vocabulary in
+Table~\ref{tab:main} and to adding CCC data in Table~\ref{tab:data}. The effects
+of NLLB, mT5-base, CPT and the glottal-aware vocabulary are much larger.
 
 \subsubsection{Preliminary: glyph word-class classification}
 \label{sec:glyph}
-As a first step toward the proposal's native-script track, we fine-tuned an
-ImageNet-pretrained ResNet18 to predict the word class of 1,079 Classic Maya
-hieroglyph sign images (7 classes, from the mayacorpus.org sign catalog\footnote{\url{https://mayacorpus.org/}}), with stratified
-5-fold cross-validation. It reaches 63.9\% $\pm$ 1.9 accuracy, \emph{below}
-the majority-class baseline (66.8\%, nouns), but 26.6 macro-F1 versus 11.4, so
-it learns some minority-class signal from shape alone. Sign shape is a weak
-cue for grammatical class; this track needs expert annotation and remains
-future work.
+As a first step toward the proposal's glyph track, we fine-tuned an
+ImageNet-pretrained ResNet18. It predicts the word class of 1,079 Classic Maya
+hieroglyph sign images in 7 classes. The images come from the mayacorpus.org
+sign catalog\footnote{\url{https://mayacorpus.org/}}. We used stratified 5-fold
+cross-validation. The model reaches 63.9\% $\pm$ 1.9 accuracy. This is
+\emph{below} the majority-class baseline of 66.8\%, which always predicts
+``noun''. Its macro-F1 is 26.6, against 11.4 for the baseline. So it does learn
+something about the rarer classes. Sign shape alone says little about word class.
+This track needs expert annotation and remains future work.
 
 % ---------------------------------------------------------------
 \section{Conclusion, Limitations, and Future Work}
@@ -531,58 +549,57 @@ future work.
 
 \subsection{Conclusion}
 
-The tokenization tax on Yucatec Maya is real (RQ1), and part of it is an
-artifact of a specific, fixable design choice: treating a letter of the
-language as punctuation. However, at this data scale (RQ2--RQ3), fragmentation
-is not what limits translation quality (Figure~\ref{fig:fert_chrf}). Neither more Maya data, a longer
-context, nor a vocabulary that halves fragmentation closes much of the gap,
-while switching to a larger model or one pretrained for translation closes
-most of it. A smaller vocabulary unit is only useful if the model has the data
-to learn it; with $\sim$22k sentence pairs, coarse new tokens remove the
-subword sharing that lets the model generalise across Maya's rich morphology.
-For practitioners working on similar languages, the practical ordering is:
-start from the strongest available MT-pretrained model, then adapt it to the
-language, and fix the tokenizer when there is enough text to pretrain the
-new pieces.
+Yucatec Maya pays a clear tokenization tax (RQ1). Part of it comes from one
+design choice that is easy to fix. Tokenizers treat a letter of the language as
+punctuation. At this data scale, however, fragmentation does not limit
+translation quality (RQ2 and RQ3, Figure~\ref{fig:fert_chrf}). More Maya data, a
+longer input limit and a vocabulary that halves the token count each close
+little of the gap. A larger model or a model pretrained for translation closes
+most of it. Fewer tokens help only when the model has enough data to learn the
+new tokens. With about 22k sentence pairs, large new tokens remove the shared
+pieces that let the model handle Maya's many word forms. We suggest an order for
+similar languages. Start from the strongest model pretrained for translation.
+Then adapt it to the language. Fix the tokenizer once there is enough text to
+pretrain the new pieces.
 
-\paragraph{Challenges and how we addressed them.} Three problems would have
-invalidated results had they gone unnoticed, and each was fixed: the CPLM
-legal test half overlaps with training (we report an unseen subset); the first
-version of the control corpus contained duplicate Bible alignments that leaked
-40\% of its test set (rebuilt from one English translation); and CCC's paradigm
-structure made a random split meaningless (split by held-out context).
-Single-seed differences turned out to be within seed noise, so we added
-replicates and corrected our earlier claims. Engineering problems were solved
-along the way: fp16 training of mT5 produced NaN losses (fixed with bf16),
-library version drift broke jobs (fixed by pinning versions in one shared
-environment), and saved checkpoints filled the cluster quota (jobs now delete
-them after writing predictions).
+\paragraph{Challenges and how we addressed them.} Three data problems would have
+made our results invalid. We found and fixed each one. First, two thirds of the
+CPLM legal test sentences also appear in training. We report a subset of unseen
+sentences. Second, the first control corpus had duplicate Bible alignments that
+leaked 40\% of its test set. We rebuilt it from one English translation. Third,
+a random split of CCC would put near copies in training and test. We split by
+topic instead. We also found that single-seed differences were within seed
+noise. We added repeat runs and corrected our earlier claims. We solved
+engineering problems along the way. Training mT5 in fp16 gave NaN losses, and
+bf16 fixed this. Library updates broke jobs, so we fixed the package versions in
+one shared environment. Saved checkpoints filled the cluster storage, so jobs
+now delete them after saving their outputs.
 
 \subsection{Limitations}
 \label{sec:limitations}
 
-\textbf{Confounds in the NLLB comparison.} NLLB differs from mT5 in
-pretraining objective and data, tokenizer, and possibly incidental exposure to
-Maya in its mined training data; mT5-base controls size but not these.
-\textbf{Single seeds} for the three vocabulary conditions and the control (Table~\ref{tab:main}).
-\textbf{Placeholder language code} for NLLB; a dedicated Maya code with
-learned embeddings may behave differently. \textbf{No hyperparameter tuning}
-per condition; for example, the extended vocabularies might benefit from more
-epochs. \textbf{Continued pretraining used only the training text}, because
-little other Maya text is openly available (about 2.6k OPUS lines). \textbf{Data
-domain}: CPLM is 59\% New Testament and its legal test half overlaps with
-training; CCC phrases are short and templatic. \textbf{Automatic metrics
-only}; no native-speaker evaluation was performed, and the original proposal's
-native-script glyph interface and community annotation (Phase~3) were not
-carried out.
+\textbf{NLLB comparison.} NLLB differs from mT5 in its training task, its
+training data and its tokenizer. Its training data may also contain some Maya.
+mT5-base controls for size only. \textbf{Single seeds.} The three vocabulary
+conditions and the control ran with one seed (Table~\ref{tab:main}).
+\textbf{Placeholder language code.} NLLB used a stand-in code for Maya. A real
+Maya code with trained embeddings may behave differently. \textbf{No tuning.} We
+used the same settings for every condition. The extended vocabularies might need
+more epochs, for example. \textbf{Little Maya text.} Continued pretraining used
+only the training text. Little other Maya text is openly available (about 2.6k
+OPUS lines). \textbf{Data domain.} CPLM is 59\% New Testament. Its legal test
+sentences overlap with training. CCC phrases are short and follow fixed
+patterns. \textbf{Automatic metrics only.} No Maya speaker evaluated the
+outputs. We did not build the proposal's native-script interface or run the
+community annotation (Phase~3).
 
 \subsection{Future Work}
-Combining the strongest findings: continued pretraining of NLLB on Maya, and
-glottal-aware vocabulary extension on NLLB or larger mT5 models with enough
-pretraining for the new tokens; registering a proper Maya language code; human
-evaluation with Maya speakers; and, as originally proposed, working with Maya
-communities on native-script and glyph-level representations
-\citep{bird2022}.
+Our results suggest several next steps. We would continue pretraining NLLB on
+Maya. We would test the glottal-aware vocabulary on NLLB or larger mT5 models,
+with enough pretraining for the new tokens. A proper Maya language code for NLLB
+would replace the placeholder. Maya speakers should evaluate the outputs.
+Finally, as the proposal planned, native-script and glyph-level tools should be
+built together with Maya communities \citep{bird2022}.
 
 \section{Individual Team Contributions}
 
@@ -601,15 +618,15 @@ all experiments on the ASU Sol cluster; analysis; paper, repository and demo. \\
 \end{tabular}
 \end{table}
 
-\paragraph{AI assistance.} An AI coding assistant (Claude) was used to help
-write and debug experiment scripts and to draft parts of this report; all
-experiments were run on the author's cluster account and all numbers come from
-the logs and prediction files in the repository.
+\paragraph{AI assistance.} We used an AI coding assistant (Claude) to help write
+and debug the experiment scripts and to draft parts of this report. All
+experiments ran on the author's cluster account. All numbers come from the logs
+and output files in the repository.
 
 \section*{Code and Data}
-\url{https://github.com/VishnuDwivedi/yucatec-maya-nlp}. The repository
-contains all scripts, Slurm job logs, per-sentence predictions and metrics for
-every run reported here.
+\url{https://github.com/VishnuDwivedi/yucatec-maya-nlp}. The repository holds all
+scripts, the Slurm job logs, and the scores and per-sentence outputs of every run
+in this paper.
 
 \bibliographystyle{acl_natbib}
 \bibliography{custom}
