@@ -1,0 +1,38 @@
+{
+  "test_loss": 2.484436273574829,
+  "test_bleu": 22.135146978431887,
+  "test_chrf": 37.887417426236006,
+  "test_runtime": 32.65,
+  "test_samples_per_second": 48.637,
+  "test_steps_per_second": 3.063,
+  "test_src_truncated": 0,
+  "test_src_truncated_frac": 0.0,
+  "test_set": "data/raw/yua_es_ccc_split",
+  "_config": {
+    "epochs": 3,
+    "batch_size": 16,
+    "lr": 0.0003,
+    "model_id": "google/mt5-base",
+    "nllb_src_lang": null,
+    "nllb_tgt_lang": "spa_Latn",
+    "data_dir": "data/raw/combined_cplm_ccc",
+    "src_ext": "maya",
+    "tgt_ext": "spanish",
+    "src_name": "Maya",
+    "tgt_name": "Spanish",
+    "max_src_len": 128,
+    "max_tgt_len": 128,
+    "output_dir": "results/mt5_s5_mt5_base_seed13",
+    "metrics_out": "results/mt5_s5_mt5_base_seed13_{test}_test_metrics.json",
+    "predictions_out": "results/mt5_s5_mt5_base_seed13_{test}_test_predictions.tsv",
+    "max_train_samples": null,
+    "max_eval_samples": null,
+    "test_sets": [
+      "cplm=data/raw/cplm_maya_spanish",
+      "ccc=data/raw/yua_es_ccc_split"
+    ],
+    "seed": 13,
+    "keep_checkpoints": false,
+    "no_bf16": false
+  }
+}

@@ -407,6 +407,11 @@ conclusions were drawn with mT5-small**, the model that was too small for this t
 Effects that looked small there (more data, vocabulary changes) may behave
 differently at larger sizes; that's untested.
 
+**Update (3 seeds, jobs 3530930, 3567552, 3567554):** mT5-base ChrF 33.53 ± 2.08 (CPLM),
+32.47 ± 1.96 (unseen), 37.35 ± 0.50 (CCC). Capacity explains +10.8 / +10.1 ChrF over
+mT5-small's 3-seed mean; NLLB adds a further +13.2 / +3.4. mT5-base is far less
+seed-stable than NLLB.
+
 ### Seed replicates: which differences are real?
 
 Seeds 7 and 13 added to seed 42 for the three key models (jobs 3560774–3560780; the

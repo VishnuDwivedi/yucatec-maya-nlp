@@ -16,7 +16,7 @@ Course instructor: Dr. Vivek Gupta.
 **Main results** (Maya→Spanish, ChrF, mean ± s.d. over 3 seeds, all trained on CPLM + YUA-ES-CCC):
 NLLB-200-600M **46.7 ± 0.1** (CPLM) / **40.7 ± 0.3** (CCC held-out topics);
 mT5-small 22.7 ± 0.9 / 27.2 ± 1.4; mT5-small + continued Maya pretraining 24.9 ± 0.4 / 29.4 ± 0.2;
-mT5-base 35.1 / 37.3 (1 seed). Allowing subword pieces to span the glottal stop cuts
+mT5-base 33.5 ± 2.1 / 37.4 ± 0.5. Allowing subword pieces to span the glottal stop cuts
 Maya fertility from 3.21 to 1.39 tokens/word but lowers ChrF unless the new tokens are pretrained.
 
 ## Quick demo (CPU, ~15 s)

@@ -25,7 +25,7 @@
 Multilingual subword tokenizers split Yucatec Maya into 1.8--2.3$\times$ more
 tokens per word than English. We measure this tax across four tokenizers, show
 that half of it comes from treating the glottal-stop apostrophe as punctuation
-(fixing it cuts mT5 fertility from 3.21 to 1.39), and test in 18 fine-tuning
+(fixing it cuts mT5 fertility from 3.21 to 1.39), and test in 20 fine-tuning
 runs whether less fragmentation improves Maya$\to$Spanish translation. Alone,
 it does not: the new tokens must be pretrained. Model capacity and
 translation-specific pretraining dominate: over three seeds, NLLB-200 reaches
@@ -223,8 +223,8 @@ script-based splitting so that pieces may span the apostrophe.
 NLLB language code, so \texttt{quy\_Latn} is used as a placeholder source tag;
 the target is \texttt{spa\_Latn}.
 \end{itemize}
-The three central models (mT5-small, mT5-small+CPT, NLLB) are each run with
-three seeds (42, 7, 13); the other conditions were run with one seed.
+Four models (mT5-small, mT5-small+CPT, mT5-base, NLLB) are each run with
+three seeds (42, 7, 13); the three vocabulary conditions were run with one seed.
 
 \paragraph{How the components fit together.} The repository is a pipeline in
 which each stage writes files the next stage reads.
@@ -375,7 +375,7 @@ mT5-small                              & 3 & 5.69 / 22.70 $\pm$ 0.92 & 22.10 $\p
 \quad + vocabulary, glottal-aware      & 1 & 3.20 / 19.90 & 18.65 & \phantom{0}5.25 / 20.54 & \phantom{0}3.8\% \\
 \quad + CPT                            & 3 & 6.70 / 24.86 $\pm$ 0.41 & 23.92 $\pm$ 0.57 & 12.68 / 29.38 $\pm$ 0.19 & 22.0\% \\
 \quad + glottal-aware vocabulary + CPT & 1 & 5.64 / 24.62 & 22.84 & 11.33 / 27.17 & \phantom{0}3.8\% \\
-mT5-base                               & 1 & 14.58 / 35.10 & 33.87 & 20.79 / 37.28 & 22.0\% \\
+mT5-base                               & 3 & 13.37 / 33.53 $\pm$ 2.08 & 32.47 $\pm$ 1.96 & 21.16 / 37.35 $\pm$ 0.50 & 22.0\% \\
 NLLB-200-distilled-600M                & 3 & \textbf{25.53} / \textbf{46.72} $\pm$ 0.12 & \textbf{47.04} $\pm$ 0.16 & \textbf{23.95} / \textbf{40.74} $\pm$ 0.32 & 16.8\% \\
 \midrule
 \textit{Spanish$\to$English control (mT5-small)} & 1 & \textit{27.33 / 48.47} & -- & -- & \phantom{0}\textit{4.2\%} \\
@@ -415,9 +415,9 @@ training text alone improves mT5-small by +2.2 ChrF on both test sets and makes
 it markedly more stable across seeds.
 
 \paragraph{Capacity and MT pretraining dominate.} mT5-base, with nothing else
-changed, gains +12.4 ChrF on CPLM and +10.1 on CCC over the mT5-small mean.
-NLLB-200, of similar size but pretrained for many-to-many translation, adds a
-further +11.6 on CPLM and +3.5 on CCC and comes within 1.8 ChrF of the
+changed, gains +10.8 ChrF on CPLM and +10.1 on CCC over the mT5-small mean
+(three seeds each). NLLB-200, of similar size but pretrained for many-to-many
+translation, adds a further +13.2 on CPLM and +3.4 on CCC and comes within 1.8 ChrF of the
 Spanish$\to$English control. Its advantage holds on CPLM sentences unseen in
 training (47.0) and on held-out everyday topics, and is stable across seeds
 ($\pm$0.1--0.3).
@@ -458,7 +458,8 @@ Underlined: substituted frequent training words.}
 \subsubsection{Seed variance}
 \label{sec:seeds}
 Repeated runs with the \emph{same} seed differ by at most 0.15 ChrF, but
-different seeds move mT5-small by about $\pm$1 ChrF. Differences below
+different seeds move mT5-small by about $\pm$1 ChrF and mT5-base by up to
+$\pm$2 on CPLM, while NLLB varies by only $\pm$0.1--0.3. Differences below
 $\sim$2 ChrF in the single-seed rows of Table~\ref{tab:main} (the default
 vocabulary extension, and adding CCC data in Table~\ref{tab:data}) should
 therefore be read as ``no clear effect''. The NLLB, mT5-base, CPT and
@@ -514,7 +515,7 @@ them after writing predictions).
 \textbf{Confounds in the NLLB comparison.} NLLB differs from mT5 in
 pretraining objective and data, tokenizer, and possibly incidental exposure to
 Maya in its mined training data; mT5-base controls size but not these.
-\textbf{Single seeds} for five conditions (Table~\ref{tab:main}).
+\textbf{Single seeds} for the three vocabulary conditions and the control (Table~\ref{tab:main}).
 \textbf{Placeholder language code} for NLLB; a dedicated Maya code with
 learned embeddings may behave differently. \textbf{No hyperparameter tuning}
 per condition; for example, the extended vocabularies might benefit from more
@@ -588,7 +589,7 @@ Tokenization benchmark, Latin subword (mBERT, mT5) & Done; extended to XLM-R, NL
 Hindi as non-Latin comparator & Done (FLORES-200) \\
 FLORES-200 Maya subset & Not possible: Maya is not in FLORES-200 \\
 Baseline 1: mBERT & Done as a tokenizer (fertility); no MT, as mBERT is encoder-only \\
-Baseline 2: mT5 fine-tuned on CPLM (BLEU, ChrF) & Done; extended to 18 runs (Tables~\ref{tab:data}, \ref{tab:main}) \\
+Baseline 2: mT5 fine-tuned on CPLM (BLEU, ChrF) & Done; extended to 20 runs (Tables~\ref{tab:data}, \ref{tab:main}) \\
 Image-based tokenization (SEETOK-Maya) & Not done; compression hypothesis untested \\
 Concept$\leftrightarrow$Glyph$\leftrightarrow$Token dataset, 500--800 annotated pairs, Cohen's $\kappa$ & Not done: no annotators recruited \\
 Glyph classification accuracy & Preliminary: word-class classifier (\S\ref{sec:glyph}) \\
