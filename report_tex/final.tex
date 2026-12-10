@@ -101,7 +101,7 @@ spelling systems. Our orthography normaliser changed token counts by at most
 sources changed too. FLORES-200 does not include Yucatec Maya. The proposal's
 ``14,438-sentence AmericasNLP'' set is YUA-ES-CCC, which has 14,332 pairs. The
 CPLM release we obtained has 13,528 Maya pairs instead of 28,135. The larger
-figure probably also counts Chol.
+figure counts Maya and Chol pairs together \citep{rangel2024cplm}.
 
 We added several experiments based on early results. These are the
 Spanish$\to$English control, the topic-held-out CCC split, vocabulary
@@ -121,37 +121,43 @@ Appendix~\ref{app:scope} lists every proposal item and its outcome.
 \paragraph{Tokenization inequity.}
 \citet{rust2021tokenizer} show that a tokenizer's number of tokens per word in a
 language predicts how well a multilingual model performs on it. A tokenizer
-built for the language helps. \citet{petrov2023unfairness} and
-\citet{ahia2023cost} find that some languages need up to ten times as many
-tokens as others. This makes them more expensive under per-token pricing.
+built for the language helps. \citet{petrov2023unfairness} find that the same text can need up to 15 times
+as many tokens in one language as in another. \citet{ahia2023cost} show that
+this makes some languages more expensive under per-token pricing.
 \citet{haase2026} argue that tokenization is a design choice that decides who
-pays these costs. \citet{churchill2026} measure the extra cost on FLORES-200 and
-propose ways to reduce it. None of these studies covers Yucatec Maya. Most of
+pays these costs. \citet{churchill2026} measure this extra cost for the tokenizers of ten
+popular models and propose a way to reduce it. None of these studies covers Yucatec Maya. Most of
 them compare writing systems. Maya uses the Latin alphabet, but in its own way.
 
 \paragraph{Vocabulary adaptation and continued pretraining.}
-Two common ways to adapt a model to a new language are adding vocabulary pieces
-and continuing pretraining \citep{chau2020parsing,gururangan2020dapt}. We test
+Continued pretraining on new text helps a model adapt to a new domain
+\citep{gururangan2020dapt}. Adding vocabulary pieces together with continued
+pretraining helps it adapt to a new language \citep{chau2020parsing}. We test
 both. In our case the only Maya text available is the training data. This lets
 us measure the effect of the training task apart from the effect of extra text.
 These papers shaped our design. We use tokens per word, called fertility, to
 measure the tax \citep{rust2021tokenizer}. We test the two standard remedies.
 
 \paragraph{NLP for Indigenous languages of the Americas.}
-The AmericasNLP shared tasks created translation benchmarks for several
-Indigenous languages \citep{mager2021americasnlp,americasnlp2024st2}.
+The AmericasNLP shared tasks built benchmarks for several Indigenous
+languages. These include translation in 2021 \citep{mager2021americasnlp} and
+educational materials for Maya and other languages in 2024
+\citep{americasnlp2024st2}.
 AmericasNLI showed that multilingual models transfer poorly to these languages
-without training data \citep{ebrahimi2022americasnli}. \citet{rangel2024cplm}
-released the CPLM Maya--Spanish corpus we use. \citet{alemol2026} released the
-YUA-ES-CCC corpus of everyday phrases. \citet{joshi2020} place Mayan languages in
-the lowest resource tier. \citet{bird2022} notes that the label
-``low-resource'' puts the problem in the language instead of in the technology.
-This project follows that view.
+without training data \citep{ebrahimi2022americasnli}. The CPLM corpus
+of Mexican languages \citep{sierra2020cplm} includes Maya--Spanish text.
+\citet{rangel2024cplm} used it for Maya and Chol translation and released the
+Maya--Spanish split we use. \citet{alemol2026} released the
+YUA-ES-CCC corpus of everyday phrases. \citet{joshi2020} show that most of the world's
+languages have almost no data for NLP. \citet{bird2022} argues that
+calling local languages ``under-resourced'' hides their different roles and
+needs. This project follows that view.
 
 \subsection{Data and Benchmarking}
 \label{sec:data}
 
-\paragraph{CPLM} \citep{rangel2024cplm} has 13,528 Maya--Spanish sentence pairs.
+\paragraph{CPLM} \citep{sierra2020cplm}, in the release by
+\citet{rangel2024cplm}, has 13,528 Maya--Spanish sentence pairs.
 They are split into 10,822 for training, 1,352 for development and 1,354 for
 testing. The test set has 802 New Testament verses and 552 legal sentences. We
 found that 66.5\% (367/552) of the legal test sentences also appear in the
@@ -322,8 +328,8 @@ under all four tokenizers. This includes NLLB-200, which does not cover Maya.}
 
 Table~\ref{tab:fertility} shows that Maya needs 2.5 to 3.2 tokens per word. That
 is 1.8 to 2.3 times the English figure. Maya also needs more tokens than Hindi
-under every tokenizer. The gap is smaller than the 3 to 5 times reported for
-some non-Latin scripts \citep{churchill2026}. Maya uses the same alphabet as the
+under every tokenizer. The gap is smaller than the 3 to 4 times reported for
+Bangla, Hindi and Urdu \citep{churchill2026}. Maya uses the same alphabet as the
 high-resource languages these tokenizers learned from. The difference lies in
 how Maya uses that alphabet.
 
