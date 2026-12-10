@@ -254,7 +254,10 @@ the one factor we changed.
 \paragraph{Compute.} Training is cheap at this scale. In the seed-42 logs,
 fine-tuning takes about 23 minutes for mT5-small, 29 minutes for mT5-base and
 34 minutes for NLLB on one A100. Continued pretraining adds about 13 minutes.
-Every run fits in one short GPU job.
+Summed over all 20 runs, training took 6.6 A100 hours, as recorded by the
+trainer. This excludes evaluation and waiting in the queue. The whole study,
+including the best model (NLLB), is therefore affordable for a small group with
+access to one university GPU.
 
 \paragraph{Metrics.} Our main metric is ChrF \citep{popovic2015chrf}. It compares
 sequences of characters. This suits languages with many word forms and short
