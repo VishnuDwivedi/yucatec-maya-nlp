@@ -156,7 +156,7 @@ cse576/
   enumerating all 200+ language files in the release. (A `yua_Latn` file
   under this name elsewhere is not real FLORES-200 data — see Known Issues.)
 
-## Known issues / things to double check
+## Issues
 
 - `flores200/yua_Latn.dev`  is a  placeholder, not real
   data — Yucatec Maya genuinely is not in FLORES-200. .
