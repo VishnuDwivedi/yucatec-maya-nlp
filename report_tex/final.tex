@@ -79,19 +79,30 @@ fragmentation, drive quality at this data scale (\S\ref{sec:results}). Code,
 data-preparation scripts, logs and per-sentence predictions are public at
 \url{https://github.com/VishnuDwivedi/yucatec-maya-nlp}.
 
-\paragraph{Scope changes since the proposal.} The proposal also planned a
-native-script (glyph-based) tokenizer and community annotation of glyph
-semantics. These depend on expert and community collaboration that could not be
-arranged in the semester, so the finished project concentrates on measuring the
-tokenization tax and testing model-side remedies on alphabetic Maya; the glyph
-track was reduced to a preliminary classifier (\S\ref{sec:glyph}). Three data
-sources also changed: FLORES-200 turned out not to contain Yucatec Maya and is
-used only for English, Spanish and Hindi; the proposal's ``14,438-sentence''
-dataset was identified as YUA-ES-CCC (14,332 pairs); and the obtained CPLM
-release has 13,528 Maya pairs rather than the 28,135 cited (which likely also
-counted Chol). The Spanish$\to$English control, the context-held-out CCC split,
-vocabulary extension, continued pretraining, and the mT5-base and NLLB
-comparisons were added during the project in response to intermediate results.
+\paragraph{Scope changes since the proposal.} The proposal had three parts:
+(i) a tokenization benchmark comparing Latin subword, image-based glyph
+(SEETOK-Maya) and native-script strategies; (ii) an expert- and
+community-annotated Concept$\leftrightarrow$Glyph$\leftrightarrow$Token
+dataset; and (iii) a native-script interface co-designed with Maya speakers.
+Part (i) was completed for subword tokenizers and extended into the
+translation experiments reported here. Parts (ii) and (iii), and the image
+tokenizer, depended on recruiting Maya linguists and community annotators,
+which did not happen within the semester; rather than build them without the
+community, as \citet{bird2022} warns against, we reduced the glyph track to a
+preliminary classifier (\S\ref{sec:glyph}). As a result, this paper answers
+the proposal's second question (the limitations of current models on Maya) in
+depth, through RQ1--RQ3 below, and leaves the image-tokenization and Nushu
+questions open. Back-translation augmentation and the INALI-versus-Academia
+orthography tests were also dropped: the orthography normaliser changed
+fertility by at most 0.7\%, and the corpora do not label which convention each
+sentence uses. On the data side, FLORES-200 turned out not to include Yucatec
+Maya, the proposal's ``14,438-sentence AmericasNLP'' set is YUA-ES-CCC (14,332
+pairs), and the obtained CPLM release has 13,528 Maya pairs rather than
+28,135, a figure that likely also counts Chol. Several experiments were added
+in response to intermediate results: the Spanish$\to$English control, the
+context-held-out CCC split, vocabulary extension, continued pretraining, and
+the mT5-base and NLLB comparisons. Appendix~\ref{app:scope} maps every
+proposal item to its outcome.
 
 % ---------------------------------------------------------------
 \section{Completed Work and Evaluation}
@@ -250,7 +261,7 @@ Spanish (CPLM)  & 1.49 & 1.76 & 1.44 & 1.48 \\
 English (FLORES)& 1.32 & 1.56 & 1.41 & 1.41 \\
 Hindi (FLORES)  & 2.01 & 2.08 & 1.50 & 1.47 \\
 \midrule
-Maya/English    & 2.3$\times$ & 2.0$\times$ & 2.1$\times$ & 2.0$\times$ \\
+Maya (CPLM)/English & 2.3$\times$ & 2.0$\times$ & 2.1$\times$ & 2.0$\times$ \\
 \bottomrule
 \end{tabular}
 \caption{Tokens per word (500 sentences per sample). Maya is the most
@@ -545,6 +556,35 @@ every run reported here.
 \caption{Tokens per word by language and tokenizer (data of
 Table~\ref{tab:fertility}).}
 \end{figure}
+
+\section{Proposal items and outcomes}
+\label{app:scope}
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.50\columnwidth}p{0.42\columnwidth}}
+\toprule
+Proposal item & Outcome \\
+\midrule
+Tokenization benchmark, Latin subword (mBERT, mT5) & Done; extended to XLM-R, NLLB-200 (Table~\ref{tab:fertility}) \\
+Hindi as non-Latin comparator & Done (FLORES-200) \\
+FLORES-200 Maya subset & Not possible: Maya is not in FLORES-200 \\
+Baseline 1: mBERT & Done as a tokenizer (fertility); no MT, as mBERT is encoder-only \\
+Baseline 2: mT5 fine-tuned on CPLM (BLEU, ChrF) & Done; extended to 18 runs (Tables~\ref{tab:data}, \ref{tab:main}) \\
+Image-based tokenization (SEETOK-Maya) & Not done; compression hypothesis untested \\
+Concept$\leftrightarrow$Glyph$\leftrightarrow$Token dataset, 500--800 annotated pairs, Cohen's $\kappa$ & Not done: no annotators recruited \\
+Glyph classification accuracy & Preliminary: word-class classifier (\S\ref{sec:glyph}) \\
+Maya Corpus (mayacorpus.org) access & Obtained; used for the glyph sign catalog \\
+Orthography normaliser & Built; changes fertility by $\leq$0.7\% \\
+INALI vs Academia robustness tests & Not done: corpora do not label orthography \\
+Back-translation with round-trip ChrF filter & Not done; replaced by continued pretraining \\
+Nushu comparison & Dropped \\
+Native-script interface, community feedback & Not done; future work \\
+\bottomrule
+\end{tabular}
+\caption{Each item of the original proposal and what happened to it.}
+\end{table}
 
 \section{Experiment log}
 Slurm job IDs for every run are listed in \texttt{results/logs/README.md};
