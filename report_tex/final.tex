@@ -25,15 +25,7 @@
 
 % ---------------------------------------------------------------
 \begin{abstract}
-Multilingual subword tokenizers split Yucatec Maya into 1.8--2.3$\times$ more
-tokens per word than English. We measure this tax across four tokenizers, show
-that half of it comes from treating the glottal-stop apostrophe as punctuation
-(fixing it cuts mT5 fertility from 3.21 to 1.39), and test in 20 fine-tuning
-runs whether less fragmentation improves Maya$\to$Spanish translation. Alone,
-it does not: the new tokens must be pretrained. Model capacity and
-translation-specific pretraining dominate: over three seeds, NLLB-200 reaches
-ChrF 46.7 versus 22.7 for mT5-small, within 2 points of a matched
-Spanish$\to$English control.
+Language models split text into pieces called tokens. Many languages need more tokens than English, which raises costs and can hurt quality. We studied Yucatec Maya, an Indigenous language of Mexico. Common tokenizers use about twice as many tokens per Maya word as per English word. About half of this excess comes from treating the glottal-stop apostrophe as punctuation. We trained 20 Maya-to-Spanish translation models. Fixing the tokenizer did not improve translation. Larger models helped, and a model pretrained for translation nearly matched Spanish-to-English on equal data. For low-resource languages, choosing the base model matters more than token counts.
 \end{abstract}
 
 % ---------------------------------------------------------------
